@@ -185,9 +185,7 @@
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(15, 23, 42, 0.42);
-            backdrop-filter: blur(5px);
-            -webkit-backdrop-filter: blur(5px);
+            background: rgba(15, 23, 42, 0.48);
             z-index: 9998;
             align-items: center;
             justify-content: center;
@@ -298,29 +296,15 @@
             max-width: 430px;
             margin: 0 auto 10px;
             padding: 9px 9px 8px;
-            background: linear-gradient(135deg, rgba(255, 251, 235, 0.97) 0%, rgba(254, 243, 199, 0.94) 45%, rgba(224, 242, 254, 0.96) 100%);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
+            background: linear-gradient(135deg, rgba(255, 251, 235, 0.98) 0%, rgba(254, 243, 199, 0.96) 45%, rgba(224, 242, 254, 0.98) 100%);
             border: 2px solid #f59e0b;
             border-radius: 18px;
-            box-shadow: 0 8px 22px rgba(245, 158, 11, 0.24), 0 0 16px rgba(250, 204, 21, 0.28), inset 0 2px 0 #ffffff;
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08), inset 0 2px 0 #ffffff;
             display: flex;
             flex-direction: column;
             align-items: stretch;
             gap: 6px;
             overflow: hidden;
-        }
-        .rk-top1-bar::before {
-            content: "";
-            position: absolute;
-            top: -20%;
-            left: -65%;
-            width: 40%;
-            height: 140%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.60), transparent);
-            transform: skewX(-20deg);
-            animation: titleShineSweep 4.6s ease-in-out infinite;
-            pointer-events: none;
         }
         .rk-top-crown-banner {
             display: inline-flex;
@@ -335,14 +319,14 @@
             letter-spacing: 1px;
             padding: 2px 12px;
             border-radius: 999px;
-            box-shadow: 0 3px 8px rgba(245, 158, 11, 0.30);
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
         }
         .rk-top-hp-card {
             background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 247, 237, 0.95) 50%, rgba(254, 249, 195, 0.96) 100%);
             border: 1.5px solid #fb923c;
             border-radius: 14px;
             padding: 7px 8px;
-            box-shadow: 0 4px 12px rgba(234, 88, 12, 0.14), inset 0 1px 0 #ffffff;
+            box-shadow: 0 2px 8px rgba(234, 88, 12, 0.10), inset 0 1px 0 #ffffff;
         }
         .rk-top-hp-header {
             font-size: 12.5px;
@@ -379,7 +363,6 @@
             background: linear-gradient(135deg, #fffbeb 0%, #fef08a 52%, #fffbeb 100%);
             border: 1.5px solid #f59e0b;
             font-size: 12.2px;
-            box-shadow: 0 2px 8px rgba(245, 158, 11, 0.22);
         }
         .rk-top-hp-row.r2 {
             background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 52%, #f8fafc 100%);
@@ -410,7 +393,7 @@
             justify-content: center;
             flex-wrap: wrap;
             gap: 3px 5px;
-            background: rgba(255, 255, 255, 0.90);
+            background: rgba(255, 255, 255, 0.92);
             border: 1px solid #bae6fd;
             border-radius: 10px;
             padding: 3.5px 8px;
@@ -525,23 +508,19 @@
             max-width: 430px;
             margin: 0 auto 10px;
             padding: 15px 16px 13px;
-            background: linear-gradient(145deg, rgba(255,255,255,0.97) 0%, rgba(240,249,255,0.95) 60%, rgba(254,252,232,0.95) 100%);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
+            background: linear-gradient(145deg, rgba(255,255,255,0.98) 0%, rgba(240,249,255,0.97) 60%, rgba(254,252,232,0.97) 100%);
             border-radius: 24px;
             border: 2px solid #bae6fd;
-            box-shadow: 0 12px 30px rgba(2, 132, 199, 0.14), inset 0 2px 0 rgba(255,255,255,1);
+            box-shadow: 0 10px 24px rgba(2, 132, 199, 0.12), inset 0 2px 0 rgba(255,255,255,1);
         }
         .tab-nav-wrap {
             max-width: 430px;
             margin: 0 auto 12px;
             padding: 8px;
-            background: rgba(255, 255, 255, 0.94);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
+            background: rgba(255, 255, 255, 0.96);
             border-radius: 20px;
             border: 2px solid #bae6fd;
-            box-shadow: 0 8px 22px rgba(2, 132, 199, 0.12), inset 0 2px 0 #ffffff;
+            box-shadow: 0 8px 20px rgba(2, 132, 199, 0.10), inset 0 2px 0 #ffffff;
         }
         .tab-grid {
             display: grid;
@@ -734,15 +713,16 @@
             line-height: 1.35;
         }
         .box {
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(248, 250, 252, 0.95) 100%);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.97) 100%);
             padding: 14px;
             border-radius: 24px;
-            box-shadow: 0 12px 30px rgba(2, 132, 199, 0.09), inset 0 2px 0 rgba(255,255,255,1);
+            box-shadow: 0 10px 26px rgba(2, 132, 199, 0.08), inset 0 2px 0 rgba(255,255,255,1);
             max-width: 430px;
             margin: 0 auto 14px;
             font-size: 13px;
             border: 2px solid rgba(226, 232, 240, 0.95);
             overflow: hidden;
+            contain: layout style;
         }
         .section-badge {
             display: inline-block;
@@ -1161,9 +1141,7 @@
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(15, 23, 42, 0.52);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
+            background: rgba(15, 23, 42, 0.56);
             z-index: 9999;
             align-items: center;
             justify-content: center;
@@ -1435,16 +1413,15 @@
             display: block;
             position: relative;
             z-index: 3;
-            filter: drop-shadow(0 6px 8px rgba(15,23,42,0.18));
+            filter: drop-shadow(0 5px 6px rgba(15,23,42,0.16));
             animation: floatBob2D 2.4s ease-in-out infinite alternate;
         }
         .monster-shadow {
             width: 38px;
             height: 8px;
-            background: radial-gradient(ellipse at center, rgba(2,132,199,0.28) 0%, rgba(15,23,42,0.20) 60%, transparent 100%);
+            background: radial-gradient(ellipse at center, rgba(2,132,199,0.26) 0%, rgba(15,23,42,0.18) 60%, transparent 100%);
             border-radius: 50%;
             margin: -3px auto 0;
-            filter: blur(1.5px);
             z-index: 1;
             animation: shadowScale2D 2.4s ease-in-out infinite alternate;
         }
@@ -2578,7 +2555,7 @@
                         👑 ボス専用図鑑 <span id="bossZukanSubBadge" style="font-size:12px;">(0/20種)</span>
                     </h4>
                     <p style="font-size: 10.5px; color: #7f1d1d; margin: 0 0 8px; font-weight: bold;">
-                        ※50階ごとのボス戦にのみ出現！配合不可・野生加入（1%）限定モンスター（仲間になるとステータスは1/4(切り上げ)になります）
+                        ※50階ごとのボス戦にのみ出現！配合不可・野生加入（1%）限定モンスター（仲間になると敵時ステータスの1/4(切り上げ)になります）
                     </p>
                     <div id="bossZk" class="grid zukan-scroll-grid"></div>
                 </div>
@@ -2981,23 +2958,43 @@
             "星辰の神龍": { no: "B", a: "🐉", hp: 1650, at: 950, df: 420, sp: 320, ex: 2500, isGodEntity: true, recruitable: true }
         };
 
+        const BOSS_ALLY_BASE_CACHE = {};
+
         function getMonData(name) {
             return D[name] || BOSS_D[name] || SPECIAL_D[name];
+        }
+
+        function getBossAllyCatchBase(name) {
+            if (BOSS_ALLY_BASE_CACHE[name]) return BOSS_ALLY_BASE_CACHE[name];
+            const b = BOSS_D[name];
+            if (!b) return null;
+            const catchLv = getDungeonEnemyLv(b.stage);
+            const bossScale = (b.stage === 1100) ? 6.0 : ((b.stage === 1050) ? 5.0 : (1 + (catchLv / 50)));
+            const eHp = Math.ceil(Math.round(b.hp * bossScale * 1000) / 1000);
+            const eAt = Math.ceil(Math.round(b.at * bossScale * 1000) / 1000);
+            const eDf = Math.ceil(Math.round(b.df * bossScale * 1000) / 1000);
+            const eSp = Math.ceil(Math.round(b.sp * bossScale * 1000) / 1000);
+            const res = {
+                no: b.no,
+                a: b.a,
+                stage: b.stage,
+                catchLv: catchLv,
+                bossScale: bossScale,
+                hp: Math.ceil(eHp / 4),
+                at: Math.ceil(eAt / 4),
+                df: Math.ceil(eDf / 4),
+                sp: Math.ceil(eSp / 4),
+                ex: b.ex
+            };
+            BOSS_ALLY_BASE_CACHE[name] = res;
+            return res;
         }
 
         function getAllyBaseStats(name) {
             const b = getMonData(name);
             if (!b) return null;
             if (typeof b.no === "number" && b.no < 0) {
-                return {
-                    no: b.no,
-                    a: b.a,
-                    hp: Math.ceil(b.hp / 4),
-                    at: Math.ceil(b.at / 4),
-                    df: Math.ceil(b.df / 4),
-                    sp: Math.ceil(b.sp / 4),
-                    ex: b.ex
-                };
+                return getBossAllyCatchBase(name);
             }
             return b;
         }
@@ -3416,6 +3413,7 @@
         let zukanRange = "all";
         let lastRenderedZukanSig = "";
         let lastRenderedMissionSig = "";
+        let lastRenderedMissionDotSig = "";
         let lastRenderedBoxSig = "";
         let lastRenderedMyBattleSig = "";
         let lastRenderedEBattleSig = "";
@@ -3645,6 +3643,36 @@
 
         function calcStatsByLevel(baseData, targetLv, isRare = false, isSynthBorn = false) {
             let mult = (isRare ? 1.25 : 1) * (isSynthBorn ? 1.2 : 1);
+            if (typeof baseData.no === "number" && baseData.no < 0) {
+                let catchLv = (typeof baseData.catchLv === "number") ? baseData.catchLv : getDungeonEnemyLv(baseData.stage || 50);
+                let bHp = baseData.hp;
+                let bAt = baseData.at;
+                let bDf = baseData.df;
+                let bSp = baseData.sp;
+                if (typeof baseData.catchLv !== "number") {
+                    const bs = (baseData.stage === 1100) ? 6.0 : ((baseData.stage === 1050) ? 5.0 : (1 + (catchLv / 50)));
+                    bHp = Math.ceil(Math.ceil(Math.round(baseData.hp * bs * 1000) / 1000) / 4);
+                    bAt = Math.ceil(Math.ceil(Math.round(baseData.at * bs * 1000) / 1000) / 4);
+                    bDf = Math.ceil(Math.ceil(Math.round(baseData.df * bs * 1000) / 1000) / 4);
+                    bSp = Math.ceil(Math.ceil(Math.round(baseData.sp * bs * 1000) / 1000) / 4);
+                }
+                let m = Math.ceil(bHp * mult);
+                let at = Math.ceil(bAt * mult);
+                let df = Math.ceil(bDf * mult);
+                let sp = Math.ceil(bSp * mult);
+                let extraLvs = Math.max(0, targetLv - catchLv);
+                for (let i = 0; i < extraLvs; i++) {
+                    m += Math.max(1, Math.floor(bHp * 0.025 * mult));
+                    at += Math.max(1, Math.floor(bAt * 0.025 * mult));
+                    df += Math.max(1, Math.floor(bDf * 0.025 * mult));
+                    sp += Math.max(1, Math.floor(bSp * 0.025 * mult));
+                }
+                let nx = 5;
+                for (let i = 1; i < targetLv; i++) {
+                    nx = Math.floor(nx * 1.2);
+                }
+                return { m, at, df, sp, nx };
+            }
             let m = Math.ceil(baseData.hp * mult);
             let at = Math.ceil(baseData.at * mult);
             let df = Math.ceil(baseData.df * mult);
@@ -3663,17 +3691,21 @@
         function levelUpMonster(mon, addLevels) {
             const b = getAllyBaseStats(mon.n);
             if (!b) return 0;
+            const isBossUnit = (typeof b.no === "number" && b.no < 0);
+            const growthRate = isBossUnit ? 0.025 : 0.25;
             const mult = (mon.isRare ? 1.25 : 1) * (mon.isSynthBorn ? 1.2 : 1);
             const maxLv = getMaxLv(mon);
             let gained = 0;
             for (let i = 0; i < addLevels; i++) {
                 if (mon.lv >= maxLv) break;
                 mon.lv++;
-                mon.m += Math.max(1, Math.floor(b.hp * 0.25 * mult));
+                if (!isBossUnit || mon.lv > (b.catchLv || 1)) {
+                    mon.m += Math.max(1, Math.floor(b.hp * growthRate * mult));
+                    mon.at += Math.max(1, Math.floor(b.at * growthRate * mult));
+                    mon.df += Math.max(1, Math.floor(b.df * growthRate * mult));
+                    mon.sp += Math.max(1, Math.floor(b.sp * growthRate * mult));
+                }
                 mon.hp = mon.m;
-                mon.at += Math.max(1, Math.floor(b.at * 0.25 * mult));
-                mon.df += Math.max(1, Math.floor(b.df * 0.25 * mult));
-                mon.sp += Math.max(1, Math.floor(b.sp * 0.25 * mult));
                 mon.nx = Math.floor(mon.nx * 1.2);
                 if (mon.ex >= mon.nx) mon.ex = Math.max(0, mon.nx - 1);
                 gained++;
@@ -3685,6 +3717,8 @@
             if (!mon || gainExp < 0) return 0;
             const b = getAllyBaseStats(mon.n);
             if (!b) return 0;
+            const isBossUnit = (typeof b.no === "number" && b.no < 0);
+            const growthRate = isBossUnit ? 0.025 : 0.25;
             const maxLv = getMaxLv(mon);
             const mult = (mon.isRare ? 1.25 : 1) * (mon.isSynthBorn ? 1.2 : 1);
             let lvUps = 0;
@@ -3694,11 +3728,13 @@
             while (mon.lv < maxLv && mon.ex >= mon.nx) {
                 mon.ex -= mon.nx;
                 mon.lv++;
-                mon.m += Math.max(1, Math.floor(b.hp * 0.25 * mult));
+                if (!isBossUnit || mon.lv > (b.catchLv || 1)) {
+                    mon.m += Math.max(1, Math.floor(b.hp * growthRate * mult));
+                    mon.at += Math.max(1, Math.floor(b.at * growthRate * mult));
+                    mon.df += Math.max(1, Math.floor(b.df * growthRate * mult));
+                    mon.sp += Math.max(1, Math.floor(b.sp * growthRate * mult));
+                }
                 mon.hp = mon.m;
-                mon.at += Math.max(1, Math.floor(b.at * 0.25 * mult));
-                mon.df += Math.max(1, Math.floor(b.df * 0.25 * mult));
-                mon.sp += Math.max(1, Math.floor(b.sp * 0.25 * mult));
                 mon.nx = Math.floor(mon.nx * 1.2);
                 lvUps++;
             }
@@ -4001,12 +4037,35 @@
                 Math.round(expBonusRate * 1000)
             ].join("_");
 
-            if (!force && !dailyReset && sig === lastRenderedMissionSig) return;
-            lastRenderedMissionSig = sig;
+            if (!force && !dailyReset && sig === lastRenderedMissionSig && (currentTab !== "quest" || sig === lastRenderedMissionDotSig)) return;
 
             let claimedCount = 0;
             let claimableCount = dq.claimed ? 0 : 1;
             let boxBonusTotal = 0;
+
+            if (currentTab !== "quest" && !force) {
+                if (sig !== lastRenderedMissionDotSig) {
+                    lastRenderedMissionDotSig = sig;
+                    for (let i = 0; i < allMissions.length; i++) {
+                        const m = allMissions[i];
+                        if (!stats.claimedMissions.includes(m.id) && evalMissionCheck(m)) claimableCount++;
+                    }
+                    const qDot = document.getElementById("questTabDot");
+                    if (qDot) {
+                        if (claimableCount > 0) {
+                            qDot.style.display = "inline-block";
+                            qDot.innerText = claimableCount;
+                        } else {
+                            qDot.style.display = "none";
+                        }
+                    }
+                }
+                return;
+            }
+
+            lastRenderedMissionSig = sig;
+            lastRenderedMissionDotSig = sig;
+
             let parts = [];
 
             const dailyRightHtml = dq.claimed
@@ -4144,7 +4203,7 @@
                 }
                 if (btnEnter && !inDungeon) btnEnter.disabled = true;
             } else {
-                if (el) el.style.display = "none";
+                if (el && el.style.display !== "none") el.style.display = "none";
                 if (btnEnter && !inDungeon) btnEnter.disabled = false;
                 if (dungeonLockInterval) {
                     clearInterval(dungeonLockInterval);
@@ -4327,33 +4386,20 @@
                 if (allyBase) {
                     const expected = calcStatsByLevel(allyBase, m.lv || 1, m.isRare, m.isSynthBorn);
                     if (typeof allyBase.no === "number" && allyBase.no < 0) {
-                        if (!m.bossFourthApplied) {
-                            m.m = Math.max(m.m || 0, expected.m);
-                            m.at = Math.max(m.at || 0, expected.at);
-                            m.df = Math.max(m.df || 0, expected.df);
-                            m.sp = Math.max(m.sp || 0, expected.sp);
-                            m.nx = Math.max(m.nx || 0, expected.nx);
-                            if (m.m > expected.m * 3) {
-                                m.m = expected.m;
-                                m.at = expected.at;
-                                m.df = expected.df;
-                                m.sp = expected.sp;
-                                m.nx = expected.nx;
-                            }
+                        if (!m.bossScaleFixedV2) {
+                            m.m = expected.m;
+                            m.at = expected.at;
+                            m.df = expected.df;
+                            m.sp = expected.sp;
+                            m.nx = expected.nx;
                             m.bossFourthApplied = true;
+                            m.bossScaleFixedV2 = true;
                         } else {
                             if ((m.m || 0) < expected.m) m.m = expected.m;
                             if ((m.at || 0) < expected.at) m.at = expected.at;
                             if ((m.df || 0) < expected.df) m.df = expected.df;
                             if ((m.sp || 0) < expected.sp) m.sp = expected.sp;
                             if (!m.nx || m.nx < expected.nx) m.nx = expected.nx;
-                            if (m.m > expected.m * 3) {
-                                m.m = expected.m;
-                                m.at = expected.at;
-                                m.df = expected.df;
-                                m.sp = expected.sp;
-                                m.nx = expected.nx;
-                            }
                         }
                     } else {
                         if ((m.m || 0) < expected.m) m.m = expected.m;
@@ -4465,16 +4511,20 @@
         function updateRepeatButtonUI() {
             const btn = document.getElementById("btnRepeatToggle");
             if (!btn) return;
-            if (repeatStageMode) {
-                btn.innerText = "🔁 同じ階周回: ON (" + repeatCount + "/50)";
-                btn.style.background = "linear-gradient(180deg, #34d399 0%, #059669 100%)";
-                btn.style.borderColor = "#6ee7b7";
-                btn.style.borderBottom = "4px solid #047857";
-            } else {
-                btn.innerText = "🔁 同じ階周回: OFF";
-                btn.style.background = "linear-gradient(180deg, #94a3b8 0%, #64748b 100%)";
-                btn.style.borderColor = "#cbd5e1";
-                btn.style.borderBottom = "4px solid #475569";
+            const nextTxt = repeatStageMode ? ("🔁 同じ階周回: ON (" + repeatCount + "/50)") : "🔁 同じ階周回: OFF";
+            if (btn.innerText !== nextTxt) btn.innerText = nextTxt;
+            const modeKey = repeatStageMode ? "1" : "0";
+            if (btn.dataset.modeKey !== modeKey) {
+                btn.dataset.modeKey = modeKey;
+                if (repeatStageMode) {
+                    btn.style.background = "linear-gradient(180deg, #34d399 0%, #059669 100%)";
+                    btn.style.borderColor = "#6ee7b7";
+                    btn.style.borderBottom = "4px solid #047857";
+                } else {
+                    btn.style.background = "linear-gradient(180deg, #94a3b8 0%, #64748b 100%)";
+                    btn.style.borderColor = "#cbd5e1";
+                    btn.style.borderBottom = "4px solid #475569";
+                }
             }
         }
 
@@ -4514,6 +4564,9 @@
             if (battleSpeed === 3 && maxClearStg < 500) battleSpeed = 1;
             const btn = document.getElementById("btnSpeedToggle");
             if (!btn) return;
+            const spKey = String(battleSpeed);
+            if (btn.dataset.spKey === spKey) return;
+            btn.dataset.spKey = spKey;
             if (battleSpeed === 3) {
                 btn.innerText = "⏩ 速度: 3倍";
                 btn.style.background = "linear-gradient(180deg, #a855f7 0%, #7e22ce 100%)";
@@ -4545,7 +4598,11 @@
 
         function setSortBtnStyle(btn, text, active) {
             if (!btn) return;
-            btn.innerText = text + (active ? " (選択中)" : "");
+            const nextTxt = text + (active ? " (選択中)" : "");
+            if (btn.innerText !== nextTxt) btn.innerText = nextTxt;
+            const actKey = active ? "1" : "0";
+            if (btn.dataset.actKey === actKey) return;
+            btn.dataset.actKey = actKey;
             if (active) {
                 btn.style.background = "linear-gradient(180deg, #38bdf8 0%, #0284c7 100%)";
                 btn.style.borderColor = "#7dd3fc";
@@ -4698,18 +4755,27 @@
             const bar = document.getElementById("bulkBar");
             const execBtn = document.getElementById("btnBulkReleaseExec");
             if (btn) {
-                btn.innerText = bulkReleaseMode ? "🗑️ 一括お別れモード: ON（クリックで終了）" : "🗑️ 一括お別れモード: OFF";
-                btn.style.background = bulkReleaseMode
-                    ? "linear-gradient(180deg, #f43f5e 0%, #be123c 100%)"
-                    : "linear-gradient(180deg, #fb7185 0%, #e11d48 100%)";
+                const btnText = bulkReleaseMode ? "🗑️ 一括お別れモード: ON（クリックで終了）" : "🗑️ 一括お別れモード: OFF";
+                if (btn.innerText !== btnText) btn.innerText = btnText;
+                const bKey = bulkReleaseMode ? "1" : "0";
+                if (btn.dataset.bKey !== bKey) {
+                    btn.dataset.bKey = bKey;
+                    btn.style.background = bulkReleaseMode
+                        ? "linear-gradient(180deg, #f43f5e 0%, #be123c 100%)"
+                        : "linear-gradient(180deg, #fb7185 0%, #e11d48 100%)";
+                }
             }
-            if (bar) bar.style.display = (bulkReleaseMode && !inDungeon) ? "block" : "none";
+            if (bar) {
+                const showBar = (bulkReleaseMode && !inDungeon) ? "block" : "none";
+                if (bar.style.display !== showBar) bar.style.display = showBar;
+            }
             if (execBtn) {
                 let validCount = 0;
                 bulkSelectedMons.forEach(m => {
                     if (p.includes(m) && !m.inParty && !m.locked) validCount++;
                 });
-                execBtn.innerText = "👋 まとめてお別れ (" + validCount + "体)";
+                const eText = "👋 まとめてお別れ (" + validCount + "体)";
+                if (execBtn.innerText !== eText) execBtn.innerText = eText;
                 execBtn.disabled = validCount === 0;
             }
         }
@@ -5448,11 +5514,11 @@
                 canvas.width = window.innerWidth;
                 canvas.height = window.innerHeight;
                 bgParticles = [];
-                for (let i = 0; i < 28; i++) {
+                for (let i = 0; i < 16; i++) {
                     bgParticles.push({
                         x: Math.random() * canvas.width,
                         y: Math.random() * canvas.height,
-                        r: 1.8 + Math.random() * 3.2,
+                        r: 1.8 + Math.random() * 3.0,
                         vx: (Math.random() - 0.5) * 0.35,
                         vy: -0.25 - Math.random() * 0.45,
                         phase: Math.random() * Math.PI * 2,
@@ -5466,7 +5532,7 @@
         function startBgCanvasLoop() {
             let bgFrameToggle = 0;
             function bgLoop() {
-                bgFrameToggle = (bgFrameToggle + 1) & 1;
+                bgFrameToggle = (bgFrameToggle + 1) % 3;
                 if (!document.hidden && !document.documentElement.classList.contains("title-locked") && bgFrameToggle === 0) {
                     const canvas = document.getElementById("bgCanvas");
                     if (canvas) {
@@ -5478,9 +5544,9 @@
                         ctx.clearRect(0, 0, canvas.width, canvas.height);
                         for (let i = 0; i < bgParticles.length; i++) {
                             const pt = bgParticles[i];
-                            pt.phase += 0.04;
-                            pt.x += (pt.vx + Math.sin(pt.phase) * 0.2) * 1.5;
-                            pt.y += pt.vy * 1.5;
+                            pt.phase += 0.06;
+                            pt.x += (pt.vx + Math.sin(pt.phase) * 0.2) * 2.1;
+                            pt.y += pt.vy * 2.1;
                             if (pt.y < -10) { pt.y = canvas.height + 10; pt.x = Math.random() * canvas.width; }
                             if (pt.x < -10) pt.x = canvas.width + 10;
                             if (pt.x > canvas.width + 10) pt.x = -10;
@@ -5579,6 +5645,7 @@
         }
 
         function spawnBattleBurstAtMonster(targetMon, isEnemyTarget, color, count) {
+            if (currentTab !== "battle" || document.hidden) return;
             const canvas = document.getElementById("battleCanvas");
             const field = document.getElementById("battleField");
             if (!canvas || !field) return;
@@ -5590,7 +5657,7 @@
             const cx = pos ? pos.x : (isEnemyTarget ? canvas.width * 0.75 : canvas.width * 0.25);
             const cy = pos ? pos.y : (canvas.height * 0.35);
 
-            if (battleRings.length < 16) {
+            if (battleRings.length < 14) {
                 battleRings.push({
                     x: cx,
                     y: cy,
@@ -5601,7 +5668,7 @@
                 });
             }
 
-            const cappedCount = Math.min(count, Math.max(0, 72 - battleBursts.length));
+            const cappedCount = Math.min(count, Math.max(0, 56 - battleBursts.length));
             for (let i = 0; i < cappedCount; i++) {
                 const ang = Math.random() * Math.PI * 2;
                 const spd = 1.4 + Math.random() * 3.8;
@@ -5614,14 +5681,14 @@
                     vy: Math.sin(ang) * spd,
                     r: 2.2 + Math.random() * 3.0,
                     life: 1,
-                    decay: 0.032 + Math.random() * 0.02,
+                    decay: 0.036 + Math.random() * 0.02,
                     color: color
                 });
             }
         }
 
         function spawnBattleBeam(attackerMon, isAttackerEnemy, defenderMon, isDefenderEnemy, color) {
-            if (battleBeams.length >= 12) return;
+            if (currentTab !== "battle" || document.hidden || battleBeams.length >= 10) return;
             const from = getMonsterCenterInField(attackerMon, isAttackerEnemy);
             const to = getMonsterCenterInField(defenderMon, isDefenderEnemy);
             if (!from || !to) return;
@@ -5637,9 +5704,10 @@
         }
 
         function showDamagePop(targetMon, isEnemyTarget, text, color, isCrit) {
+            if (currentTab !== "battle" || document.hidden) return;
             const fxLayer = document.getElementById("fxLayer");
             if (!fxLayer) return;
-            while (fxLayer.childElementCount >= 14 && fxLayer.firstChild) {
+            while (fxLayer.childElementCount >= 12 && fxLayer.firstChild) {
                 fxLayer.firstChild.remove();
             }
             const pos = getMonsterCenterInField(targetMon, isEnemyTarget);
@@ -5677,7 +5745,6 @@
             if (stg <= 900) return { color: "#ffffff", vx: -0.25, vy: 0.85 };
             return { color: "#818cf8", vx: 0, vy: -0.65 };
         }
-
         function initBattleCanvas() {
             try {
                 const canvas = document.getElementById("battleCanvas");
@@ -5686,7 +5753,7 @@
                 canvas.width = field.clientWidth || 380;
                 canvas.height = field.clientHeight || 180;
                 battleParticles = [];
-                for (let i = 0; i < 18; i++) {
+                for (let i = 0; i < 10; i++) {
                     battleParticles.push({
                         x: Math.random() * canvas.width,
                         y: Math.random() * canvas.height,
@@ -5704,7 +5771,7 @@
                 const isBattleVisible = !document.hidden && currentTab === "battle" && !document.documentElement.classList.contains("title-locked");
                 if (isBattleVisible) {
                     const hasActiveFx = battleBeams.length > 0 || battleRings.length > 0 || battleBursts.length > 0;
-                    idleSkip = (idleSkip + 1) & 1;
+                    idleSkip = (idleSkip + 1) % 3;
                     if (hasActiveFx || idleSkip === 0) {
                         const canvas = document.getElementById("battleCanvas");
                         const field = document.getElementById("battleField");
@@ -5718,7 +5785,7 @@
 
                             const theme = getAreaParticleTheme();
                             if (inDungeon && (isBossStage(stg) || inKingdom || currentEvent === "transfer_gate" || currentEvent === "zombie_hero" || currentEvent === "god_entity" || currentEvent === "guild_master" || eg.some(e => e.isSpecialHero || e.isSpecialSage || e.isSpecialGuildMaster || e.isZombieHero || e.isGodEntity))) {
-                                battleMagicAngle += hasActiveFx ? 0.012 : 0.022;
+                                battleMagicAngle += hasActiveFx ? 0.012 : 0.032;
                                 const mColor = (eg.some(e => e.isGodEntity) || currentEvent === "god_entity")
                                     ? "#facc15"
                                     : ((eg.some(e => e.isZombieHero) || currentEvent === "zombie_hero")
@@ -5731,7 +5798,7 @@
                                 drawMagicCircle(ctx, canvas.width / 2, canvas.height / 2, Math.min(canvas.width, canvas.height) * 0.42, battleMagicAngle, mColor, 0.16);
                             }
 
-                            const pStep = hasActiveFx ? 1 : 1.8;
+                            const pStep = hasActiveFx ? 1 : 2.6;
                             ctx.fillStyle = theme.color;
                             for (let i = 0; i < battleParticles.length; i++) {
                                 const pt = battleParticles[i];
@@ -5848,7 +5915,7 @@
                 const ctx = canvas.getContext("2d");
                 let angle = 0;
                 const sparks = [];
-                for (let i = 0; i < 36; i++) {
+                for (let i = 0; i < 24; i++) {
                     sparks.push({
                         a: Math.random() * Math.PI * 2,
                         dist: 40 + Math.random() * 145,
@@ -5976,13 +6043,17 @@
                 let bossLv = getDungeonEnemyLv(stg);
                 let bossScale = (stg === 1100) ? 6.0 : ((stg === 1050) ? 5.0 : (1 + (bossLv / 50)));
                 let bossEx = Math.max(b.ex, Math.floor(b.ex * (0.4 + Math.pow(bossLv, 1.15) * 0.18)));
+                let eHp = Math.ceil(Math.round(b.hp * mult * bossScale * 1000) / 1000);
+                let eAt = Math.ceil(Math.round(b.at * mult * bossScale * 1000) / 1000);
+                let eDf = Math.ceil(Math.round(b.df * mult * bossScale * 1000) / 1000);
+                let eSp = Math.ceil(Math.round(b.sp * mult * bossScale * 1000) / 1000);
                 let bossMon = {
                     n: bossName,
-                    m: Math.ceil(b.hp * mult * bossScale),
-                    hp: Math.ceil(b.hp * mult * bossScale),
-                    at: Math.ceil(b.at * mult * bossScale),
-                    df: Math.ceil(b.df * mult * bossScale),
-                    sp: Math.ceil(b.sp * mult * bossScale),
+                    m: eHp,
+                    hp: eHp,
+                    at: eAt,
+                    df: eDf,
+                    sp: eSp,
                     ex: bossEx * (isRare ? 2 : 1),
                     fixedLv: bossLv,
                     isBoss: true,
@@ -6653,7 +6724,6 @@
                 else autoAtkTimer = scheduleBattleTimer(() => { atk(); }, Math.floor(700 / spdDiv));
             }
         }
-
         function openMysteryChest(open) {
             if (!inDungeon || currentEvent !== "chest") return;
             if (!open) {
@@ -7154,7 +7224,7 @@
             const b = BOSS_D[targetName];
             if (!b) return;
             let areaNote = b.stage === 1050 ? "（海底神殿）" : (b.stage === 1100 ? "（天空城）" : "");
-            showGameAlert("No." + b.no + "（" + b.stage + "階ボス" + areaNote + "）\n\n" + b.stage + "階のボス戦にのみ出現します！（撃破時1%で仲間になり、仲間時はステータスが1/4(切り上げ)になります）", "👑 ボス出現情報");
+            showGameAlert("No." + b.no + "（" + b.stage + "階ボス" + areaNote + "）\n\n" + b.stage + "階のボス戦にのみ出現します！（撃破時1%で仲間になり、仲間時は敵時ステータスの1/4(切り上げ)になります）", "👑 ボス出現情報");
         }
 
         function showRareHint(targetName) {
@@ -7184,8 +7254,37 @@
             const weekend = isWeekendBonus();
             const wkBanner = document.getElementById("weekendBanner");
             const wkMixTag = document.getElementById("dispWeekendMixTag");
-            if (wkBanner) wkBanner.style.display = weekend ? "block" : "none";
-            if (wkMixTag) wkMixTag.innerText = weekend ? " (🎉土日+10%込!)" : "";
+            if (wkBanner) {
+                const wkDisp = weekend ? "block" : "none";
+                if (wkBanner.style.display !== wkDisp) wkBanner.style.display = wkDisp;
+            }
+            if (wkMixTag) {
+                const wkTxt = weekend ? " (🎉土日+10%込!)" : "";
+                if (wkMixTag.innerText !== wkTxt) wkMixTag.innerText = wkTxt;
+            }
+
+            if (currentTab === "box" || currentTab === "mix") {
+                let partyNow = 0;
+                for (let i = 0; i < p.length; i++) { if (p[i].inParty) partyNow++; }
+                const boxBadgeEl = document.getElementById("boxCountBadge");
+                const badgeEl = document.getElementById("partyCountBadge");
+                const bTxt = "(" + p.length + "/" + boxLimit + "体)";
+                const pTxt = "(戦闘中: " + partyNow + "/3体)";
+                if (boxBadgeEl && boxBadgeEl.textContent !== bTxt) boxBadgeEl.textContent = bTxt;
+                if (badgeEl && badgeEl.textContent !== pTxt) badgeEl.textContent = pTxt;
+
+                const mixPctStr = getMixPctText();
+                const dispMixRateEl = document.getElementById("dispMixRate");
+                if (dispMixRateEl && dispMixRateEl.textContent !== mixPctStr) dispMixRateEl.textContent = mixPctStr;
+                if (currentTab === "mix") updateMixButtonPreview();
+                const btnMix = document.getElementById("btnMix");
+                const btnBulk = document.getElementById("btnBulkModeToggle");
+                if (btnMix) btnMix.disabled = inDungeon;
+                if (btnBulk) btnBulk.disabled = inDungeon;
+                if (currentTab === "box") updateBulkBarUI();
+            }
+
+            if (currentTab !== "battle") return;
 
             let areaName = "", areaEmoji = "", areaClass = "";
             if (stg >= 1051) { areaName = "天空城"; areaEmoji = "☁️"; areaClass = "bg-skycastle"; }
@@ -7242,18 +7341,6 @@
             }
             if (clearStgEl && clearStgEl.textContent !== String(maxClearStg)) clearStgEl.textContent = maxClearStg;
 
-            let partyNow = 0;
-            for (let i = 0; i < p.length; i++) { if (p[i].inParty) partyNow++; }
-            const boxBadgeEl = document.getElementById("boxCountBadge");
-            const badgeEl = document.getElementById("partyCountBadge");
-            if (boxBadgeEl) boxBadgeEl.textContent = "(" + p.length + "/" + boxLimit + "体)";
-            if (badgeEl) badgeEl.textContent = "(戦闘中: " + partyNow + "/3体)";
-
-            const mixPctStr = getMixPctText();
-            const dispMixRateEl = document.getElementById("dispMixRate");
-            if (dispMixRateEl) dispMixRateEl.textContent = mixPctStr;
-            updateMixButtonPreview();
-
             updateDungeonLockBanner();
             updateRepeatButtonUI();
             updateSpeedButtonUI();
@@ -7297,7 +7384,7 @@
                     bgEmojiEl.textContent = bgConf.e;
                     if (typeof applyTwemoji === "function") applyTwemoji(bgEmojiEl);
                 }
-                bgEmojiEl.style.opacity = bgConf.op;
+                if (bgEmojiEl.style.opacity !== String(bgConf.op)) bgEmojiEl.style.opacity = bgConf.op;
             }
 
             if (mS) {
@@ -7310,7 +7397,8 @@
                         const hpBarEl = document.getElementById("myM_hpbar_" + idx);
                         const expBarEl = document.getElementById("myM_expbar_" + idx);
                         const nextEl = document.getElementById("myM_next_" + idx);
-                        if (hpTxtEl) hpTxtEl.textContent = "HP: " + m.hp + "/" + m.m;
+                        const nextHpTxt = "HP: " + m.hp + "/" + m.m;
+                        if (hpTxtEl && hpTxtEl.textContent !== nextHpTxt) hpTxtEl.textContent = nextHpTxt;
                         if (stEl) {
                             const sHtml = buildStateIcons(m);
                             if (stEl.dataset.prev !== sHtml) {
@@ -7323,7 +7411,7 @@
                         let expPct = m.lv >= maxLv ? 100 : Math.min(100, Math.max(0, (m.ex / m.nx) * 100));
                         let nextText = m.lv >= maxLv ? (m.ex > 0 ? ("MAX (+" + m.ex + ")") : "MAX") : ("NEXT: " + Math.max(0, m.nx - m.ex));
                         if (expBarEl) expBarEl.style.width = expPct + "%";
-                        if (nextEl) nextEl.textContent = nextText;
+                        if (nextEl && nextEl.textContent !== nextText) nextEl.textContent = nextText;
                     });
                 } else {
                     lastRenderedMyBattleSig = myBattleSig;
@@ -7434,7 +7522,8 @@
                             const hpTxtEl = document.getElementById("eM_hptxt_" + i);
                             const stEl = document.getElementById("eM_st_" + i);
                             const hpBarEl = document.getElementById("eM_hpbar_" + i);
-                            if (hpTxtEl) hpTxtEl.textContent = "HP: " + m.hp + "/" + m.m;
+                            const nextEHp = "HP: " + m.hp + "/" + m.m;
+                            if (hpTxtEl && hpTxtEl.textContent !== nextEHp) hpTxtEl.textContent = nextEHp;
                             if (stEl) {
                                 const sHtml = buildStateIcons(m);
                                 if (stEl.dataset.prev !== sHtml) {
@@ -7793,39 +7882,37 @@
                     }
                 }
             }
-
-            const btnMix = document.getElementById("btnMix");
-            const btnBulk = document.getElementById("btnBulkModeToggle");
-            if (btnMix) btnMix.disabled = inDungeon;
-            if (btnBulk) btnBulk.disabled = inDungeon;
-            updateBulkBarUI();
         }
         function up(forceAll = true) {
-            p.sort((a, b) => {
-                if (a.inParty && b.inParty) return (a.partyOrder || 0) - (b.partyOrder || 0);
-                if (a.inParty !== b.inParty) return b.inParty ? 1 : -1;
-                if (boxSortMode === "lv" && b.lv !== a.lv) {
-                    return boxLvDesc ? (b.lv - a.lv) : (a.lv - b.lv);
-                }
-                if (boxSortMode === "hp" && b.m !== a.m) {
-                    return b.m - a.m;
-                }
-                if (boxSortMode === "got") {
-                    const ga = a.gotSeq || 0;
-                    const gb = b.gotSeq || 0;
-                    if (gb !== ga) return boxGotDesc ? (gb - ga) : (ga - gb);
-                }
-                const infA = getMonData(a.n) || { no: 0 };
-                const infB = getMonData(b.n) || { no: 0 };
-                const noA = infA.no;
-                const noB = infB.no;
-                const sortA = noA === "B" ? 1060 : (noA === "A" ? 1050 : ((typeof noA === "number" && noA < 0) ? (1000 + Math.abs(noA)) : (Number(noA) || 0)));
-                const sortB = noB === "B" ? 1060 : (noB === "A" ? 1050 : ((typeof noB === "number" && noB < 0) ? (1000 + Math.abs(noB)) : (Number(noB) || 0)));
-                if (boxSortMode === "no" && boxNoDesc) return sortB - sortA;
-                return sortA - sortB;
-            });
+            if (forceAll || currentTab === "box" || currentTab === "mix") {
+                p.sort((a, b) => {
+                    if (a.inParty && b.inParty) return (a.partyOrder || 0) - (b.partyOrder || 0);
+                    if (a.inParty !== b.inParty) return b.inParty ? 1 : -1;
+                    if (boxSortMode === "lv" && b.lv !== a.lv) {
+                        return boxLvDesc ? (b.lv - a.lv) : (a.lv - b.lv);
+                    }
+                    if (boxSortMode === "hp" && b.m !== a.m) {
+                        return b.m - a.m;
+                    }
+                    if (boxSortMode === "got") {
+                        const ga = a.gotSeq || 0;
+                        const gb = b.gotSeq || 0;
+                        if (gb !== ga) return boxGotDesc ? (gb - ga) : (ga - gb);
+                    }
+                    const infA = getMonData(a.n) || { no: 0 };
+                    const infB = getMonData(b.n) || { no: 0 };
+                    const noA = infA.no;
+                    const noB = infB.no;
+                    const sortA = noA === "B" ? 1060 : (noA === "A" ? 1050 : ((typeof noA === "number" && noA < 0) ? (1000 + Math.abs(noA)) : (Number(noA) || 0)));
+                    const sortB = noB === "B" ? 1060 : (noB === "A" ? 1050 : ((typeof noB === "number" && noB < 0) ? (1000 + Math.abs(noB)) : (Number(noB) || 0)));
+                    if (boxSortMode === "no" && boxNoDesc) return sortB - sortA;
+                    return sortA - sortB;
+                });
+            }
 
-            updateSortButtonsUI();
+            if (forceAll || currentTab === "box") {
+                updateSortButtonsUI();
+            }
             upBattleUI();
             renderMissions(forceAll);
             if (currentTab === "ranking") {
@@ -7839,264 +7926,273 @@
                 if (currentTab !== "zukan") lastRenderedZukanSig = "";
             }
 
-            const capSum = p.reduce((acc, m) => acc + (m.lvCapBonus || 0), 0);
-            const hpSum = p.reduce((acc, m) => acc + (m.m || 0), 0);
-            const statSig = p.reduce((acc, m) => acc + m.lv + ":" + m.hp + ":" + m.ex + ":" + (m.skillId || 0) + ":" + (m.locked ? 1 : 0) + ":" + (m.isSynthBorn ? 1 : 0) + ":" + (m.gotSeq || 0) + ":" + (m.inParty ? (m.partyOrder || 1) : 0) + "|", "");
-            const boxSig = [p.length, inDungeon ? 1 : 0, boxSortMode, boxNoDesc ? 1 : 0, boxLvDesc ? 1 : 0, boxGotDesc ? 1 : 0, boxFilterMode, bulkReleaseMode ? 1 : 0, bulkSelectedMons.size, showBoxSkills ? 1 : 0, p.filter(m => m.inParty).length, capSum, hpSum, statSig].join("_");
-            if ((currentTab === "box" || currentTab === "mix") && (forceAll || boxSig !== lastRenderedBoxSig)) {
-                lastRenderedBoxSig = boxSig;
-
-                const partyOrderList = p.filter(m => m.inParty).sort((a, b) => (a.partyOrder || 0) - (b.partyOrder || 0));
-                const list = document.getElementById("box");
-                if (list) {
-                    let boxParts = [];
-                    const canReleaseBase = p.length > 3;
-                    for (let i = 0; i < p.length; i++) {
-                        let n = p[i];
-                        if (!matchesBoxFilter(n)) continue;
-                        let inf = getMonData(n.n);
-                        if (!inf) continue;
-                        let isZmb = isZombieMon(n);
-                        let isGod = isGodMon(n);
-                        let liClass = "compact-li" + (inDungeon ? " locked" : "") + (isGod ? " god-card" : (isZmb ? " zombie-card" : (n.isRare ? " rare-card" : "")));
-                        let deadText = n.hp <= 0 ? " <span style='color:red;font-weight:bold;'>[戦闘不能]</span>" : "";
-                        let maxLv = getMaxLv(n);
-                        let capB = n.lvCapBonus || 0;
-                        let expText = n.lv >= maxLv ? (n.ex > 0 ? ("MAX(+" + n.ex + ")") : "MAX") : (n.ex + "/" + n.nx);
-                        let slotIdx = n.inParty ? (partyOrderList.indexOf(n) + 1) : 0;
-                        let partyTag = n.inParty ? (" <span style='color:#059669;font-weight:900;'>[参加中・" + slotIdx + "番手]</span>") : "";
-                        let lockTag = n.locked ? "<span class='lock-badge'>🔒保護</span>" : "";
-                        let rareTag = n.isRare ? "<span class='rare-badge'>✨色違い</span>" : "";
-                        let synthTag = n.isSynthBorn ? "<span class='synth-badge'>🧬配合1.2倍</span>" : "";
-                        let zmbTag = isZmb ? "<span class='zombie-badge'>💀廃国</span>" : "";
-                        let godTag = isGod ? "<span class='god-badge'>🌌星辰</span>" : "";
-                        let rareStar = n.isRare ? "✨" : "";
-                        let emojiHtml = (isZmb || isGod)
-                            ? renderMonEmojiHtml(n, "", "font-size:15px;")
-                            : (n.isRare ? ("<span class='rare-shiny-inline'>" + inf.a + "</span>") : inf.a);
-
-                        let bulkCheckHtml = "";
-                        if (bulkReleaseMode && !inDungeon) {
-                            if (!n.inParty && !n.locked) {
-                                let isChk = bulkSelectedMons.has(n) ? " checked" : "";
-                                bulkCheckHtml = '<label class="bulk-cb-label"><input type="checkbox"' + isChk + ' onchange="toggleBulkSelect(' + i + ', this.checked)">選択</label> ';
-                            } else {
-                                bulkCheckHtml = '<span style="font-size:9.5px; color:#94a3b8; font-weight:800;">[保護]</span> ';
-                            }
-                        }
-
-                        let actionBtns = "";
-                        if (!inDungeon) {
-                            let btnText = n.inParty ? "🛡️ 戻す" : "⚔️ 戦闘に出す";
-                            let btnBg = n.inParty ? "background:linear-gradient(180deg, #94a3b8 0%, #64748b 100%); border-color:#cbd5e1; border-bottom: 2.5px solid #475569;" : "";
-                            let lockBtnText = n.locked ? "🔓 鍵解除" : "🔒 鍵";
-                            let lockBtnBg = n.locked
-                                ? "background:linear-gradient(180deg, #fbbf24 0%, #d97706 100%); border-color:#fde68a; border-bottom: 2.5px solid #b45309;"
-                                : "background:linear-gradient(180deg, #cbd5e1 0%, #94a3b8 100%); color:#334155; text-shadow:none; border-color:#e2e8f0; border-bottom: 2.5px solid #64748b;";
-                            let canRelease = !n.inParty && !n.locked && canReleaseBase;
-
-                            actionBtns = '<div class="box-btn-row">' +
-                                '<button class="btn-small" style="' + btnBg + '" onclick="toggleParty(' + i + ')">' + btnText + '</button>' +
-                                '<button class="btn-small" style="' + lockBtnBg + '" onclick="toggleLock(' + i + ')">' + lockBtnText + '</button>' +
-                                '<button class="btn-small" style="background:linear-gradient(180deg, #fb7185 0%, #e11d48 100%); border-color:#fda4af; border-bottom: 2.5px solid #be123c;" onclick="releaseMonster(' + i + ')"' + (canRelease ? '' : ' disabled') + '>👋 お別れ</button>' +
-                                '</div>';
-                        }
-
-                        let skillHtml = "";
-                        if (showBoxSkills) {
-                            let innateList = getInnateSkills(inf.no);
-                            let rareSk = getRareSkillObj(n);
-                            let rSk = getSkillObj(n);
-                            let skParts = ["<div class='skill-panel'>"];
-                            for (let sIdx = 0; sIdx < innateList.length; sIdx++) {
-                                let isk = innateList[sIdx];
-                                skParts.push(renderSkillBadge("", "固:", isk.name, isk.desc));
-                            }
-                            if (rareSk) {
-                                skParts.push(renderSkillBadge("skill-badge-rare", "虹:", rareSk.name, rareSk.desc));
-                            }
-                            skParts.push(renderSkillBadge("skill-badge-add", "追:", rSk.name, rSk.desc));
-                            skParts.push("</div>");
-                            skillHtml = skParts.join("");
-                        }
-
-                        boxParts.push('<li class="' + liClass + '">' +
-                            '<div class="box-header-row"><span>' + bulkCheckHtml + emojiHtml + ' <b>No.' + inf.no + ' ' + n.n + rareStar + '</b>' + synthTag + godTag + zmbTag + rareTag + partyTag + lockTag + deadText + '</span><span><span style="font-weight:900; color:#0284c7;">Lv.' + n.lv + '</span> <span style="font-weight:900; font-size:10px; color:' + (capB > 0 ? '#7c3aed' : '#94a3b8') + ';">(+' + capB + ')</span></span></div>' +
-                            '<span class="status-text">HP:' + n.hp + '/' + n.m + ' 攻:' + n.at + ' 防:' + n.df + ' 素:' + n.sp + ' (EXP:' + expText + ')</span>' +
-                            skillHtml + actionBtns + '</li>');
-                    }
-                    if (boxParts.length === 0) {
-                        boxParts.push('<li class="compact-li" style="text-align:center; color:#64748b;">該当するモンスターがいません</li>');
-                    }
-                    list.innerHTML = boxParts.join("");
+            if (currentTab === "box" || currentTab === "mix") {
+                let capSum = 0, hpSum = 0, partyCnt = 0, statSig = "";
+                for (let i = 0; i < p.length; i++) {
+                    const m = p[i];
+                    capSum += (m.lvCapBonus || 0);
+                    hpSum += (m.m || 0);
+                    if (m.inParty) partyCnt++;
+                    statSig += m.lv + ":" + m.hp + ":" + m.ex + ":" + (m.skillId || 0) + ":" + (m.locked ? 1 : 0) + ":" + (m.isSynthBorn ? 1 : 0) + ":" + (m.gotSeq || 0) + ":" + (m.inParty ? (m.partyOrder || 1) : 0) + "|";
                 }
+                const boxSig = [p.length, inDungeon ? 1 : 0, boxSortMode, boxNoDesc ? 1 : 0, boxLvDesc ? 1 : 0, boxGotDesc ? 1 : 0, boxFilterMode, bulkReleaseMode ? 1 : 0, bulkSelectedMons.size, showBoxSkills ? 1 : 0, partyCnt, capSum, hpSum, statSig].join("_");
+                if (forceAll || boxSig !== lastRenderedBoxSig) {
+                    lastRenderedBoxSig = boxSig;
 
-                const mixList = document.getElementById("mixBoxList");
-                if (mixList) {
-                    let mixParts = [];
-                    for (let i = 0; i < p.length; i++) {
-                        let n = p[i];
-                        let inf = getMonData(n.n);
-                        if (!inf) continue;
-                        let isBossOrSpecial = (typeof inf.no === "number" && inf.no < 0) || inf.no === "A" || inf.no === "B";
-                        let isProtected = inDungeon || n.inParty || n.locked || isBossOrSpecial;
-                        let disAttr = isProtected ? "disabled" : "";
-                        let isZmb = isZombieMon(n);
-                        let isGod = isGodMon(n);
-                        let liClass = "compact-mix-li" + (isProtected ? " locked" : "") + (isGod ? " god-card" : (isZmb ? " zombie-card" : (n.isRare ? " rare-card" : "")));
-                        let rareTag = n.isRare ? "<span class='rare-badge'>✨色違い</span>" : "";
-                        let synthTag = n.isSynthBorn ? "<span class='synth-badge'>🧬配合1.2倍</span>" : "";
-                        let zmbTag = isZmb ? "<span class='zombie-badge'>💀廃国</span>" : "";
-                        let godTag = isGod ? "<span class='god-badge'>🌌星辰</span>" : "";
-                        let rareStar = n.isRare ? "✨" : "";
-                        let emojiHtml = (isZmb || isGod)
-                            ? renderMonEmojiHtml(n, "", "font-size:14px;")
-                            : (n.isRare ? ("<span class='rare-shiny-inline'>" + inf.a + "</span>") : inf.a);
-                        let tags = "";
-                        if (n.inParty) tags += " <span style='color:#059669;font-weight:900;font-size:10px;'>[参加中]</span>";
-                        if (n.locked) tags += "<span class='lock-badge'>🔒保護</span>";
-                        if (isBossOrSpecial) tags += " <span style='color:#dc2626;font-weight:900;font-size:10px;'>[配合不可]</span>";
-                        mixParts.push('<li class="' + liClass + '"><label><input type="checkbox" class="cb" value="' + i + '" onchange="onMixCbChange(this)" ' + disAttr + '> <span>' + emojiHtml + ' <b>No.' + inf.no + ' ' + n.n + rareStar + '</b> (Lv.' + n.lv + ')' + synthTag + godTag + zmbTag + rareTag + tags + '</span></label></li>');
+                    const partyOrderList = p.filter(m => m.inParty).sort((a, b) => (a.partyOrder || 0) - (b.partyOrder || 0));
+                    const list = document.getElementById("box");
+                    if (list && (forceAll || currentTab === "box")) {
+                        let boxParts = [];
+                        const canReleaseBase = p.length > 3;
+                        for (let i = 0; i < p.length; i++) {
+                            let n = p[i];
+                            if (!matchesBoxFilter(n)) continue;
+                            let inf = getMonData(n.n);
+                            if (!inf) continue;
+                            let isZmb = isZombieMon(n);
+                            let isGod = isGodMon(n);
+                            let liClass = "compact-li" + (inDungeon ? " locked" : "") + (isGod ? " god-card" : (isZmb ? " zombie-card" : (n.isRare ? " rare-card" : "")));
+                            let deadText = n.hp <= 0 ? " <span style='color:red;font-weight:bold;'>[戦闘不能]</span>" : "";
+                            let maxLv = getMaxLv(n);
+                            let capB = n.lvCapBonus || 0;
+                            let expText = n.lv >= maxLv ? (n.ex > 0 ? ("MAX(+" + n.ex + ")") : "MAX") : (n.ex + "/" + n.nx);
+                            let slotIdx = n.inParty ? (partyOrderList.indexOf(n) + 1) : 0;
+                            let partyTag = n.inParty ? (" <span style='color:#059669;font-weight:900;'>[参加中・" + slotIdx + "番手]</span>") : "";
+                            let lockTag = n.locked ? "<span class='lock-badge'>🔒保護</span>" : "";
+                            let rareTag = n.isRare ? "<span class='rare-badge'>✨色違い</span>" : "";
+                            let synthTag = n.isSynthBorn ? "<span class='synth-badge'>🧬配合1.2倍</span>" : "";
+                            let zmbTag = isZmb ? "<span class='zombie-badge'>💀廃国</span>" : "";
+                            let godTag = isGod ? "<span class='god-badge'>🌌星辰</span>" : "";
+                            let rareStar = n.isRare ? "✨" : "";
+                            let emojiHtml = (isZmb || isGod)
+                                ? renderMonEmojiHtml(n, "", "font-size:15px;")
+                                : (n.isRare ? ("<span class='rare-shiny-inline'>" + inf.a + "</span>") : inf.a);
+
+                            let bulkCheckHtml = "";
+                            if (bulkReleaseMode && !inDungeon) {
+                                if (!n.inParty && !n.locked) {
+                                    let isChk = bulkSelectedMons.has(n) ? " checked" : "";
+                                    bulkCheckHtml = '<label class="bulk-cb-label"><input type="checkbox"' + isChk + ' onchange="toggleBulkSelect(' + i + ', this.checked)">選択</label> ';
+                                } else {
+                                    bulkCheckHtml = '<span style="font-size:9.5px; color:#94a3b8; font-weight:800;">[保護]</span> ';
+                                }
+                            }
+
+                            let actionBtns = "";
+                            if (!inDungeon) {
+                                let btnText = n.inParty ? "🛡️ 戻す" : "⚔️ 戦闘に出す";
+                                let btnBg = n.inParty ? "background:linear-gradient(180deg, #94a3b8 0%, #64748b 100%); border-color:#cbd5e1; border-bottom: 2.5px solid #475569;" : "";
+                                let lockBtnText = n.locked ? "🔓 鍵解除" : "🔒 鍵";
+                                let lockBtnBg = n.locked
+                                    ? "background:linear-gradient(180deg, #fbbf24 0%, #d97706 100%); border-color:#fde68a; border-bottom: 2.5px solid #b45309;"
+                                    : "background:linear-gradient(180deg, #cbd5e1 0%, #94a3b8 100%); color:#334155; text-shadow:none; border-color:#e2e8f0; border-bottom: 2.5px solid #64748b;";
+                                let canRelease = !n.inParty && !n.locked && canReleaseBase;
+
+                                actionBtns = '<div class="box-btn-row">' +
+                                    '<button class="btn-small" style="' + btnBg + '" onclick="toggleParty(' + i + ')">' + btnText + '</button>' +
+                                    '<button class="btn-small" style="' + lockBtnBg + '" onclick="toggleLock(' + i + ')">' + lockBtnText + '</button>' +
+                                    '<button class="btn-small" style="background:linear-gradient(180deg, #fb7185 0%, #e11d48 100%); border-color:#fda4af; border-bottom: 2.5px solid #be123c;" onclick="releaseMonster(' + i + ')"' + (canRelease ? '' : ' disabled') + '>👋 お別れ</button>' +
+                                    '</div>';
+                            }
+
+                            let skillHtml = "";
+                            if (showBoxSkills) {
+                                let innateList = getInnateSkills(inf.no);
+                                let rareSk = getRareSkillObj(n);
+                                let rSk = getSkillObj(n);
+                                let skParts = ["<div class='skill-panel'>"];
+                                for (let sIdx = 0; sIdx < innateList.length; sIdx++) {
+                                    let isk = innateList[sIdx];
+                                    skParts.push(renderSkillBadge("", "固:", isk.name, isk.desc));
+                                }
+                                if (rareSk) {
+                                    skParts.push(renderSkillBadge("skill-badge-rare", "虹:", rareSk.name, rareSk.desc));
+                                }
+                                skParts.push(renderSkillBadge("skill-badge-add", "追:", rSk.name, rSk.desc));
+                                skParts.push("</div>");
+                                skillHtml = skParts.join("");
+                            }
+
+                            boxParts.push('<li class="' + liClass + '">' +
+                                '<div class="box-header-row"><span>' + bulkCheckHtml + emojiHtml + ' <b>No.' + inf.no + ' ' + n.n + rareStar + '</b>' + synthTag + godTag + zmbTag + rareTag + partyTag + lockTag + deadText + '</span><span><span style="font-weight:900; color:#0284c7;">Lv.' + n.lv + '</span> <span style="font-weight:900; font-size:10px; color:' + (capB > 0 ? '#7c3aed' : '#94a3b8') + ';">(+' + capB + ')</span></span></div>' +
+                                '<span class="status-text">HP:' + n.hp + '/' + n.m + ' 攻:' + n.at + ' 防:' + n.df + ' 素:' + n.sp + ' (EXP:' + expText + ')</span>' +
+                                skillHtml + actionBtns + '</li>');
+                        }
+                        if (boxParts.length === 0) {
+                            boxParts.push('<li class="compact-li" style="text-align:center; color:#64748b;">該当するモンスターがいません</li>');
+                        }
+                        list.innerHTML = boxParts.join("");
                     }
-                    mixList.innerHTML = mixParts.join("");
-                    updateMixButtonPreview();
-                }
 
-                if (showMixAssist) renderMixAssist();
+                    const mixList = document.getElementById("mixBoxList");
+                    if (mixList && (forceAll || currentTab === "mix")) {
+                        let mixParts = [];
+                        for (let i = 0; i < p.length; i++) {
+                            let n = p[i];
+                            let inf = getMonData(n.n);
+                            if (!inf) continue;
+                            let isBossOrSpecial = (typeof inf.no === "number" && inf.no < 0) || inf.no === "A" || inf.no === "B";
+                            let isProtected = inDungeon || n.inParty || n.locked || isBossOrSpecial;
+                            let disAttr = isProtected ? "disabled" : "";
+                            let isZmb = isZombieMon(n);
+                            let isGod = isGodMon(n);
+                            let liClass = "compact-mix-li" + (isProtected ? " locked" : "") + (isGod ? " god-card" : (isZmb ? " zombie-card" : (n.isRare ? " rare-card" : "")));
+                            let rareTag = n.isRare ? "<span class='rare-badge'>✨色違い</span>" : "";
+                            let synthTag = n.isSynthBorn ? "<span class='synth-badge'>🧬配合1.2倍</span>" : "";
+                            let zmbTag = isZmb ? "<span class='zombie-badge'>💀廃国</span>" : "";
+                            let godTag = isGod ? "<span class='god-badge'>🌌星辰</span>" : "";
+                            let rareStar = n.isRare ? "✨" : "";
+                            let emojiHtml = (isZmb || isGod)
+                                ? renderMonEmojiHtml(n, "", "font-size:14px;")
+                                : (n.isRare ? ("<span class='rare-shiny-inline'>" + inf.a + "</span>") : inf.a);
+                            let tags = "";
+                            if (n.inParty) tags += " <span style='color:#059669;font-weight:900;font-size:10px;'>[参加中]</span>";
+                            if (n.locked) tags += "<span class='lock-badge'>🔒保護</span>";
+                            if (isBossOrSpecial) tags += " <span style='color:#dc2626;font-weight:900;font-size:10px;'>[配合不可]</span>";
+                            mixParts.push('<li class="' + liClass + '"><label><input type="checkbox" class="cb" value="' + i + '" onchange="onMixCbChange(this)" ' + disAttr + '> <span>' + emojiHtml + ' <b>No.' + inf.no + ' ' + n.n + rareStar + '</b> (Lv.' + n.lv + ')' + synthTag + godTag + zmbTag + rareTag + tags + '</span></label></li>');
+                        }
+                        mixList.innerHTML = mixParts.join("");
+                        updateMixButtonPreview();
+                    }
+
+                    if (showMixAssist && currentTab === "mix") renderMixAssist();
+                }
             }
 
-            const postGameUnlocked = (maxClearStg >= 1000);
-            const zukanSig = (postGameUnlocked ? "1" : "0") + "|" + zukanSubTab + "|" + zukanRange + "|" + zk.slice().sort().join(",") + "|" + seen.slice().sort().join(",") + "|" + rareZk.slice().sort().join(",") + "|" + rareSeen.slice().sort().join(",");
+            if (currentTab === "zukan") {
+                const postGameUnlocked = (maxClearStg >= 1000);
+                const zukanSig = (postGameUnlocked ? "1" : "0") + "|" + zukanSubTab + "|" + zukanRange + "|" + zk.slice().sort().join(",") + "|" + seen.slice().sort().join(",") + "|" + rareZk.slice().sort().join(",") + "|" + rareSeen.slice().sort().join(",");
 
-            if (currentTab === "zukan" && (forceAll || zukanSig !== lastRenderedZukanSig)) {
-                lastRenderedZukanSig = zukanSig;
+                if (forceAll || zukanSig !== lastRenderedZukanSig) {
+                    lastRenderedZukanSig = zukanSig;
 
-                const rangeRow = document.getElementById("zukanRangeRow");
-                if (rangeRow) {
-                    rangeRow.style.display = (zukanSubTab === "normal" || zukanSubTab === "rare") ? "flex" : "none";
-                }
-                const rangeEndBtn = document.getElementById("zkRange_81_120");
-                if (rangeEndBtn) {
-                    rangeEndBtn.textContent = postGameUnlocked ? "No.81〜120" : "No.81〜100";
-                }
-
-                const normalKeys = Object.keys(D).filter(k => postGameUnlocked || D[k].no <= 100);
-                const normalFoundCount = normalKeys.filter(k => zk.includes(k)).length;
-                const rareFoundCount = normalKeys.filter(k => rareZk.includes(k)).length;
-                const bossKeys = Object.keys(BOSS_D).filter(k => postGameUnlocked || BOSS_D[k].stage <= 1000);
-                const bossFoundCount = bossKeys.filter(k => zk.includes(k)).length;
-                const bossRareFoundCount = bossKeys.filter(k => rareZk.includes(k)).length;
-                const spA = "廃国のゾンビ絵文字勇者";
-                const spB = "星辰の神龍";
-                const spFound = (zk.includes(spA) ? 1 : 0) + (zk.includes(spB) ? 1 : 0);
-
-                const totalBadge = document.getElementById("zukanTotalBadge");
-                const zukanBadge = document.getElementById("zukanCountBadge");
-                const rareZukanBadge1 = document.getElementById("rareZukanCountBadge");
-                const rareZukanBadge2 = document.getElementById("rareZukanSubBadge");
-                if (totalBadge) totalBadge.innerText = "(合計 " + getTotalZukanCount() + "種)";
-                if (zukanBadge) zukanBadge.innerText = "通常(" + normalFoundCount + "/" + normalKeys.length + "種)";
-                if (rareZukanBadge1) rareZukanBadge1.innerText = " / ✨色違い(" + rareFoundCount + "/" + normalKeys.length + "種)";
-                if (rareZukanBadge2) rareZukanBadge2.innerText = "(" + rareFoundCount + "/" + normalKeys.length + "種)";
-
-                const bBadge1 = document.getElementById("bossZukanCountBadge");
-                const bBadge2 = document.getElementById("bossZukanSubBadge");
-                const brBadge1 = document.getElementById("bossRareZukanCountBadge");
-                const brBadge2 = document.getElementById("bossRareZukanSubBadge");
-                if (bBadge1) bBadge1.innerText = " / 👑ボス(" + bossFoundCount + "/" + bossKeys.length + "種)";
-                if (bBadge2) bBadge2.innerText = "(" + bossFoundCount + "/" + bossKeys.length + "種)";
-                if (brBadge1) brBadge1.innerText = " / 👑✨ボス色違い(" + bossRareFoundCount + "/" + bossKeys.length + "種)";
-                if (brBadge2) brBadge2.innerText = "(" + bossRareFoundCount + "/" + bossKeys.length + "種)";
-
-                const spBadge1 = document.getElementById("specialZukanCountBadge");
-                const spBadge2 = document.getElementById("specialZukanSubBadge");
-                if (spBadge1) spBadge1.innerText = " / 💀特別(" + spFound + "/2種)";
-                if (spBadge2) spBadge2.innerText = "(" + spFound + "/2種)";
-
-                const synthResults = new Set(Object.values(R));
-                const filteredNormalKeys = normalKeys.filter(k => matchesZukanRange(D[k].no));
-
-                if (zukanSubTab === "normal") {
-                    const zkDiv = document.getElementById("zk");
-                    if (zkDiv) {
-                        let zkParts = [];
-                        filteredNormalKeys.forEach((k) => {
-                            if (zk.includes(k)) {
-                                zkParts.push('<div class="zukan-item">' + D[k].a + '<br>No.' + D[k].no + '<br>' + k + '</div>');
-                            } else {
-                                const isSynth = synthResults.has(k);
-                                const clickFn = isSynth ? ('showRecipeHint(\'' + k + '\')') : ('showWildHint(\'' + k + '\')');
-                                const borderCol = isSynth ? '#93c5fd' : '#cbd5e1';
-                                const hintText = isSynth ? '💡配合ヒント' : '📍出現ヒント';
-                                const iconHtml = seen.includes(k) ? ('<span class="silhouette">' + D[k].a + '</span>') : '❓';
-                                zkParts.push('<div class="zukan-unknown" style="cursor:pointer; border-color:' + borderCol + ';" onclick="' + clickFn + '">' + iconHtml + '<br>No.' + D[k].no + '<br>' + hintText + '</div>');
-                            }
-                        });
-                        zkDiv.innerHTML = zkParts.join("");
+                    const rangeRow = document.getElementById("zukanRangeRow");
+                    if (rangeRow) {
+                        rangeRow.style.display = (zukanSubTab === "normal" || zukanSubTab === "rare") ? "flex" : "none";
                     }
-                } else if (zukanSubTab === "rare") {
-                    const rareZkDiv = document.getElementById("rareZk");
-                    if (rareZkDiv) {
-                        let rParts = [];
-                        filteredNormalKeys.forEach((k) => {
-                            if (rareZk.includes(k)) {
-                                rParts.push('<div class="zukan-item rare-card"><span class="rare-shiny-zukan">' + D[k].a + '</span><br><span style="color:#d97706;">No.' + D[k].no + '</span><br>' + k + '✨</div>');
-                            } else {
-                                const iconHtml = rareSeen.includes(k) ? ('<span class="silhouette">' + D[k].a + '</span>') : '❓';
-                                rParts.push('<div class="zukan-unknown" style="cursor:pointer; border-color:#fcd34d;" onclick="showRareHint(\'' + k + '\')">' + iconHtml + '<br>No.' + D[k].no + '<br>✨色違いヒント</div>');
-                            }
-                        });
-                        rareZkDiv.innerHTML = rParts.join("");
+                    const rangeEndBtn = document.getElementById("zkRange_81_120");
+                    if (rangeEndBtn) {
+                        rangeEndBtn.textContent = postGameUnlocked ? "No.81〜120" : "No.81〜100";
                     }
-                } else if (zukanSubTab === "boss") {
-                    const bossZkDiv = document.getElementById("bossZk");
-                    if (bossZkDiv) {
-                        let bParts = [];
-                        bossKeys.forEach((k) => {
-                            const bInf = BOSS_D[k];
-                            if (zk.includes(k)) {
-                                bParts.push('<div class="zukan-item" style="border-color:#fca5a5; background:linear-gradient(180deg,#ffffff 0%,#fef2f2 100%);">' + bInf.a + '<br><span style="color:#dc2626;">No.' + bInf.no + '</span><br>' + k + '</div>');
-                            } else {
-                                const bossIconHtml = seen.includes(k) ? ('<span class="silhouette">' + bInf.a + '</span>') : '❓';
-                                bParts.push('<div class="zukan-unknown" style="cursor:pointer; border-color:#fecaca;" onclick="showBossHint(\'' + k + '\')">' + bossIconHtml + '<br>No.' + bInf.no + '<br>' + bInf.stage + '階ボス</div>');
-                            }
-                        });
-                        bossZkDiv.innerHTML = bParts.join("");
-                    }
-                } else if (zukanSubTab === "bossRare") {
-                    const bossRareZkDiv = document.getElementById("bossRareZk");
-                    if (bossRareZkDiv) {
-                        let brParts = [];
-                        bossKeys.forEach((k) => {
-                            const bInf = BOSS_D[k];
-                            if (rareZk.includes(k)) {
-                                brParts.push('<div class="zukan-item rare-card"><span class="rare-shiny-zukan">' + bInf.a + '</span><br><span style="color:#db2777;">No.' + bInf.no + '</span><br>' + k + '✨</div>');
-                            } else {
-                                const bossRareIconHtml = rareSeen.includes(k) ? ('<span class="silhouette">' + bInf.a + '</span>') : '❓';
-                                brParts.push('<div class="zukan-unknown" style="cursor:pointer; border-color:#f9a8d4;" onclick="showBossRareHint(\'' + k + '\')">' + bossRareIconHtml + '<br>No.' + bInf.no + '<br>✨' + bInf.stage + '階ボス</div>');
-                            }
-                        });
-                        bossRareZkDiv.innerHTML = brParts.join("");
-                    }
-                } else if (zukanSubTab === "special") {
-                    const spZkDiv = document.getElementById("specialZk");
-                    if (spZkDiv) {
-                        const zh = SPECIAL_D[spA];
-                        const gd = SPECIAL_D[spB];
-                        let spHtml = "";
-                        if (zk.includes(spA)) {
-                            spHtml += '<div class="zukan-item zombie-card">' + renderMonEmojiHtml(spA, "", "font-size:20px;") + '<br><span style="color:#14532d;">No.' + zh.no + '</span><br>' + spA + '</div>';
-                        } else {
-                            const zhIconHtml = seen.includes(spA) ? ('<span class="silhouette">' + zh.a + '</span>') : '❓';
-                            spHtml += '<div class="zukan-unknown" style="cursor:pointer; border-color:#86efac;" onclick="showZombieHeroHint()">' + zhIconHtml + '<br>No.' + zh.no + '<br>💀遭遇ヒント</div>';
+
+                    const normalKeys = Object.keys(D).filter(k => postGameUnlocked || D[k].no <= 100);
+                    const normalFoundCount = normalKeys.filter(k => zk.includes(k)).length;
+                    const rareFoundCount = normalKeys.filter(k => rareZk.includes(k)).length;
+                    const bossKeys = Object.keys(BOSS_D).filter(k => postGameUnlocked || BOSS_D[k].stage <= 1000);
+                    const bossFoundCount = bossKeys.filter(k => zk.includes(k)).length;
+                    const bossRareFoundCount = bossKeys.filter(k => rareZk.includes(k)).length;
+                    const spA = "廃国のゾンビ絵文字勇者";
+                    const spB = "星辰の神龍";
+                    const spFound = (zk.includes(spA) ? 1 : 0) + (zk.includes(spB) ? 1 : 0);
+
+                    const totalBadge = document.getElementById("zukanTotalBadge");
+                    const zukanBadge = document.getElementById("zukanCountBadge");
+                    const rareZukanBadge1 = document.getElementById("rareZukanCountBadge");
+                    const rareZukanBadge2 = document.getElementById("rareZukanSubBadge");
+                    if (totalBadge) totalBadge.innerText = "(合計 " + getTotalZukanCount() + "種)";
+                    if (zukanBadge) zukanBadge.innerText = "通常(" + normalFoundCount + "/" + normalKeys.length + "種)";
+                    if (rareZukanBadge1) rareZukanBadge1.innerText = " / ✨色違い(" + rareFoundCount + "/" + normalKeys.length + "種)";
+                    if (rareZukanBadge2) rareZukanBadge2.innerText = "(" + rareFoundCount + "/" + normalKeys.length + "種)";
+
+                    const bBadge1 = document.getElementById("bossZukanCountBadge");
+                    const bBadge2 = document.getElementById("bossZukanSubBadge");
+                    const brBadge1 = document.getElementById("bossRareZukanCountBadge");
+                    const brBadge2 = document.getElementById("bossRareZukanSubBadge");
+                    if (bBadge1) bBadge1.innerText = " / 👑ボス(" + bossFoundCount + "/" + bossKeys.length + "種)";
+                    if (bBadge2) bBadge2.innerText = "(" + bossFoundCount + "/" + bossKeys.length + "種)";
+                    if (brBadge1) brBadge1.innerText = " / 👑✨ボス色違い(" + bossRareFoundCount + "/" + bossKeys.length + "種)";
+                    if (brBadge2) brBadge2.innerText = "(" + bossRareFoundCount + "/" + bossKeys.length + "種)";
+
+                    const spBadge1 = document.getElementById("specialZukanCountBadge");
+                    const spBadge2 = document.getElementById("specialZukanSubBadge");
+                    if (spBadge1) spBadge1.innerText = " / 💀特別(" + spFound + "/2種)";
+                    if (spBadge2) spBadge2.innerText = "(" + spFound + "/2種)";
+
+                    const synthResults = new Set(Object.values(R));
+                    const filteredNormalKeys = normalKeys.filter(k => matchesZukanRange(D[k].no));
+
+                    if (zukanSubTab === "normal") {
+                        const zkDiv = document.getElementById("zk");
+                        if (zkDiv) {
+                            let zkParts = [];
+                            filteredNormalKeys.forEach((k) => {
+                                if (zk.includes(k)) {
+                                    zkParts.push('<div class="zukan-item">' + D[k].a + '<br>No.' + D[k].no + '<br>' + k + '</div>');
+                                } else {
+                                    const isSynth = synthResults.has(k);
+                                    const clickFn = isSynth ? ('showRecipeHint(\'' + k + '\')') : ('showWildHint(\'' + k + '\')');
+                                    const borderCol = isSynth ? '#93c5fd' : '#cbd5e1';
+                                    const hintText = isSynth ? '💡配合ヒント' : '📍出現ヒント';
+                                    const iconHtml = seen.includes(k) ? ('<span class="silhouette">' + D[k].a + '</span>') : '❓';
+                                    zkParts.push('<div class="zukan-unknown" style="cursor:pointer; border-color:' + borderCol + ';" onclick="' + clickFn + '">' + iconHtml + '<br>No.' + D[k].no + '<br>' + hintText + '</div>');
+                                }
+                            });
+                            zkDiv.innerHTML = zkParts.join("");
                         }
-                        if (zk.includes(spB)) {
-                            spHtml += '<div class="zukan-item god-card">' + renderMonEmojiHtml(spB, "", "font-size:20px;") + '<br><span style="color:#b45309;">No.' + gd.no + '</span><br>' + spB + '</div>';
-                        } else {
-                            const gdIconHtml = seen.includes(spB) ? ('<span class="silhouette">' + gd.a + '</span>') : '❓';
-                            spHtml += '<div class="zukan-unknown" style="cursor:pointer; border-color:#fcd34d;" onclick="showGodEntityHint()">' + gdIconHtml + '<br>No.' + gd.no + '<br>🌌遭遇ヒント</div>';
+                    } else if (zukanSubTab === "rare") {
+                        const rareZkDiv = document.getElementById("rareZk");
+                        if (rareZkDiv) {
+                            let rParts = [];
+                            filteredNormalKeys.forEach((k) => {
+                                if (rareZk.includes(k)) {
+                                    rParts.push('<div class="zukan-item rare-card"><span class="rare-shiny-zukan">' + D[k].a + '</span><br><span style="color:#d97706;">No.' + D[k].no + '</span><br>' + k + '✨</div>');
+                                } else {
+                                    const iconHtml = rareSeen.includes(k) ? ('<span class="silhouette">' + D[k].a + '</span>') : '❓';
+                                    rParts.push('<div class="zukan-unknown" style="cursor:pointer; border-color:#fcd34d;" onclick="showRareHint(\'' + k + '\')">' + iconHtml + '<br>No.' + D[k].no + '<br>✨色違いヒント</div>');
+                                }
+                            });
+                            rareZkDiv.innerHTML = rParts.join("");
                         }
-                        spZkDiv.innerHTML = spHtml;
+                    } else if (zukanSubTab === "boss") {
+                        const bossZkDiv = document.getElementById("bossZk");
+                        if (bossZkDiv) {
+                            let bParts = [];
+                            bossKeys.forEach((k) => {
+                                const bInf = BOSS_D[k];
+                                if (zk.includes(k)) {
+                                    bParts.push('<div class="zukan-item" style="border-color:#fca5a5; background:linear-gradient(180deg,#ffffff 0%,#fef2f2 100%);">' + bInf.a + '<br><span style="color:#dc2626;">No.' + bInf.no + '</span><br>' + k + '</div>');
+                                } else {
+                                    const bossIconHtml = seen.includes(k) ? ('<span class="silhouette">' + bInf.a + '</span>') : '❓';
+                                    bParts.push('<div class="zukan-unknown" style="cursor:pointer; border-color:#fecaca;" onclick="showBossHint(\'' + k + '\')">' + bossIconHtml + '<br>No.' + bInf.no + '<br>' + bInf.stage + '階ボス</div>');
+                                }
+                            });
+                            bossZkDiv.innerHTML = bParts.join("");
+                        }
+                    } else if (zukanSubTab === "bossRare") {
+                        const bossRareZkDiv = document.getElementById("bossRareZk");
+                        if (bossRareZkDiv) {
+                            let brParts = [];
+                            bossKeys.forEach((k) => {
+                                const bInf = BOSS_D[k];
+                                if (rareZk.includes(k)) {
+                                    brParts.push('<div class="zukan-item rare-card"><span class="rare-shiny-zukan">' + bInf.a + '</span><br><span style="color:#db2777;">No.' + bInf.no + '</span><br>' + k + '✨</div>');
+                                } else {
+                                    const bossRareIconHtml = rareSeen.includes(k) ? ('<span class="silhouette">' + bInf.a + '</span>') : '❓';
+                                    brParts.push('<div class="zukan-unknown" style="cursor:pointer; border-color:#f9a8d4;" onclick="showBossRareHint(\'' + k + '\')">' + bossRareIconHtml + '<br>No.' + bInf.no + '<br>✨' + bInf.stage + '階ボス</div>');
+                                }
+                            });
+                            bossRareZkDiv.innerHTML = brParts.join("");
+                        }
+                    } else if (zukanSubTab === "special") {
+                        const spZkDiv = document.getElementById("specialZk");
+                        if (spZkDiv) {
+                            const zh = SPECIAL_D[spA];
+                            const gd = SPECIAL_D[spB];
+                            let spHtml = "";
+                            if (zk.includes(spA)) {
+                                spHtml += '<div class="zukan-item zombie-card">' + renderMonEmojiHtml(spA, "", "font-size:20px;") + '<br><span style="color:#14532d;">No.' + zh.no + '</span><br>' + spA + '</div>';
+                            } else {
+                                const zhIconHtml = seen.includes(spA) ? ('<span class="silhouette">' + zh.a + '</span>') : '❓';
+                                spHtml += '<div class="zukan-unknown" style="cursor:pointer; border-color:#86efac;" onclick="showZombieHeroHint()">' + zhIconHtml + '<br>No.' + zh.no + '<br>💀遭遇ヒント</div>';
+                            }
+                            if (zk.includes(spB)) {
+                                spHtml += '<div class="zukan-item god-card">' + renderMonEmojiHtml(spB, "", "font-size:20px;") + '<br><span style="color:#b45309;">No.' + gd.no + '</span><br>' + spB + '</div>';
+                            } else {
+                                const gdIconHtml = seen.includes(spB) ? ('<span class="silhouette">' + gd.a + '</span>') : '❓';
+                                spHtml += '<div class="zukan-unknown" style="cursor:pointer; border-color:#fcd34d;" onclick="showGodEntityHint()">' + gdIconHtml + '<br>No.' + gd.no + '<br>🌌遭遇ヒント</div>';
+                            }
+                            spZkDiv.innerHTML = spHtml;
+                        }
                     }
                 }
             }
@@ -8332,15 +8428,15 @@
             }
         }
         function playSkillEffect(attacker, isPlayerAttack, fxEmojis, delayMs = 0) {
-            if (!attacker || attacker.hp <= 0) return;
+            if (currentTab !== "battle" || document.hidden || !attacker || attacker.hp <= 0) return;
             const spdDiv = battleSpeed;
             const isEnemySide = !isPlayerAttack;
 
             scheduleBattleTimer(() => {
-                if (!attacker || attacker.hp <= 0) return;
+                if (currentTab !== "battle" || document.hidden || !attacker || attacker.hp <= 0) return;
                 const fxLayer = document.getElementById("fxLayer");
                 if (!fxLayer) return;
-                while (fxLayer.childElementCount >= 14 && fxLayer.firstChild) {
+                while (fxLayer.childElementCount >= 12 && fxLayer.firstChild) {
                     fxLayer.firstChild.remove();
                 }
 
@@ -8995,12 +9091,13 @@
             const spdDiv = battleSpeed;
             const activeAlly = aliveParty[0];
             const currentEnemy = eg[0];
-            const logBox = document.getElementById("battleLog");
-            const mySideEl = document.getElementById("mySide");
-            const eSideEl = document.getElementById("eSide");
+            const isBattleVis = (currentTab === "battle" && !document.hidden);
+            const logBox = isBattleVis ? document.getElementById("battleLog") : null;
+            const mySideEl = isBattleVis ? document.getElementById("mySide") : null;
+            const eSideEl = isBattleVis ? document.getElementById("eSide") : null;
             if (mySideEl) mySideEl.classList.remove("atk-forward-my", "atk-forward-e", "hit-flash");
             if (eSideEl) eSideEl.classList.remove("atk-forward-my", "atk-forward-e", "hit-flash");
-            const bBoxInit = document.getElementById("battleBox");
+            const bBoxInit = isBattleVis ? document.getElementById("battleBox") : null;
             if (bBoxInit) bBoxInit.classList.remove("shake-hit");
 
             let turnLog = "";
@@ -9013,22 +9110,24 @@
                     return;
                 }
 
-                if (isPlayerAttack) {
-                    if (mySideEl) mySideEl.classList.add("atk-forward-my");
-                    spawnBattleBeam(attacker, false, defender, true, "#38bdf8");
-                    scheduleBattleTimer(() => { if (mySideEl) mySideEl.classList.remove("atk-forward-my"); }, Math.floor(220 / spdDiv));
-                    scheduleBattleTimer(() => {
-                        if (eSideEl) eSideEl.classList.add("hit-flash");
-                        scheduleBattleTimer(() => { if (eSideEl) eSideEl.classList.remove("hit-flash"); }, Math.floor(380 / spdDiv));
-                    }, Math.floor(90 / spdDiv));
-                } else {
-                    if (eSideEl) eSideEl.classList.add("atk-forward-e");
-                    spawnBattleBeam(attacker, true, defender, false, "#f87171");
-                    scheduleBattleTimer(() => { if (eSideEl) eSideEl.classList.remove("atk-forward-e"); }, Math.floor(220 / spdDiv));
-                    scheduleBattleTimer(() => {
-                        if (mySideEl) mySideEl.classList.add("hit-flash");
-                        scheduleBattleTimer(() => { if (mySideEl) mySideEl.classList.remove("hit-flash"); }, Math.floor(380 / spdDiv));
-                    }, Math.floor(90 / spdDiv));
+                if (isBattleVis) {
+                    if (isPlayerAttack) {
+                        if (mySideEl) mySideEl.classList.add("atk-forward-my");
+                        spawnBattleBeam(attacker, false, defender, true, "#38bdf8");
+                        scheduleBattleTimer(() => { if (mySideEl) mySideEl.classList.remove("atk-forward-my"); }, Math.floor(220 / spdDiv));
+                        scheduleBattleTimer(() => {
+                            if (eSideEl) eSideEl.classList.add("hit-flash");
+                            scheduleBattleTimer(() => { if (eSideEl) eSideEl.classList.remove("hit-flash"); }, Math.floor(380 / spdDiv));
+                        }, Math.floor(90 / spdDiv));
+                    } else {
+                        if (eSideEl) eSideEl.classList.add("atk-forward-e");
+                        spawnBattleBeam(attacker, true, defender, false, "#f87171");
+                        scheduleBattleTimer(() => { if (eSideEl) eSideEl.classList.remove("atk-forward-e"); }, Math.floor(220 / spdDiv));
+                        scheduleBattleTimer(() => {
+                            if (mySideEl) mySideEl.classList.add("hit-flash");
+                            scheduleBattleTimer(() => { if (mySideEl) mySideEl.classList.remove("hit-flash"); }, Math.floor(380 / spdDiv));
+                        }, Math.floor(90 / spdDiv));
+                    }
                 }
 
                 if (defender.nullifyOnce) {
@@ -9054,11 +9153,10 @@
                         turnLog += "💥会心の一撃！ ";
                         playSkillEffect(attacker, isPlayerAttack, "💥⚡", 0);
                         spawnBattleBurstAtMonster(defender, isPlayerAttack, "#facc15", 18);
-                        const bBox = document.getElementById("battleBox");
-                        if (bBox) {
-                            bBox.classList.remove("shake-hit");
-                            void bBox.offsetWidth;
-                            bBox.classList.add("shake-hit");
+                        if (bBoxInit) {
+                            bBoxInit.classList.remove("shake-hit");
+                            void bBoxInit.offsetWidth;
+                            bBoxInit.classList.add("shake-hit");
                         }
                     } else {
                         spawnBattleBurstAtMonster(defender, isPlayerAttack, isPlayerAttack ? "#38bdf8" : "#f87171", 10);
@@ -9307,6 +9405,7 @@
                                                     n: currentEnemy.n, lv: joinLv, lvCapBonus: 0, m: stJoin.m, hp: stJoin.m, at: stJoin.at, df: stJoin.df, sp: stJoin.sp,
                                                     ex: 0, nx: stJoin.nx, inParty: false, partyOrder: 0, locked: false,
                                                     bossFourthApplied: isBossUnit,
+                                                    bossScaleFixedV2: isBossUnit,
                                                     isRare: isRareNew, isSynthBorn: false, rareSkillId: isRareNew ? (currentEnemy.rareSkillId || getRandomRareSkillId()) : 0,
                                                     skillId: getRandomSkillId()
                                                 });
@@ -9480,7 +9579,8 @@
                                 if (eSideEl) eSideEl.classList.remove("atk-forward-my", "atk-forward-e", "hit-flash");
                                 if (bBoxInit) bBoxInit.classList.remove("shake-hit");
 
-                                if (!currentEvent && logBox) logBox.innerText = turnLog;
+                                const finalLogEl = document.getElementById("battleLog");
+                                if (!currentEvent && finalLogEl) finalLogEl.innerText = turnLog;
                                 saveGame();
                                 isTurnRunning = false;
 
@@ -9635,10 +9735,12 @@
         let isParsingEmoji = false;
         let pendingEmojiTargets = new Set();
         let emojiBatchRaf = null;
+        const HAS_EMOJI_RE = /[\u2600-\u27BF\uD83C-\uDBFF\u2300-\u23FF\u2B00-\u2BFF]/;
 
         function applyTwemoji(target) {
             if (typeof twemoji === "undefined" || !target || isParsingEmoji) return;
             if (target.nodeType !== 1 && target.nodeType !== 9) return;
+            if (target !== document.body && target.textContent && !HAS_EMOJI_RE.test(target.textContent)) return;
             isParsingEmoji = true;
             try {
                 if (emojiObserver) emojiObserver.disconnect();
@@ -9690,7 +9792,10 @@
                 for (let i = 0; i < mutations.length; i++) {
                     const m = mutations[i];
                     if (m.type === "characterData") {
-                        if (m.target && m.target.parentElement) pendingEmojiTargets.add(m.target.parentElement);
+                        const val = m.target && m.target.nodeValue;
+                        if (val && HAS_EMOJI_RE.test(val) && m.target.parentElement) {
+                            pendingEmojiTargets.add(m.target.parentElement);
+                        }
                     } else if (m.type === "childList" && m.addedNodes && m.addedNodes.length > 0 && m.target) {
                         if (m.target.id === "fxLayer") {
                             for (let k = 0; k < m.addedNodes.length; k++) {
@@ -9700,7 +9805,15 @@
                                 }
                             }
                         } else {
-                            pendingEmojiTargets.add(m.target);
+                            let hasEmojiNode = false;
+                            for (let k = 0; k < m.addedNodes.length; k++) {
+                                const nd = m.addedNodes[k];
+                                if (nd && nd.textContent && HAS_EMOJI_RE.test(nd.textContent)) {
+                                    hasEmojiNode = true;
+                                    break;
+                                }
+                            }
+                            if (hasEmojiNode) pendingEmojiTargets.add(m.target);
                         }
                     }
                 }
@@ -9727,8 +9840,14 @@
             if (window.__START_REQUESTED__) {
                 startGame();
             }
+            document.addEventListener("visibilitychange", () => {
+                if (!document.hidden && ensureDailyQuestCurrent()) {
+                    saveGame();
+                    renderMissions(true);
+                }
+            });
             setInterval(() => {
-                if (ensureDailyQuestCurrent()) {
+                if (!document.hidden && ensureDailyQuestCurrent()) {
                     saveGame();
                     renderMissions(true);
                 }
@@ -9954,7 +10073,6 @@
             if (!m) return "";
             return String(m.gotSeq || 0) + "|" + m.n + "|" + (m.m || 0) + "|" + (m.lv || 1) + "|" + (m.isRare ? 1 : 0) + "|" + (m.isSynthBorn ? 1 : 0);
         }
-
         function updateHpSelectUI(forceSync = false) {
             const listEl = document.getElementById("rk-hp-list");
             const countEl = document.getElementById("rk-hp-count");
@@ -10847,7 +10965,7 @@
         updateHpSelectUI(true);
         updateCurrentDisplay();
         setInterval(() => {
-            if (typeof currentTab === "undefined" || currentTab === "ranking") {
+            if (!document.hidden && (typeof currentTab === "undefined" || currentTab === "ranking")) {
                 updateCurrentDisplay();
             }
         }, 5000);
