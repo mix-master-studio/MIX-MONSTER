@@ -7036,18 +7036,18 @@
                 const raised = addMixBonusCapped(0.002);
                 seStageClear();
                 msg = raised
-                    ? ("🏪 商店で『🕯️小さなろうそく』を受け取った！【効果】永続で配合成功率が+0.2%された（現在" + getMixPctText() + "%）。そして出国した！")
+                    ? ("🏪 商店で『🕯️小さなろうそく』を受け取った！【効果】永続的に配合成功率が+0.2%された（現在" + getMixPctText() + "%）。そして出国した！")
                     : ("🏪 商店で『🕯️小さなろうそく』を受け取った！【効果】配合確率は上限75%に達しているため上がらなかった。そして出国した！");
             } else if (choice === 12) {
                 const raised = addWildJoinBonusCapped(0.001);
                 seStageClear();
                 msg = raised
-                    ? "🏪 商店で『🍯甘いミツ』を受け取った！【効果】永続で野生モンスターの加入率が+0.1%された。そして出国した！"
+                    ? "🏪 商店で『🍯甘いミツ』を受け取った！【効果】永続的に野生モンスターの加入率が+0.1%された。そして出国した！"
                     : "🏪 商店で『🍯甘いミツ』を受け取った！【効果】野生モンスターの加入率は上限5%に達しているため上がらなかった。そして出国した！";
             } else if (choice === 13) {
                 expBonusRate = Math.round((expBonusRate + 0.03) * 1000) / 1000;
                 seStageClear();
-                msg = "🏪 商店で『📜古びた羊皮紙』を受け取った！【効果】永続で獲得EXPが+3%された。そして出国した！";
+                msg = "🏪 商店で『📜古びた羊皮紙』を受け取った！【効果】永続的に獲得EXPが+3%された。そして出国した！";
             } else if (choice === 14) {
                 const top = p.filter(m => m.inParty).sort((a, b) => (a.partyOrder || 0) - (b.partyOrder || 0))[0];
                 const g = top ? levelUpMonster(top, 1) : 0;
