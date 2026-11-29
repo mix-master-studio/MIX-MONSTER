@@ -6578,7 +6578,7 @@
                 expBonusRate = Math.round((expBonusRate + 0.05) * 1000) / 1000;
                 const raised = addMixBonusCapped(0.003);
                 seStageClear();
-                msg = "👳 旅商人から『🪙古びた金貨』を受け取った！【効果】永続で獲得EXP+5%" + (raised ? ("・配合確率+0.3%された（現在" + getMixPctText() + "%）。") : "された（配合確率は上限75%に達しています）。");
+                msg = "👳 旅商人から『🪙古びた金貨』を受け取った！【効果】永続的に獲得EXP+5%" + (raised ? ("・配合確率+0.3%された（現在" + getMixPctText() + "%）。") : "された（配合確率は上限75%に達しています）。");
             }
 
             showNotice(msg, 5500);
