@@ -6371,7 +6371,7 @@
                 const gainExp = Math.floor(150 * getExpMultiplier());
                 const lvLogs = grantExpToParty(gainExp);
                 seLvUp();
-                msg = "✨ 大当たり！海神の真珠が輝いた！永続で獲得EXP+15% ＆ 戦闘メンバー全員がEXP " + gainExp + " を獲得！" + (lvLogs ? (" " + lvLogs) : "");
+                msg = "✨ 大当たり！海神の真珠が輝いた！永続的に獲得EXP+15% ＆ 戦闘メンバー全員がEXP " + gainExp + " を獲得！" + (lvLogs ? (" " + lvLogs) : "");
             } else {
                 p.forEach(ally => {
                     if (ally.inParty && ally.hp > 0) {
