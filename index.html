@@ -462,10 +462,24 @@
             box-shadow: 0 0 14px rgba(250, 204, 21, 0.92), 0 0 22px rgba(168, 85, 247, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.75);
             animation: titleRainbowShift 2.2s linear infinite, titleMythicGlow 1.3s ease-in-out infinite alternate;
         }
+        .rk-title-badge.rk-title-blackkey,
+        .title-reward-badge.rk-title-blackkey {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(125deg, #020617 0%, #1e1b4b 38%, #0f172a 68%, #312e81 100%);
+            background-size: 240% 240%;
+            color: #e2e8f0;
+            border: 1.5px solid #94a3b8;
+            text-shadow: 0 0 6px rgba(167, 139, 250, 0.85), 0 1px 2px #000000;
+            box-shadow: 0 0 12px rgba(15, 23, 42, 0.85), 0 0 18px rgba(139, 92, 246, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            animation: titleRainbowShift 3.5s linear infinite;
+        }
         .rk-title-badge.rk-title-legend::after,
         .title-reward-badge.rk-title-legend::after,
         .rk-title-badge.rk-title-mythic::after,
-        .title-reward-badge.rk-title-mythic::after {
+        .title-reward-badge.rk-title-mythic::after,
+        .rk-title-badge.rk-title-blackkey::after,
+        .title-reward-badge.rk-title-blackkey::after {
             content: "";
             position: absolute;
             top: -20%;
@@ -493,6 +507,18 @@
         @keyframes titleShineSweep {
             0% { left: -70%; }
             45%, 100% { left: 140%; }
+        }
+        .quest-flavor-text {
+            margin: 3px 0 4px;
+            padding: 3px 7px;
+            background: #0f172a;
+            color: #e2e8f0;
+            border-left: 3px solid #8b5cf6;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 800;
+            font-style: italic;
+            line-height: 1.4;
         }
         .synth-badge {
             display: inline-block;
@@ -524,15 +550,15 @@
         }
         .tab-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 6px;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
         }
         .tab-btn {
             position: relative;
             width: 100% !important;
             margin: 0 !important;
-            padding: 9px 4px !important;
-            font-size: 11.5px !important;
+            padding: 8px 2px !important;
+            font-size: clamp(9.5px, 2.5vw, 11px) !important;
             font-weight: 900 !important;
             border-radius: 13px !important;
             background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%) !important;
@@ -553,11 +579,11 @@
             display: inline-block;
             background: linear-gradient(180deg, #f87171 0%, #ef4444 100%);
             color: #ffffff;
-            font-size: 9px;
+            font-size: 8.5px;
             font-weight: 900;
-            padding: 0 5px;
+            padding: 0 4px;
             border-radius: 999px;
-            margin-left: 3px;
+            margin-left: 2px;
             line-height: 1.45;
             box-shadow: 0 2px 5px rgba(239, 68, 68, 0.45);
         }
@@ -1116,6 +1142,7 @@
         .rare-shiny-inline {
             display: inline-block;
             color: #a855f7;
+            filter: hue-rotate(145deg) saturate(1.75) drop-shadow(0 0 4px rgba(244, 114, 182, 0.65));
             text-shadow: 0 0 6px rgba(244, 114, 182, 0.65);
         }
         .rare-shiny-zukan {
@@ -1997,7 +2024,7 @@
             margin-bottom: 6px;
         }
         .rk-title-scroll {
-            max-height: 165px;
+            max-height: 260px;
             border-color: #ddd6fe;
             background: #faf5ff;
         }
@@ -2221,6 +2248,14 @@
             color: #b91c1c;
             border-color: #fca5a5;
         }
+        .secret-card {
+            background: linear-gradient(145deg, #0f172a 0%, #1e1b4b 55%, #312e81 100%);
+            border: 2px solid #6366f1;
+            border-radius: 18px;
+            padding: 24px 16px;
+            color: #e2e8f0;
+            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
         .x-banner-card {
             position: relative;
             z-index: 1;
@@ -2360,9 +2395,11 @@
             <button class="tab-btn active" id="tabBtn_battle" onclick="switchTab('battle')">⚔️ バトル</button>
             <button class="tab-btn" id="tabBtn_box" onclick="switchTab('box')">📦 ボックス</button>
             <button class="tab-btn" id="tabBtn_mix" onclick="switchTab('mix')">🧬 配合</button>
+            <button class="tab-btn" id="tabBtn_title" onclick="switchTab('title')">🏷️ 称号</button>
             <button class="tab-btn" id="tabBtn_quest" onclick="switchTab('quest')">🧭 クエスト<span id="questTabDot" class="tab-dot" style="display:none;"></span></button>
             <button class="tab-btn" id="tabBtn_zukan" onclick="switchTab('zukan')">📖 図鑑</button>
             <button class="tab-btn" id="tabBtn_ranking" onclick="switchTab('ranking')">🏆 ランキング</button>
+            <button class="tab-btn" id="tabBtn_secret" onclick="switchTab('secret')">❓ ？？？</button>
         </div>
     </div>
     <div id="panelBattle" class="tab-panel">
@@ -2433,7 +2470,7 @@
         <div class="box" style="border: 2px solid #fde68a; background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%);">
             <span class="section-badge" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); color: #92400e; border-color: #f59e0b;">🧭 QUESTS</span>
             <h3 style="margin: 2px 0 2px; color: #92400e; font-size: 16px;">🧭 クエスト <span id="missionBadge" style="font-size:12px; color:#d97706;">(0/10達成)</span></h3>
-            <div class="limit-hint">※毎日クエストは毎日0時にリセット！通常クエストは初期10件／王国ギルド含め上限45件（称号クエスト含む）</div>
+            <div class="limit-hint">※毎日クエストは毎日0時にリセット！通常クエストは初期10件（特定条件で追加）／王国ギルド含め上限46件（称号クエスト含む）</div>
             <div id="missionWrapper" style="display: block; margin-top: 8px;">
                 <div id="missionBonusBar" class="mission-bonus-bar">特典合計：📦上限+0 ／ 🧬配合+0% ／ 🧲加入+0% (上限5%) ／ 💎EXP+0% ／ 🏷️称号:0個</div>
                 <div id="missionList" class="scroll-box" style="max-height: 290px; border-color: #fde68a; background: #fffbeb;"></div>
@@ -2507,6 +2544,24 @@
             <ul id="mixBoxList" class="toggle-box scroll-box-mix" style="margin-top:8px;"></ul>
         </div>
     </div>
+    <div id="panelTitle" class="tab-panel tab-hidden">
+        <div class="box" style="border: 2px solid #ddd6fe; background: linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%);">
+            <span class="section-badge" style="background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%); color: #5b21b6; border-color: #c4b5fd;">🏷️ TITLES</span>
+            <h3 style="margin: 2px 0 6px; color: #5b21b6; font-size: 16px;">🏷️ 称号設定</h3>
+            <div id="titleCurrentCard" class="rk-summary-card" style="margin-bottom: 8px; background: linear-gradient(135deg, #f5f3ff 0%, #fffbeb 100%); border-color: #c4b5fd;">
+                現在の称号を確認中...
+            </div>
+            <div class="rk-title-box" style="margin-top: 0;">
+                <div class="rk-title-head">
+                    <span>🏷️ 称号一覧 <span id="rk-title-count" style="color:#6d28d9;">(獲得: 0個)</span></span>
+                </div>
+                <div id="rk-title-list" class="rk-scroll-list rk-title-scroll"></div>
+                <button type="button" id="rk-title-btn" class="rk-title-btn" onclick="submitRankTitle()">🏷️ 選択中の称号を設定</button>
+                <div id="rk-title-status" class="rk-name-lock-info">※クエストで獲得した称号をいつでも設定・変更できます</div>
+                <div id="rk-title-msg" class="rk-msg-bar"></div>
+            </div>
+        </div>
+    </div>
     <div id="panelZukan" class="tab-panel tab-hidden">
         <div class="box">
             <span class="section-badge" style="background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%); color: #3730a3; border-color: #a5b4fc;">📖 ENCYCLOPEDIA</span>
@@ -2527,7 +2582,7 @@
                     <button type="button" class="zukan-subtab-btn" id="zkTab_special" onclick="switchZukanTab('special')">💀 特別</button>
                 </div>
                 <div style="font-size: 11px; color: #475569; margin-bottom: 6px; font-weight: bold;">
-                    💡 未発見（❓）は出会うとシルエットに！タップすると出現場所や配合ヒントが見られます！
+                    💡 未発見（❓・シルエット）も入手済みのモンスターも、タップすると出現場所や配合・遭遇ヒントが見られます！
                 </div>
                 <div id="zukanRangeRow" class="zukan-range-row">
                     <button type="button" class="zukan-range-btn active" id="zkRange_all" onclick="setZukanRange('all')">すべて</button>
@@ -2600,15 +2655,6 @@
                 </div>
                 <div id="rk-name-status" class="rk-name-lock-info">※プレイヤー名の変更は1週間に1回までです（不適切な言葉は使用できません）</div>
 
-                <div class="rk-title-box">
-                    <div class="rk-title-head">
-                        <span>🏷️ 称号一覧 <span id="rk-title-count" style="color:#6d28d9;">(獲得: 0個)</span></span>
-                    </div>
-                    <div id="rk-title-list" class="rk-scroll-list rk-title-scroll"></div>
-                    <button type="button" id="rk-title-btn" class="rk-title-btn" onclick="submitRankTitle()">🏷️ 選択中の称号を設定</button>
-                    <div id="rk-title-status" class="rk-name-lock-info">※クエストで獲得した称号をいつでも設定・変更できます</div>
-                </div>
-
                 <div class="rk-hp-box">
                     <div class="rk-hp-head">
                         <span>❤️ 最大HPモンスター一覧 <span id="rk-hp-count" style="color:#c2410c;">(全0体)</span></span>
@@ -2632,6 +2678,21 @@
             <button type="button" onclick="loadRanking(true)" style="margin-top:8px; padding:7px 12px; font-size:11px; width:auto; border-radius:11px; background:linear-gradient(180deg,#ffffff 0%,#e2e8f0 100%); color:#334155; text-shadow:none; border:1px solid #cbd5e1; border-bottom:2.5px solid #94a3b8;">
                 🔄 ランキング一覧を再読み込み
             </button>
+        </div>
+    </div>
+
+    <div id="panelSecret" class="tab-panel tab-hidden">
+        <div class="box" style="background: linear-gradient(180deg, #0f172a 0%, #1e1b4b 100%); border: 2px solid #6366f1;">
+            <span class="section-badge" style="background: linear-gradient(135deg, #312e81 0%, #1e1b4b 100%); color: #c7d2fe; border-color: #6366f1;">❓ MYSTERY</span>
+            <h3 style="margin: 2px 0 10px; color: #e2e8f0; font-size: 16px;">❓ ？？？</h3>
+            <div class="secret-card">
+                <div style="font-size: 46px; margin-bottom: 8px;">🔒</div>
+                <div style="font-size: 14px; font-weight: 900; color: #fde047; margin-bottom: 6px;">……まだ何も起こらないようだ</div>
+                <div style="font-size: 11.5px; color: #cbd5e1; line-height: 1.65; font-weight: 700;">
+                    このタブは今後のアップデートで使用予定です。<br>
+                    さらなる冒険の扉が開かれる時をお待ちください……！
+                </div>
+            </div>
         </div>
     </div>
 
@@ -2676,8 +2737,8 @@
                     ボックスで「🛡️戻す」にして鍵を外した2匹を選んで配合すると、2匹のLvを合計した強いモンスターが生まれます！（※配合で生まれたモンスターはステータス1.2倍ボーナス付き！失敗すると選んだ2匹は消えるので注意）迷ったら「✨配合アシスト」を使うと作れる組み合わせがすぐ分かります。
                 </div>
                 <div class="guide-step">
-                    <b>⑤「📖 図鑑」でヒントを見て1000階制覇＆ランキング上位を目指そう！</b><br>
-                    図鑑の「❓・シルエット」をタップすると、出現階層や配合のヒントが見られます！さらに「🏆 ランキング」タブでは全国のプレイヤーと最大HPランキング・最高クリア階・みつけた図鑑数を競えます！
+                    <b>⑤「📖 図鑑」＆「🏷️ 称号」で1100階制覇＆ランキング上位を目指そう！</b><br>
+                    図鑑のモンスターはタップすると出現階層や配合・遭遇のヒントが見られます！クエストで獲得した称号は「🏷️ 称号」タブで設定でき、「🏆 ランキング」タブでは全国のプレイヤーと最大HPランキング・最高クリア階・みつけた図鑑数を競えます！
                 </div>
                 <div class="guide-step">
                     <b>⑥ タイトル下の「💾 保存」ボタンでデータセーブ・引き継ぎ管理をしよう！</b><br>
@@ -3223,6 +3284,9 @@
 
         function getTitleRarityClass(titleStr) {
             if (!titleStr) return "";
+            if (titleStr === "黒い鍵") {
+                return "rk-title-blackkey";
+            }
             if (titleStr === "🌞天空の覇者" || titleStr === "🌌神話の超越者") {
                 return "rk-title-mythic";
             }
@@ -3368,6 +3432,7 @@
             arenaWinCount: 0,
             rareGetCount: 0,
             chestOpenCount: 0,
+            zeusWinCount: 0,
             claimedMissions: [],
             extraMissions: [],
             dailyQuest: null,
@@ -3421,7 +3486,6 @@
         let currentTab = "battle";
         let boxToastTimer = null;
         let questToastTimer = null;
-
         function assignGotSeq(mon) {
             if (!mon) return mon;
             if (typeof mon.gotSeq !== "number" || mon.gotSeq <= 0) {
@@ -3854,6 +3918,17 @@
             { id: "m_title_5", title: "天空の伝説",         condText: "1100階ボス(天空城)をクリアする",      rewardText: "称号「🌞天空の覇者」",  reward: { title: "🌞天空の覇者" },    checkType: "stg",        val: 1100 }
         ];
 
+        const ZEUS_QUEST = {
+            id: "m_title_blackkey",
+            title: "天帝との終わらぬ戦い",
+            condText: "No.-22 天空城の天帝ゼウスに10回勝利する",
+            flavorText: "黒い鍵……一体何を開くためのものなのだろうか？",
+            rewardText: "称号「黒い鍵」",
+            reward: { title: "黒い鍵" },
+            checkType: "zeusWin",
+            val: 10
+        };
+
         const GUILD_EXTRA_MISSIONS = [
             { id: "gm_1",  title: "🏰王国の使者",         condText: "知らない王国に1回入国する",              rewardText: "ボックス上限+3",              reward: { box: 3 },                       checkType: "kingdom",      val: 1 },
             { id: "gm_2",  title: "🧝‍♂️賢者への挑戦",       condText: "王国の配合賢者に1回勝利する",            rewardText: "配合成功率+2%",               reward: { mix: 0.02 },                    checkType: "sage",         val: 1 },
@@ -3896,6 +3971,10 @@
             if (!Array.isArray(stats.extraMissions)) stats.extraMissions = [];
             if (!Array.isArray(stats.unlockedTitles)) stats.unlockedTitles = [];
             if (typeof stats.equippedTitle !== "string") stats.equippedTitle = "";
+            if (typeof stats.zeusWinCount !== "number") stats.zeusWinCount = 0;
+            if (maxClearStg >= 1100 && stats.zeusWinCount < 1) {
+                stats.zeusWinCount = 1;
+            }
 
             const legacyClaimMap = {
                 "m_chest1": "gm_5",
@@ -3949,11 +4028,11 @@
                 }
             });
 
-            const validMissionIds = new Set(MISSIONS.map(x => x.id).concat(GUILD_EXTRA_MISSIONS.map(x => x.id)));
+            const validMissionIds = new Set(MISSIONS.map(x => x.id).concat([ZEUS_QUEST.id], GUILD_EXTRA_MISSIONS.map(x => x.id)));
             stats.claimedMissions = Array.from(new Set(stats.claimedMissions)).filter(id => validMissionIds.has(id));
             stats.extraMissions = newExtras.slice(0, GUILD_EXTRA_MISSIONS.length);
 
-            const allDefs = MISSIONS.concat(GUILD_EXTRA_MISSIONS);
+            const allDefs = MISSIONS.concat([ZEUS_QUEST], GUILD_EXTRA_MISSIONS);
             const validTitleSet = new Set();
             allDefs.forEach(m => {
                 if (m.reward && m.reward.title) {
@@ -3972,6 +4051,7 @@
         function evalMissionCheck(m) {
             if (!m) return false;
             if (m.checkType === "stg") return maxClearStg >= m.val;
+            if (m.checkType === "zeusWin") return (stats.zeusWinCount || 0) >= m.val;
             if (m.checkType === "mix") return (stats.mixSuccessCount || 0) >= m.val;
             if (m.checkType === "mixAttempt") return (stats.mixAttemptCount || 0) >= m.val;
             if (m.checkType === "zukan") return Object.keys(D).filter(k => zk.includes(k)).length >= m.val;
@@ -3993,8 +4073,9 @@
         }
 
         function getAllMissions() {
+            const baseMissions = (maxClearStg >= 1100) ? MISSIONS.concat([ZEUS_QUEST]) : MISSIONS;
             const extras = Array.isArray(stats.extraMissions) ? stats.extraMissions : [];
-            return MISSIONS.concat(extras).slice(0, MISSIONS.length + GUILD_EXTRA_MISSIONS.length);
+            return baseMissions.concat(extras).slice(0, baseMissions.length + GUILD_EXTRA_MISSIONS.length);
         }
 
         function getAvailableGuildMissions() {
@@ -4020,6 +4101,7 @@
                 allMissions.length,
                 stats.claimedMissions.length,
                 maxClearStg,
+                stats.zeusWinCount || 0,
                 stats.mixSuccessCount,
                 stats.mixAttemptCount,
                 zk.length,
@@ -4101,7 +4183,13 @@
                 const isGuildTag = (m.id && m.id.indexOf("gm_") === 0) ? "<span style='background:#ede9fe; color:#6d28d9; border-radius:4px; padding:0 4px; font-size:9px; margin-right:3px;'>ギルド</span>" : "";
                 const isSkyLegendHidden = (m.id === "m_title_5" && maxClearStg < 1050);
                 const dispTitle = isSkyLegendHidden ? "？？？" : m.title;
-                const dispCondText = isSkyLegendHidden ? "？？？" : m.condText;
+                let dispCondText = isSkyLegendHidden ? "？？？" : m.condText;
+                if (!isSkyLegendHidden && m.checkType === "zeusWin") {
+                    dispCondText += "（現在 " + Math.min(stats.zeusWinCount || 0, m.val) + "/" + m.val + "回）";
+                }
+                const flavorHtml = (!isSkyLegendHidden && m.flavorText)
+                    ? ('<div class="quest-flavor-text">' + escapeHtml(m.flavorText) + '</div>')
+                    : '';
                 const titleTierCls = (m.reward && m.reward.title) ? getTitleRarityClass(m.reward.title) : "";
                 const titleBadgeCls = titleTierCls ? ("title-reward-badge " + titleTierCls) : "title-reward-badge";
                 const rewardHtml = (m.reward && m.reward.title)
@@ -4109,7 +4197,7 @@
                     : ('<span style="color:#d97706; font-weight:800; font-size:10px;">🎁 ' + escapeHtml(m.rewardText) + '</span>');
 
                 parts.push('<div class="mission-row' + (isClaimed ? ' done' : '') + '">' +
-                    '<div>' + isGuildTag + '<b>📜 ' + escapeHtml(dispTitle) + '</b><br><span style="color:#475569; font-size:10px;">' + escapeHtml(dispCondText) + '</span><br>' + rewardHtml + '</div>' +
+                    '<div>' + isGuildTag + '<b>📜 ' + escapeHtml(dispTitle) + '</b><br><span style="color:#475569; font-size:10px;">' + escapeHtml(dispCondText) + '</span>' + flavorHtml + (flavorHtml ? '' : '<br>') + rewardHtml + '</div>' +
                     '<div>' + rightHtml + '</div></div>');
             });
 
@@ -4175,7 +4263,7 @@
 
             seStageClear();
             const msg = m.reward.title
-                ? ("🧭 クエスト「" + m.title + "」達成！" + m.rewardText + "を獲得しました！（🏆ランキングタブから設定できます）")
+                ? ("🧭 クエスト「" + m.title + "」達成！" + m.rewardText + "を獲得しました！（🏷️称号タブから設定できます）")
                 : ("🧭 クエスト「" + m.title + "」達成！特典（" + m.rewardText + "）を獲得しました！");
             showQuestToast(msg);
             showNotice(msg, 4500);
@@ -4336,6 +4424,7 @@
                     heroWinCount: 0, sageWinCount: 0, kingHelpCount: 0,
                     kingdomVisitCount: 0, arenaWinCount: 0,
                     rareGetCount: 0, chestOpenCount: 0,
+                    zeusWinCount: 0,
                     claimedMissions: [], extraMissions: [],
                     dailyQuest: null,
                     claimedPresentCodes: [],
@@ -4475,9 +4564,11 @@
                 battle:  document.getElementById("panelBattle"),
                 box:     document.getElementById("panelBox"),
                 mix:     document.getElementById("panelMix"),
+                title:   document.getElementById("panelTitle"),
                 quest:   document.getElementById("panelQuest"),
                 zukan:   document.getElementById("panelZukan"),
                 ranking: document.getElementById("panelRanking"),
+                secret:  document.getElementById("panelSecret"),
                 volume:  document.getElementById("panelVolume"),
                 guide:   document.getElementById("panelGuide"),
                 save:    document.getElementById("panelSave")
@@ -4499,6 +4590,9 @@
                 upBattleUI();
             } else if (tabName === "box" || tabName === "mix" || tabName === "zukan") {
                 up(false);
+            } else if (tabName === "title") {
+                if (typeof updateTitleSelectUI === "function") updateTitleSelectUI();
+                if (typeof updateCurrentDisplay === "function") updateCurrentDisplay();
             } else if (tabName === "quest") {
                 renderMissions(false);
             } else if (tabName === "ranking") {
@@ -5497,7 +5591,6 @@
             }
             currentBgmMode = "";
         }
-
         let bgParticles = [];
         let bgCanvasRaf = null;
         let battleParticles = [];
@@ -6971,7 +7064,7 @@
 
             stats.extraMissions.push(JSON.parse(JSON.stringify(preset)));
             seStageClear();
-            showNotice("📜 ギルドでクエスト『" + preset.title + "』を受注した！（合計 " + getAllMissions().length + "/" + (MISSIONS.length + GUILD_EXTRA_MISSIONS.length) + "件）そして出国した！", 5500);
+            showNotice("📜 ギルドでクエスト『" + preset.title + "』を受注した！（合計 " + getAllMissions().length + "/" + (MISSIONS.length + 1 + GUILD_EXTRA_MISSIONS.length) + "件）そして出国した！", 5500);
             advanceStageAfterEvent("", true);
         }
         function pickKingdomShopItem(choice) {
@@ -7177,8 +7270,10 @@
         }
 
         function showRecipeHint(targetName) {
+            const inf = D[targetName];
             const entries = Object.entries(R).filter(([k, v]) => v === targetName);
             if (entries.length === 0) { showWildHint(targetName); return; }
+            const isFound = zk.includes(targetName);
             let hints = entries.map(([pair]) => {
                 const parts = pair.split("+");
                 const p1 = parts[0], p2 = parts[1];
@@ -7186,22 +7281,23 @@
                 const s2 = zk.includes(p2) ? (D[p2].a + "No." + D[p2].no + " " + p2) : ((seen.includes(p2) ? D[p2].a : "❓") + "No." + D[p2].no + " ？？？");
                 return "・" + s1 + " ＋ " + s2;
             }).join("\n");
-            const prefix = seen.includes(targetName)
-                ? "シルエットの正体は配合で誕生するモンスターです！"
-                : "この未発見モンスターは配合で誕生します！";
-            showGameAlert(prefix + "\n\n" + hints, "💡 配合ヒント");
+            const prefix = isFound
+                ? (inf.a + " No." + inf.no + " " + targetName + "（入手済み）\n配合で誕生するモンスターです！")
+                : (seen.includes(targetName)
+                    ? "シルエットの正体は配合で誕生するモンスターです！"
+                    : "この未発見モンスターは配合で誕生します！");
+            const title = isFound ? "💡 配合レシピ" : "💡 配合ヒント";
+            showGameAlert(prefix + "\n\n" + hints, title);
         }
 
-        function showWildHint(targetName) {
+        function getWildAreaText(targetName) {
             const inf = D[targetName];
-            if (!inf) return;
+            if (!inf) return "";
             if (inf.no >= 101 && inf.no <= 110) {
-                showGameAlert("No." + inf.no + "（未入手モンスター）\n\n出現ダンジョン：海底神殿（1001階 〜 1050階）\n（※1000階クリア後、201〜299階(250階除く)で3%の確率で入口に遭遇！）", "📍 野生出現場所ヒント");
-                return;
+                return "出現ダンジョン：海底神殿（1001階 〜 1050階）\n（※1000階クリア後、201〜299階(250階除く)で3%の確率で入口に遭遇！）";
             }
             if (inf.no >= 111 && inf.no <= 120) {
-                showGameAlert("No." + inf.no + "（未入手モンスター）\n\n出現ダンジョン：天空城（1051階 〜 1100階）\n（※海底神殿1050階クリア後の転移魔法陣から突入！）", "📍 野生出現場所ヒント");
-                return;
+                return "出現ダンジョン：天空城（1051階 〜 1100階）\n（※海底神殿1050階クリア後の転移魔法陣から突入！）";
             }
             let minS = 9999, maxS = 0;
             for (let s = 1; s <= 1000; s++) {
@@ -7218,35 +7314,75 @@
                 }
             }
             let extra = inf.no <= 75 ? "\n（※🧙謎の旅人のジャンケン勝利でも入手可能！）" : "";
-            showGameAlert("No." + inf.no + "（未入手モンスター）\n\n出現ダンジョン：およそ " + minS + "階 〜 " + maxS + "階" + extra, "📍 野生出現場所ヒント");
+            return "出現ダンジョン：およそ " + minS + "階 〜 " + maxS + "階" + extra;
+        }
+
+        function showWildHint(targetName) {
+            const inf = D[targetName];
+            if (!inf) return;
+            const isFound = zk.includes(targetName);
+            const head = isFound
+                ? (inf.a + " No." + inf.no + " " + targetName + "（入手済み）")
+                : ("No." + inf.no + "（未入手モンスター）");
+            const title = isFound ? "📍 出現場所情報" : "📍 野生出現場所ヒント";
+            showGameAlert(head + "\n\n" + getWildAreaText(targetName), title);
         }
 
         function showBossHint(targetName) {
             const b = BOSS_D[targetName];
             if (!b) return;
+            const isFound = zk.includes(targetName);
             let areaNote = b.stage === 1050 ? "（海底神殿）" : (b.stage === 1100 ? "（天空城）" : "");
-            showGameAlert("No." + b.no + "（" + b.stage + "階ボス" + areaNote + "）\n\n" + b.stage + "階のボス戦にのみ出現します！（撃破時1%で仲間になり、仲間時は敵時ステータスの1/4(切り上げ)になります）", "👑 ボス出現情報");
+            const head = isFound
+                ? (b.a + " No." + b.no + " " + targetName + "（" + b.stage + "階ボス" + areaNote + "・入手済み）")
+                : ("No." + b.no + "（" + b.stage + "階ボス" + areaNote + "）");
+            showGameAlert(head + "\n\n" + b.stage + "階のボス戦にのみ出現します！（撃破時1%で仲間になり、仲間時は敵時ステータスの1/4(切り上げ)になります）", "👑 ボス出現情報");
         }
 
         function showRareHint(targetName) {
             const inf = D[targetName];
             if (!inf) return;
-            showGameAlert("✨ 色違い No." + inf.no + "（未入手）\n\n野生出現・配合・イベント（謎の旅人・闘技場など）で低確率(1%〜3%)で色違いとして仲間にすると登録されます！\n（※通常種とは別枠で図鑑数が+1増えます）", "✨ 色違い図鑑ヒント");
+            const isRareFound = rareZk.includes(targetName);
+            const entries = Object.entries(R).filter(([k, v]) => v === targetName);
+            let originText = "";
+            if (entries.length > 0) {
+                originText = "\n\n【入手元（配合レシピ）】\n" + entries.map(([pair]) => {
+                    const parts = pair.split("+");
+                    const p1 = parts[0], p2 = parts[1];
+                    const s1 = zk.includes(p1) ? (D[p1].a + "No." + D[p1].no + " " + p1) : ((seen.includes(p1) ? D[p1].a : "❓") + "No." + D[p1].no + " ？？？");
+                    const s2 = zk.includes(p2) ? (D[p2].a + "No." + D[p2].no + " " + p2) : ((seen.includes(p2) ? D[p2].a : "❓") + "No." + D[p2].no + " ？？？");
+                    return "・" + s1 + " ＋ " + s2;
+                }).join("\n");
+            } else {
+                originText = "\n\n【入手元（野生出現）】\n" + getWildAreaText(targetName);
+            }
+            const head = isRareFound
+                ? ("✨ 色違い " + inf.a + " No." + inf.no + " " + targetName + "（入手済み）")
+                : ("✨ 色違い No." + inf.no + "（未入手）");
+            showGameAlert(head + "\n\n野生出現・配合・イベント（謎の旅人・闘技場など）で低確率(1%〜3%)で色違いとして仲間にすると登録されます！\n（※通常種とは別枠で図鑑数が+1増えます）" + originText, "✨ 色違い図鑑ヒント");
         }
 
         function showBossRareHint(targetName) {
             const b = BOSS_D[targetName];
             if (!b) return;
+            const isRareFound = rareZk.includes(targetName);
             let areaNote = b.stage === 1050 ? "（海底神殿）" : (b.stage === 1100 ? "（天空城）" : "");
-            showGameAlert("👑✨ ボス色違い No." + b.no + "（" + b.stage + "階ボス" + areaNote + "）\n\n" + b.stage + "階のボス戦に3%の確率で色違いが出現し、撃破時1%で仲間にすると登録されます！\n（※通常ボスとは別枠で図鑑数が+1増えます）", "👑✨ ボス色違い情報");
+            const head = isRareFound
+                ? ("👑✨ ボス色違い " + b.a + " No." + b.no + " " + targetName + "（" + b.stage + "階ボス" + areaNote + "・入手済み）")
+                : ("👑✨ ボス色違い No." + b.no + "（" + b.stage + "階ボス" + areaNote + "）");
+            showGameAlert(head + "\n\n" + b.stage + "階のボス戦に3%の確率で色違いが出現し、撃破時1%で仲間にすると登録されます！\n（※通常ボスとは別枠で図鑑数が+1増えます）", "👑✨ ボス色違い情報");
         }
 
         function showZombieHeroHint() {
-            showGameAlert("No.A（廃国のゾンビ絵文字勇者）\n\nボス以外の階で0.4%の確率で遭遇！（撃破時0.1%で仲間になります・配合不可）", "💀 特別遭遇情報");
+            const isFound = zk.includes("廃国のゾンビ絵文字勇者");
+            const head = isFound ? "💀 No.A 廃国のゾンビ絵文字勇者（入手済み）" : "No.A（廃国のゾンビ絵文字勇者）";
+            showGameAlert(head + "\n\nボス以外の階で0.4%の確率で遭遇！（撃破時0.1%で仲間になります・配合不可）", "💀 特別遭遇情報");
         }
 
         function showGodEntityHint() {
-            showGameAlert("No.B（星辰の神龍）\n\nボス以外の階で0.01%の確率で遭遇！Lv.100の強敵ですが、倒すと確実にLv.100で仲間になります！（配合不可）", "🌌 超特別遭遇情報");
+            const isFound = zk.includes("星辰の神龍");
+            const head = isFound ? "🐉 No.B 星辰の神龍（入手済み）" : "No.B（星辰の神龍）";
+            showGameAlert(head + "\n\nボス以外の階で0.01%の確率で遭遇！Lv.100の強敵ですが、倒すと確実にLv.100で仲間になります！（配合不可）", "🌌 超特別遭遇情報");
         }
         function upBattleUI() {
             if (!inDungeon) {
@@ -7916,7 +8052,10 @@
             }
             upBattleUI();
             renderMissions(forceAll);
-            if (currentTab === "ranking") {
+            if (currentTab === "title") {
+                if (typeof updateTitleSelectUI === "function") updateTitleSelectUI();
+                if (typeof updateCurrentDisplay === "function") updateCurrentDisplay();
+            } else if (currentTab === "ranking") {
                 if (typeof updateTitleSelectUI === "function") updateTitleSelectUI();
                 if (typeof updateHpSelectUI === "function") updateHpSelectUI();
                 if (typeof updateCurrentDisplay === "function") updateCurrentDisplay();
@@ -8061,8 +8200,9 @@
             }
 
             if (currentTab === "zukan") {
-                const postGameUnlocked = (maxClearStg >= 1000);
-                const zukanSig = (postGameUnlocked ? "1" : "0") + "|" + zukanSubTab + "|" + zukanRange + "|" + zk.slice().sort().join(",") + "|" + seen.slice().sort().join(",") + "|" + rareZk.slice().sort().join(",") + "|" + rareSeen.slice().sort().join(",");
+                const underseaUnlocked = (maxClearStg >= 1000);
+                const skyUnlocked = (maxClearStg >= 1050);
+                const zukanSig = (underseaUnlocked ? "1" : "0") + "|" + (skyUnlocked ? "1" : "0") + "|" + zukanSubTab + "|" + zukanRange + "|" + zk.slice().sort().join(",") + "|" + seen.slice().sort().join(",") + "|" + rareZk.slice().sort().join(",") + "|" + rareSeen.slice().sort().join(",");
 
                 if (forceAll || zukanSig !== lastRenderedZukanSig) {
                     lastRenderedZukanSig = zukanSig;
@@ -8073,13 +8213,13 @@
                     }
                     const rangeEndBtn = document.getElementById("zkRange_81_120");
                     if (rangeEndBtn) {
-                        rangeEndBtn.textContent = postGameUnlocked ? "No.81〜120" : "No.81〜100";
+                        rangeEndBtn.textContent = skyUnlocked ? "No.81〜120" : (underseaUnlocked ? "No.81〜110" : "No.81〜100");
                     }
 
-                    const normalKeys = Object.keys(D).filter(k => postGameUnlocked || D[k].no <= 100);
+                    const normalKeys = Object.keys(D).filter(k => D[k].no <= 100 || (underseaUnlocked && D[k].no <= 110) || (skyUnlocked && D[k].no <= 120));
                     const normalFoundCount = normalKeys.filter(k => zk.includes(k)).length;
                     const rareFoundCount = normalKeys.filter(k => rareZk.includes(k)).length;
-                    const bossKeys = Object.keys(BOSS_D).filter(k => postGameUnlocked || BOSS_D[k].stage <= 1000);
+                    const bossKeys = Object.keys(BOSS_D).filter(k => BOSS_D[k].stage <= 1000 || (underseaUnlocked && BOSS_D[k].stage === 1050) || (skyUnlocked && BOSS_D[k].stage === 1100));
                     const bossFoundCount = bossKeys.filter(k => zk.includes(k)).length;
                     const bossRareFoundCount = bossKeys.filter(k => rareZk.includes(k)).length;
                     const spA = "廃国のゾンビ絵文字勇者";
@@ -8117,11 +8257,11 @@
                         if (zkDiv) {
                             let zkParts = [];
                             filteredNormalKeys.forEach((k) => {
+                                const isSynth = synthResults.has(k);
+                                const clickFn = isSynth ? ('showRecipeHint(\'' + k + '\')') : ('showWildHint(\'' + k + '\')');
                                 if (zk.includes(k)) {
-                                    zkParts.push('<div class="zukan-item">' + D[k].a + '<br>No.' + D[k].no + '<br>' + k + '</div>');
+                                    zkParts.push('<div class="zukan-item" style="cursor:pointer;" onclick="' + clickFn + '">' + D[k].a + '<br>No.' + D[k].no + '<br>' + k + '</div>');
                                 } else {
-                                    const isSynth = synthResults.has(k);
-                                    const clickFn = isSynth ? ('showRecipeHint(\'' + k + '\')') : ('showWildHint(\'' + k + '\')');
                                     const borderCol = isSynth ? '#93c5fd' : '#cbd5e1';
                                     const hintText = isSynth ? '💡配合ヒント' : '📍出現ヒント';
                                     const iconHtml = seen.includes(k) ? ('<span class="silhouette">' + D[k].a + '</span>') : '❓';
@@ -8136,7 +8276,7 @@
                             let rParts = [];
                             filteredNormalKeys.forEach((k) => {
                                 if (rareZk.includes(k)) {
-                                    rParts.push('<div class="zukan-item rare-card"><span class="rare-shiny-zukan">' + D[k].a + '</span><br><span style="color:#d97706;">No.' + D[k].no + '</span><br>' + k + '✨</div>');
+                                    rParts.push('<div class="zukan-item rare-card" style="cursor:pointer;" onclick="showRareHint(\'' + k + '\')"><span class="rare-shiny-zukan">' + D[k].a + '</span><br><span style="color:#d97706;">No.' + D[k].no + '</span><br>' + k + '✨</div>');
                                 } else {
                                     const iconHtml = rareSeen.includes(k) ? ('<span class="silhouette">' + D[k].a + '</span>') : '❓';
                                     rParts.push('<div class="zukan-unknown" style="cursor:pointer; border-color:#fcd34d;" onclick="showRareHint(\'' + k + '\')">' + iconHtml + '<br>No.' + D[k].no + '<br>✨色違いヒント</div>');
@@ -8151,7 +8291,7 @@
                             bossKeys.forEach((k) => {
                                 const bInf = BOSS_D[k];
                                 if (zk.includes(k)) {
-                                    bParts.push('<div class="zukan-item" style="border-color:#fca5a5; background:linear-gradient(180deg,#ffffff 0%,#fef2f2 100%);">' + bInf.a + '<br><span style="color:#dc2626;">No.' + bInf.no + '</span><br>' + k + '</div>');
+                                    bParts.push('<div class="zukan-item" style="cursor:pointer; border-color:#fca5a5; background:linear-gradient(180deg,#ffffff 0%,#fef2f2 100%);" onclick="showBossHint(\'' + k + '\')">' + bInf.a + '<br><span style="color:#dc2626;">No.' + bInf.no + '</span><br>' + k + '</div>');
                                 } else {
                                     const bossIconHtml = seen.includes(k) ? ('<span class="silhouette">' + bInf.a + '</span>') : '❓';
                                     bParts.push('<div class="zukan-unknown" style="cursor:pointer; border-color:#fecaca;" onclick="showBossHint(\'' + k + '\')">' + bossIconHtml + '<br>No.' + bInf.no + '<br>' + bInf.stage + '階ボス</div>');
@@ -8166,7 +8306,7 @@
                             bossKeys.forEach((k) => {
                                 const bInf = BOSS_D[k];
                                 if (rareZk.includes(k)) {
-                                    brParts.push('<div class="zukan-item rare-card"><span class="rare-shiny-zukan">' + bInf.a + '</span><br><span style="color:#db2777;">No.' + bInf.no + '</span><br>' + k + '✨</div>');
+                                    brParts.push('<div class="zukan-item rare-card" style="cursor:pointer;" onclick="showBossRareHint(\'' + k + '\')"><span class="rare-shiny-zukan">' + bInf.a + '</span><br><span style="color:#db2777;">No.' + bInf.no + '</span><br>' + k + '✨</div>');
                                 } else {
                                     const bossRareIconHtml = rareSeen.includes(k) ? ('<span class="silhouette">' + bInf.a + '</span>') : '❓';
                                     brParts.push('<div class="zukan-unknown" style="cursor:pointer; border-color:#f9a8d4;" onclick="showBossRareHint(\'' + k + '\')">' + bossRareIconHtml + '<br>No.' + bInf.no + '<br>✨' + bInf.stage + '階ボス</div>');
@@ -8181,13 +8321,13 @@
                             const gd = SPECIAL_D[spB];
                             let spHtml = "";
                             if (zk.includes(spA)) {
-                                spHtml += '<div class="zukan-item zombie-card">' + renderMonEmojiHtml(spA, "", "font-size:20px;") + '<br><span style="color:#14532d;">No.' + zh.no + '</span><br>' + spA + '</div>';
+                                spHtml += '<div class="zukan-item zombie-card" style="cursor:pointer;" onclick="showZombieHeroHint()">' + renderMonEmojiHtml(spA, "", "font-size:20px;") + '<br><span style="color:#14532d;">No.' + zh.no + '</span><br>' + spA + '</div>';
                             } else {
                                 const zhIconHtml = seen.includes(spA) ? ('<span class="silhouette">' + zh.a + '</span>') : '❓';
                                 spHtml += '<div class="zukan-unknown" style="cursor:pointer; border-color:#86efac;" onclick="showZombieHeroHint()">' + zhIconHtml + '<br>No.' + zh.no + '<br>💀遭遇ヒント</div>';
                             }
                             if (zk.includes(spB)) {
-                                spHtml += '<div class="zukan-item god-card">' + renderMonEmojiHtml(spB, "", "font-size:20px;") + '<br><span style="color:#b45309;">No.' + gd.no + '</span><br>' + spB + '</div>';
+                                spHtml += '<div class="zukan-item god-card" style="cursor:pointer;" onclick="showGodEntityHint()">' + renderMonEmojiHtml(spB, "", "font-size:20px;") + '<br><span style="color:#b45309;">No.' + gd.no + '</span><br>' + spB + '</div>';
                             } else {
                                 const gdIconHtml = seen.includes(spB) ? ('<span class="silhouette">' + gd.a + '</span>') : '❓';
                                 spHtml += '<div class="zukan-unknown" style="cursor:pointer; border-color:#fcd34d;" onclick="showGodEntityHint()">' + gdIconHtml + '<br>No.' + gd.no + '<br>🌌遭遇ヒント</div>';
@@ -9385,6 +9525,10 @@
                                         }
                                     } else {
                                         turnLog += "💀" + currentEnemy.n + "を倒した！ ";
+                                        if (currentEnemy.isBoss && currentEnemy.n === "天空城の天帝ゼウス") {
+                                            stats.zeusWinCount = (stats.zeusWinCount || 0) + 1;
+                                            needsFullUpdate = true;
+                                        }
                                         const enemyInf = getMonData(currentEnemy.n);
                                         let targetNo = (enemyInf && typeof enemyInf.no === "number") ? enemyInf.no : 1;
                                         let synthOnly = isSynthOnly(currentEnemy.n);
@@ -10070,6 +10214,17 @@
             return "❓";
         }
 
+        function renderHpMonEmojiHtml(name, isRare) {
+            if (typeof isZombieMon === "function" && isZombieMon(name)) {
+                return renderMonEmojiHtml(name, "", "font-size:13px;");
+            }
+            if (typeof isGodMon === "function" && isGodMon(name)) {
+                return renderMonEmojiHtml(name, "", "font-size:13px;");
+            }
+            const em = getMonEmojiByName(name);
+            return isRare ? ('<span class="rare-shiny-zukan">' + em + '</span>') : em;
+        }
+
         function getHpMonKey(m) {
             if (!m) return "";
             return String(m.gotSeq || 0) + "|" + m.n + "|" + (m.m || 0) + "|" + (m.lv || 1) + "|" + (m.isRare ? 1 : 0) + "|" + (m.isSynthBorn ? 1 : 0);
@@ -10204,11 +10359,20 @@
             const listEl = document.getElementById("rk-title-list");
             const countEl = document.getElementById("rk-title-count");
             const statusEl = document.getElementById("rk-title-status");
+            const titleCardEl = document.getElementById("titleCurrentCard");
             const unlocked = getUnlockedTitles();
             const equipped = getEquippedTitle();
 
             if (countEl) {
                 countEl.textContent = "(獲得: " + unlocked.length + "個)";
+            }
+
+            if (titleCardEl) {
+                if (equipped) {
+                    titleCardEl.innerHTML = '🏷️ 現在設定中の称号：' + renderTitleBadgeHtml(equipped) + '<br><span style="font-size:10px; color:#64748b;">獲得済み：' + unlocked.length + '個（全国ランキングにも表示されます）</span>';
+                } else {
+                    titleCardEl.innerHTML = '🏷️ 現在設定中の称号：<b style="color:#64748b;">なし（未設定）</b><br><span style="font-size:10px; color:#64748b;">獲得済み：' + unlocked.length + '個（下のリストから選んで設定できます）</span>';
+                }
             }
 
             if (forceSync || !titleSelectionDirty || selectedRankTitle === null) {
@@ -10339,20 +10503,22 @@
                 const titleHtml = equippedTitle ? (" " + renderTitleBadgeHtml(equippedTitle)) : "";
                 let hpLine = "❤️ 最大HP登録：<span style='color:#94a3b8;'>未設定（下から1体選んで設定できます）</span>";
                 if (hpSnap) {
-                    const em = getMonEmojiByName(hpSnap.n);
-                    hpLine = "❤️ 最大HP登録：<b style='color:#be123c;'>" + em + escapeHtml(hpSnap.n) + (hpSnap.isRare ? "✨" : "") + " (Lv." + hpSnap.lv + " / HP " + Number(hpSnap.m).toLocaleString() + ")</b>";
+                    const emHtml = renderHpMonEmojiHtml(hpSnap.n, hpSnap.isRare);
+                    hpLine = "❤️ 最大HP登録：<b style='color:#be123c;'>" + emHtml + " " + escapeHtml(hpSnap.n) + (hpSnap.isRare ? "✨" : "") + " (Lv." + hpSnap.lv + " / HP " + Number(hpSnap.m).toLocaleString() + ")</b>";
                 }
                 if (clearFloor > 0) {
                     el.innerHTML =
                         "👤 登録名：<b>" + safeDispName + "</b>" + titleHtml + "<br>" +
                         hpLine + "<br>" +
                         "🏆 最高クリア：<b style='color:#d97706;'>" + clearFloor + " 階</b>" +
-                        " ／ 📖 図鑑：<b style='color:#4f46e5;'>" + zCount + " 種</b>";
+                        " ／ 📖 図鑑：<b style='color:#4f46e5;'>" + zCount + " 種</b><br>" +
+                        "<span style='font-size:10px; color:#64748b;'>※称号は「🏷️ 称号」タブから設定・変更できます</span>";
                 } else {
                     el.innerHTML =
                         "👤 登録名：<b>" + safeDispName + "</b>" + titleHtml + " ／ 📖 図鑑：<b style='color:#4f46e5;'>" + zCount + " 種</b><br>" +
                         hpLine + "<br>" +
-                        "<span style='color:#d97706; font-size:10.5px;'>※ 最大HPランキングは今から登録可能！クリア階・図鑑は1階以上クリアで登録できます</span>";
+                        "<span style='color:#d97706; font-size:10.5px;'>※ 最大HPランキングは今から登録可能！クリア階・図鑑は1階以上クリアで登録できます</span><br>" +
+                        "<span style='font-size:10px; color:#64748b;'>※称号は「🏷️ 称号」タブから設定・変更できます</span>";
                 }
             }
 
@@ -10431,6 +10597,14 @@
             return data;
         }
 
+        function getFirestoreInt(fieldObj) {
+            if (!fieldObj) return 0;
+            if (fieldObj.integerValue !== undefined) return Number(fieldObj.integerValue) || 0;
+            if (fieldObj.doubleValue !== undefined) return Math.floor(Number(fieldObj.doubleValue) || 0);
+            if (fieldObj.stringValue !== undefined) return Math.floor(Number(fieldObj.stringValue) || 0);
+            return 0;
+        }
+
         function parseAndSortRanking(docs, tabKey) {
             const mode = (tabKey === "hp" || tabKey === "zukan" || tabKey === "floor") ? tabKey : "floor";
             const parsed = (docs || []).map(doc => {
@@ -10438,26 +10612,27 @@
                 const docName = doc.name || "";
                 const docId = docName ? docName.split("/").pop() : "";
                 const fUid = (f.uid && f.uid.stringValue) ? f.uid.stringValue : docId;
-                const scoreVal = (f.score && f.score.integerValue) ? Number(f.score.integerValue) : 0;
-                const maxClearVal = (f.maxClearStg && f.maxClearStg.integerValue) ? Number(f.maxClearStg.integerValue) : scoreVal;
-                const hpScoreVal = (f.hpScore && f.hpScore.integerValue) ? Number(f.hpScore.integerValue) : 0;
-                const hpMonNameVal = (f.hpMonName && f.hpMonName.stringValue) ? f.hpMonName.stringValue : "";
+                const scoreVal = getFirestoreInt(f.score);
+                const maxClearVal = getFirestoreInt(f.maxClearStg) || scoreVal;
+                const hpScoreVal = getFirestoreInt(f.hpScore);
+                const rawMonName = (f.hpMonName && f.hpMonName.stringValue) ? f.hpMonName.stringValue : "";
+                const hpMonNameVal = (typeof normalizeMonName === "function" && rawMonName) ? normalizeMonName(rawMonName) : rawMonName;
                 return {
                     uid: fUid,
                     name: (f.name && f.name.stringValue) ? f.name.stringValue : "名無し",
                     title: (f.title && f.title.stringValue) ? f.title.stringValue : "",
                     score: Math.max(scoreVal, maxClearVal),
                     maxClearStg: maxClearVal,
-                    zukanScore: (f.zukanScore && f.zukanScore.integerValue) ? Number(f.zukanScore.integerValue) : 0,
+                    zukanScore: getFirestoreInt(f.zukanScore),
                     hpScore: hpScoreVal,
                     hpMonName: hpMonNameVal,
-                    hpMonLv: (f.hpMonLv && f.hpMonLv.integerValue) ? Number(f.hpMonLv.integerValue) : 1,
+                    hpMonLv: getFirestoreInt(f.hpMonLv) || 1,
                     hpMonRare: Boolean(f.hpMonRare && f.hpMonRare.booleanValue),
                     hpMonSynth: Boolean(f.hpMonSynth && f.hpMonSynth.booleanValue),
-                    updatedAt: (f.updatedAt && f.updatedAt.integerValue) ? Number(f.updatedAt.integerValue) : 0
+                    updatedAt: getFirestoreInt(f.updatedAt)
                 };
             }).filter(item => {
-                if (mode === "hp") return item.hpScore > 0 && item.hpMonName !== "";
+                if (mode === "hp") return item.hpScore > 0;
                 if (mode === "zukan") return item.zukanScore > 0;
                 return item.score > 0;
             });
@@ -10511,13 +10686,14 @@
                 if (!d) {
                     html += '<div class="rk-top-hp-row ' + rowClasses[idx] + '">' + medals[idx] + ': <span style="color:#94a3b8;">未登録</span></div>';
                 } else {
-                    const em = getMonEmojiByName(d.hpMonName);
+                    const monNameDisp = d.hpMonName || "モンスター";
+                    const emHtml = renderHpMonEmojiHtml(monNameDisp, d.hpMonRare);
                     const rareStar = d.hpMonRare ? "✨" : "";
                     html += '<div class="rk-top-hp-row ' + rowClasses[idx] + '">' +
                         '<span style="color:#b45309;">' + medals[idx] + '</span>' +
                         '<b style="word-break:break-all;">' + escapeHtml(d.name) + '</b>' +
                         renderTitleBadgeHtml(d.title) +
-                        '<span class="rk-hp-mon-tag">' + em + ' ' + escapeHtml(d.hpMonName) + rareStar + ' Lv.' + d.hpMonLv + '</span>' +
+                        '<span class="rk-hp-mon-tag">' + emHtml + ' ' + escapeHtml(monNameDisp) + rareStar + ' Lv.' + d.hpMonLv + '</span>' +
                         '<span class="rk-top-hp-score">HP ' + Number(d.hpScore).toLocaleString() + '</span>' +
                         '</div>';
                 }
@@ -10555,7 +10731,28 @@
             updateTop1ChampionBarUI();
         }
 
-        async function fetchRankingDocsByField(orderField, limitCount = 150) {
+        async function fetchAllRankingDocs(maxPages = 10) {
+            let allDocs = [];
+            let pageToken = "";
+            for (let page = 0; page < maxPages; page++) {
+                let url = RK_ENDPOINT + "&pageSize=300";
+                if (pageToken) {
+                    url += "&pageToken=" + encodeURIComponent(pageToken);
+                }
+                const res = await fetch(url);
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error ? data.error.message : res.status);
+                if (Array.isArray(data.documents) && data.documents.length > 0) {
+                    allDocs = allDocs.concat(data.documents);
+                }
+                if (!data.nextPageToken) break;
+                pageToken = data.nextPageToken;
+            }
+            return allDocs;
+        }
+
+        async function fetchRankingDocsByField(orderField, limitCount = 300) {
+            const tabKey = (orderField === "hpScore") ? "hp" : ((orderField === "zukanScore") ? "zukan" : "floor");
             try {
                 const qRes = await fetch(RK_QUERY_ENDPOINT, {
                     method: "POST",
@@ -10570,14 +10767,15 @@
                 });
                 if (qRes.ok) {
                     const rows = await qRes.json();
-                    return Array.isArray(rows) ? rows.filter(r => r && r.document).map(r => r.document) : [];
+                    const qDocs = Array.isArray(rows) ? rows.filter(r => r && r.document).map(r => r.document) : [];
+                    const minNeeded = (tabKey === "hp") ? 3 : 1;
+                    if (parseAndSortRanking(qDocs, tabKey).length >= minNeeded) {
+                        return qDocs;
+                    }
                 }
             } catch (e) {}
 
-            const res = await fetch(RK_ENDPOINT + "&pageSize=300");
-            const data = await res.json();
-            if (!res.ok) throw new Error(data.error ? data.error.message : res.status);
-            return Array.isArray(data.documents) ? data.documents : [];
+            return await fetchAllRankingDocs(10);
         }
 
         async function loadTop1Champions(force = false) {
@@ -10595,22 +10793,40 @@
                 const tasks = [];
                 if (force || !Array.isArray(rankingCache.hp)) {
                     tasks.push(
-                        fetchRankingDocsByField("hpScore", 30)
-                            .then(docs => syncTop1FromDocs("hp", docs))
+                        fetchRankingDocsByField("hpScore", 300)
+                            .then(docs => {
+                                rankingCache.hp = docs;
+                                syncTop1FromDocs("hp", docs);
+                                if (currentTab === "ranking" && currentRankTab === "hp") {
+                                    renderRankingList(docs);
+                                }
+                            })
                             .catch(() => {})
                     );
                 }
                 if (force || !Array.isArray(rankingCache.floor)) {
                     tasks.push(
-                        fetchRankingDocsByField("score", 30)
-                            .then(docs => syncTop1FromDocs("floor", docs))
+                        fetchRankingDocsByField("score", 300)
+                            .then(docs => {
+                                rankingCache.floor = docs;
+                                syncTop1FromDocs("floor", docs);
+                                if (currentTab === "ranking" && currentRankTab === "floor") {
+                                    renderRankingList(docs);
+                                }
+                            })
                             .catch(() => {})
                     );
                 }
                 if (force || !Array.isArray(rankingCache.zukan)) {
                     tasks.push(
-                        fetchRankingDocsByField("zukanScore", 30)
-                            .then(docs => syncTop1FromDocs("zukan", docs))
+                        fetchRankingDocsByField("zukanScore", 300)
+                            .then(docs => {
+                                rankingCache.zukan = docs;
+                                syncTop1FromDocs("zukan", docs);
+                                if (currentTab === "ranking" && currentRankTab === "zukan") {
+                                    renderRankingList(docs);
+                                }
+                            })
                             .catch(() => {})
                     );
                 }
@@ -10663,10 +10879,11 @@
                 let pillCls = "rk-score-pill";
                 let valText = "";
                 if (isHp) {
-                    const em = getMonEmojiByName(d.hpMonName);
+                    const monNameDisp = d.hpMonName || "モンスター";
+                    const emHtml = renderHpMonEmojiHtml(monNameDisp, d.hpMonRare);
                     const rareStar = d.hpMonRare ? "✨" : "";
                     const synthMark = d.hpMonSynth ? "🧬" : "";
-                    extraTag = '<span class="rk-hp-mon-tag">' + em + ' ' + escapeHtml(d.hpMonName) + rareStar + synthMark + ' (Lv.' + d.hpMonLv + ')</span>';
+                    extraTag = '<span class="rk-hp-mon-tag">' + emHtml + ' ' + escapeHtml(monNameDisp) + rareStar + synthMark + ' (Lv.' + d.hpMonLv + ')</span>';
                     pillCls += " hp";
                     valText = "HP " + Number(d.hpScore).toLocaleString();
                 } else if (isZukan) {
@@ -10704,7 +10921,7 @@
 
             const orderField = (tabKey === "hp") ? "hpScore" : ((tabKey === "zukan") ? "zukanScore" : "score");
             try {
-                const docs = await fetchRankingDocsByField(orderField, 150);
+                const docs = await fetchRankingDocsByField(orderField, 300);
                 rankingCache[tabKey] = docs;
                 if (currentRankTab === tabKey) renderRankingList(docs);
                 else syncTop1FromDocs(tabKey, docs);
@@ -10897,17 +11114,28 @@
             btn.disabled = false;
         }
 
+        function setTitleMsgFeedback(text, color) {
+            const tMsg = document.getElementById("rk-title-msg");
+            const rMsg = document.getElementById("rk-msg");
+            if (tMsg) {
+                tMsg.style.color = color;
+                tMsg.textContent = text;
+            }
+            if (rMsg) {
+                rMsg.style.color = color;
+                rMsg.textContent = text;
+            }
+        }
+
         async function submitRankTitle() {
-            const msgEl = document.getElementById("rk-msg");
             const btn = document.getElementById("rk-title-btn");
-            if (!msgEl || !btn) return;
+            if (!btn) return;
 
             const chosen = (selectedRankTitle !== null) ? selectedRankTitle : getEquippedTitle();
             const unlocked = getUnlockedTitles();
             if (chosen && !unlocked.includes(chosen)) {
                 if (typeof seFail === "function") seFail();
-                msgEl.style.color = "#dc2626";
-                msgEl.textContent = "⚠️ 未獲得の称号は設定できません。";
+                setTitleMsgFeedback("⚠️ 未獲得の称号は設定できません。", "#dc2626");
                 return;
             }
 
@@ -10923,10 +11151,10 @@
 
             if (clearFloor < 1 && (!hpSnap || hpSnap.m <= 0)) {
                 if (typeof seStageClear === "function") seStageClear();
-                msgEl.style.color = "#059669";
-                msgEl.textContent = chosen
+                const okTxt = chosen
                     ? ("🏷️ 称号を「" + chosen + "」に設定しました！（1階以上クリアまたは最大HP設定後にランキングへ反映されます）")
                     : "🏷️ 称号を「なし」に変更しました！";
+                setTitleMsgFeedback(okTxt, "#059669");
                 updateCurrentDisplay();
                 updateTitleSelectUI(true);
                 return;
@@ -10937,8 +11165,7 @@
             const payload = buildRankingPayload(uid, playerName, clearFloor, reachedFloor, zukanCount, now, chosen, hpSnap);
 
             btn.disabled = true;
-            msgEl.style.color = "#0369a1";
-            msgEl.textContent = "⏳ 称号をランキングに反映中...";
+            setTitleMsgFeedback("⏳ 称号を保存・ランキングに反映中...", "#0369a1");
 
             try {
                 await upsertRankingDoc(uid, payload);
@@ -10946,18 +11173,17 @@
                 rankingCache.floor = null;
                 rankingCache.zukan = null;
                 if (typeof seStageClear === "function") seStageClear();
-                msgEl.style.color = "#059669";
-                msgEl.textContent = chosen
-                    ? ("🏷️ 称号を「" + chosen + "」に変更し、ランキングへ反映しました！")
+                const okTxt = chosen
+                    ? ("🏷️ 称号を「" + chosen + "」に設定し、ランキングへ反映しました！")
                     : "🏷️ 称号を「なし」に変更し、ランキングへ反映しました！";
+                setTitleMsgFeedback(okTxt, "#059669");
                 updateCurrentDisplay();
                 updateTitleSelectUI(true);
                 await loadRanking(true);
                 await loadTop1Champions(true);
             } catch (e) {
                 if (typeof seFail === "function") seFail();
-                msgEl.style.color = "#dc2626";
-                msgEl.textContent = "⚠️ 称号更新エラー: " + e.message;
+                setTitleMsgFeedback("⚠️ 称号更新エラー: " + e.message, "#dc2626");
             }
             btn.disabled = false;
         }
@@ -10966,7 +11192,7 @@
         updateHpSelectUI(true);
         updateCurrentDisplay();
         setInterval(() => {
-            if (!document.hidden && (typeof currentTab === "undefined" || currentTab === "ranking")) {
+            if (!document.hidden && (typeof currentTab === "undefined" || currentTab === "ranking" || currentTab === "title")) {
                 updateCurrentDisplay();
             }
         }, 5000);
