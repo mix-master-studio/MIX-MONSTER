@@ -794,6 +794,7 @@
         .stage-stat-row {
             display: flex;
             justify-content: center;
+            align-items: center;
             gap: 6px;
             flex-wrap: wrap;
             margin-top: 2px;
@@ -1591,6 +1592,177 @@
             gap: 4px;
             flex-wrap: wrap;
         }
+        .box-party-panel {
+            background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
+            border: 2px solid #7dd3fc;
+            border-radius: 16px;
+            padding: 8px 7px;
+            margin: 6px 0 8px;
+            box-shadow: inset 0 1px 0 #ffffff, 0 3px 10px rgba(2, 132, 199, 0.10);
+        }
+        .box-party-title {
+            font-size: 11px;
+            font-weight: 900;
+            color: #0369a1;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+        .box-party-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 5px;
+        }
+        .box-party-slot {
+            background: #ffffff;
+            border: 1.5px solid #bae6fd;
+            border-radius: 12px;
+            padding: 6px 4px 5px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 102px;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+        }
+        .box-party-slot.empty {
+            background: rgba(255, 255, 255, 0.65);
+            border: 1.5px dashed #94a3b8;
+            justify-content: center;
+            color: #64748b;
+            font-size: 10px;
+            font-weight: 800;
+        }
+        .box-party-slot.slot-1 {
+            border-color: #f59e0b;
+            background: linear-gradient(180deg, #fffbeb 0%, #fef9c3 100%);
+        }
+        .box-party-slot.slot-2 {
+            border-color: #38bdf8;
+            background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
+        }
+        .box-party-slot.slot-3 {
+            border-color: #34d399;
+            background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
+        }
+        .slot-badge-pill {
+            display: inline-block;
+            font-size: 9px;
+            font-weight: 900;
+            padding: 1px 7px;
+            border-radius: 999px;
+            color: #ffffff;
+            margin-bottom: 3px;
+            line-height: 1.35;
+        }
+        .slot-1-pill { background: linear-gradient(90deg, #f59e0b, #d97706); }
+        .slot-2-pill { background: linear-gradient(90deg, #38bdf8, #0284c7); }
+        .slot-3-pill { background: linear-gradient(90deg, #34d399, #059669); }
+        .slot-mon-emoji {
+            font-size: 23px;
+            line-height: 1.15;
+            margin: 1px 0;
+        }
+        .slot-mon-name {
+            font-size: 9.5px;
+            font-weight: 900;
+            color: #1e293b;
+            width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            line-height: 1.25;
+        }
+        .slot-mon-meta {
+            font-size: 9px;
+            font-weight: 800;
+            color: #475569;
+            margin: 1px 0 4px;
+            white-space: nowrap;
+        }
+        .slot-ctrl-row {
+            display: flex;
+            gap: 3px;
+            width: 100%;
+            justify-content: center;
+        }
+        .slot-mini-btn {
+            flex: 1 1 auto;
+            width: auto !important;
+            margin: 0 !important;
+            padding: 3px 2px !important;
+            font-size: 9.5px !important;
+            border-radius: 7px !important;
+            background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%) !important;
+            color: #334155 !important;
+            text-shadow: none !important;
+            border: 1px solid #cbd5e1 !important;
+            border-bottom: 2px solid #94a3b8 !important;
+            box-shadow: none !important;
+        }
+        .slot-mini-btn-del {
+            flex: 1.3 1 auto;
+            width: auto !important;
+            margin: 0 !important;
+            padding: 3px 4px !important;
+            font-size: 9px !important;
+            border-radius: 7px !important;
+            background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%) !important;
+            color: #ffffff !important;
+            border: 1px solid #fda4af !important;
+            border-bottom: 2px solid #be123c !important;
+            box-shadow: none !important;
+        }
+        .party-card {
+            border: 2px solid #38bdf8 !important;
+            background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 60%, #ecfdf5 100%) !important;
+            box-shadow: 0 3px 10px rgba(2, 132, 199, 0.14) !important;
+        }
+        .party-card.party-slot-1 {
+            border-color: #f59e0b !important;
+            border-left: 5px solid #f59e0b !important;
+            background: linear-gradient(135deg, #fffbeb 0%, #ffffff 65%, #fef9c3 100%) !important;
+        }
+        .party-card.party-slot-2 {
+            border-color: #0284c7 !important;
+            border-left: 5px solid #0284c7 !important;
+            background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 65%, #e0f2fe 100%) !important;
+        }
+        .party-card.party-slot-3 {
+            border-color: #059669 !important;
+            border-left: 5px solid #059669 !important;
+            background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 65%, #d1fae5 100%) !important;
+        }
+        .party-badge-slot {
+            display: inline-block;
+            font-size: 9.5px;
+            font-weight: 900;
+            color: #ffffff;
+            padding: 1px 7px;
+            border-radius: 999px;
+            margin-right: 4px;
+            vertical-align: middle;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.18);
+        }
+        .party-badge-slot.slot-1 { background: linear-gradient(90deg, #f59e0b, #d97706); }
+        .party-badge-slot.slot-2 { background: linear-gradient(90deg, #38bdf8, #0284c7); }
+        .party-badge-slot.slot-3 { background: linear-gradient(90deg, #34d399, #059669); }
+        .swap-choice-btn {
+            width: 100% !important;
+            margin: 0 !important;
+            padding: 9px 10px !important;
+            font-size: 11.5px !important;
+            border-radius: 12px !important;
+            text-align: left !important;
+            display: flex !important;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
         .box-ctrl-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -1750,9 +1922,13 @@
             border-radius: 10px;
             padding: 5px 8px;
             margin-bottom: 6px;
-            font-size: 10.5px;
+            font-size: clamp(9px, 2.5vw, 10.5px);
             font-weight: 800;
             color: #92400e;
+        }
+        .mission-bonus-line {
+            line-height: 1.55;
+            white-space: nowrap;
         }
         .mission-row {
             display: flex;
@@ -2410,6 +2586,7 @@
                     <span id="stg" style="color: #0284c7;">🏡 冒険者の拠点（出発先: 1階 [🌿草原]）</span>
                     <div class="stage-stat-row">
                         <span class="stage-stat-pill">🏆 最高クリア: <span id="dispClearStg">0</span>階</span>
+                        <span id="dispBattleTitle" style="display:none; align-items:center;"></span>
                     </div>
                 </div>
                 <div class="stg-ctrl-row">
@@ -2472,7 +2649,10 @@
             <h3 style="margin: 2px 0 2px; color: #92400e; font-size: 16px;">🧭 クエスト <span id="missionBadge" style="font-size:12px; color:#d97706;">(0/10達成)</span></h3>
             <div class="limit-hint">※毎日クエストは毎日0時にリセット！通常クエストは初期10件（特定条件で追加）／王国ギルド含め上限46件（称号クエスト含む）</div>
             <div id="missionWrapper" style="display: block; margin-top: 8px;">
-                <div id="missionBonusBar" class="mission-bonus-bar">特典合計：📦上限+0 ／ 🧬配合+0% ／ 🧲加入+0% (上限5%) ／ 💎EXP+0% ／ 🏷️称号:0個</div>
+                <div id="missionBonusBar" class="mission-bonus-bar">
+                    <div class="mission-bonus-line">特典合計：📦上限+0 (最大200) ／ 🧬配合+0% (上限75%)</div>
+                    <div class="mission-bonus-line">🧲加入+0% (上限5%) ／ 💎EXP+0% ／ 🏷️称号:0個</div>
+                </div>
                 <div id="missionList" class="scroll-box" style="max-height: 290px; border-color: #fde68a; background: #fffbeb;"></div>
             </div>
         </div>
@@ -2482,6 +2662,10 @@
             <span class="section-badge" style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); color: #065f46; border-color: #6ee7b7;">📦 MONSTER BOX</span>
             <h3 style="margin: 2px 0 2px; color: #1e293b; font-size: 16px;">📦 ボックス <span id="boxCountBadge" style="font-size:12px; color:#059669;">(3/50体)</span> <span id="partyCountBadge" style="font-size:12px; color:#0284c7;">(戦闘中: 3/3体)</span></h3>
             <div class="limit-hint">※ボックス上限：初期50匹 ／ イベント・アイテムで最大200匹まで拡張可（Lv上限は🔮水晶で最大+20）</div>
+            <div id="boxPartyPanel" class="box-party-panel">
+                <div class="box-party-title">⚔️ 現在の戦闘パーティ（1〜3番手・タップで順番入替＆解除）</div>
+                <div id="boxPartySlots" class="box-party-grid"></div>
+            </div>
             <div id="boxActionToast" class="box-toast"></div>
             <div class="box-ctrl-grid">
                 <button id="btnSkillVisToggle" class="box-ctrl-span2" onclick="toggleBoxSkills()" style="background: linear-gradient(180deg, #a78bfa 0%, #7c3aed 100%); border-color: #c4b5fd; border-bottom: 3.5px solid #5b21b6;">
@@ -2502,6 +2686,7 @@
             </div>
             <div class="filter-row" id="boxFilterRow">
                 <button class="filter-chip active" onclick="setBoxFilter('all')">すべて</button>
+                <button class="filter-chip" onclick="setBoxFilter('party')">⚔️参加中</button>
                 <button class="filter-chip" onclick="setBoxFilter('rare')">✨色違い</button>
                 <button class="filter-chip" onclick="setBoxFilter('unlocked')">🔓鍵なし</button>
                 <button class="filter-chip" onclick="setBoxFilter('reserve')">🛡️控えのみ</button>
@@ -2726,7 +2911,7 @@
                 </div>
                 <div class="guide-step">
                     <b>②「📦 ボックス」タブでパーティを確認・編成しよう！</b><br>
-                    最初は「プニシズク」3体が戦闘メンバーに参加中です。強い仲間が増えたら「🛡️戻す」で控えに戻し、「⚔️戦闘に出す」で最大3体まで入れ替えられます（選んだ順に1〜3番手として戦います）。
+                    最初は「プニシズク」3体が戦闘メンバーに参加中です。ボックス上部の「1〜3番手スロット」から順番入れ替えや解除がすぐでき、強い仲間が増えたら「⚔️戦闘に出す」で最大3体まで入れ替えられます。
                 </div>
                 <div class="guide-step">
                     <b>③「⚔️ バトル」タブで「🏰 ダンジョン突入」を押そう！</b><br>
@@ -2734,7 +2919,7 @@
                 </div>
                 <div class="guide-step">
                     <b>④ 仲間が5体以上増えたら「🧬 配合」を試そう！</b><br>
-                    ボックスで「🛡️戻す」にして鍵を外した2匹を選んで配合すると、2匹のLvを合計した強いモンスターが生まれます！（※配合で生まれたモンスターはステータス1.2倍ボーナス付き！失敗すると選んだ2匹は消えるので注意）迷ったら「✨配合アシスト」を使うと作れる組み合わせがすぐ分かります。
+                    ボックスでパーティから外して鍵を外した2匹を選んで配合すると、2匹のLvを合計した強いモンスターが生まれます！（※配合で生まれたモンスターはステータス1.2倍ボーナス付き！失敗すると選んだ2匹は消えるので注意）迷ったら「✨配合アシスト」を使うと作れる組み合わせがすぐ分かります。
                 </div>
                 <div class="guide-step">
                     <b>⑤「📖 図鑑」＆「🏷️ 称号」で1100階制覇＆ランキング上位を目指そう！</b><br>
@@ -2809,8 +2994,16 @@
             <div class="confirm-msg" id="confirmMsg"></div>
             <div class="confirm-btn-row">
                 <button style="background:linear-gradient(180deg,#fb7185,#e11d48); border-color:#fda4af; border-bottom:3.5px solid #be123c;" onclick="confirmReleaseAction(true)">👋 お別れする</button>
-                <button style="background:linear-gradient(180deg,#cbd5e1,#94a3b8); color:#1e293b; text-shadow:none; border-color:#e2e8f0; border-bottom:3.5px solid #64748b;" onclick="confirmReleaseAction(false)">キャンセル</button>
+                <button style="background:linear-gradient(180deg,#cbd5e1,#94a3b8); color:#1e293b; text-shadow:none; border-color:#e2e8f0; border-bottom:3px solid #64748b;" onclick="confirmReleaseAction(false)">キャンセル</button>
             </div>
+        </div>
+    </div>
+
+    <div id="partySwapModal" class="confirm-modal" style="z-index: 10040;">
+        <div class="confirm-box">
+            <div class="confirm-title" id="partySwapTitle">🔄 戦闘メンバーと入れ替え</div>
+            <div class="confirm-msg" id="partySwapMsg"></div>
+            <div id="partySwapBtns" style="display:flex; flex-direction:column; gap:6px;"></div>
         </div>
     </div>
 
@@ -3284,7 +3477,7 @@
 
         function getTitleRarityClass(titleStr) {
             if (!titleStr) return "";
-            if (titleStr === "黒い鍵") {
+            if (titleStr === "🗝️黒い鍵" || titleStr === "黒い鍵") {
                 return "rk-title-blackkey";
             }
             if (titleStr === "🌞天空の覇者" || titleStr === "🌌神話の超越者") {
@@ -3577,7 +3770,6 @@
             if (zukanRange === "81_120") return no >= 81 && no <= 120;
             return true;
         }
-
         function scheduleBattleTimer(fn, delayMs) {
             const sid = battleSessionId;
             const tid = setTimeout(() => {
@@ -3923,8 +4115,8 @@
             title: "天帝との終わらぬ戦い",
             condText: "No.-22 天空城の天帝ゼウスに10回勝利する",
             flavorText: "黒い鍵……一体何を開くためのものなのだろうか？",
-            rewardText: "称号「黒い鍵」",
-            reward: { title: "黒い鍵" },
+            rewardText: "称号「🗝️黒い鍵」",
+            reward: { title: "🗝️黒い鍵" },
             checkType: "zeusWin",
             val: 10
         };
@@ -4042,6 +4234,10 @@
                     }
                 }
             });
+            stats.unlockedTitles = stats.unlockedTitles.map(t => (t === "黒い鍵" ? "🗝️黒い鍵" : t));
+            if (stats.equippedTitle === "黒い鍵") {
+                stats.equippedTitle = "🗝️黒い鍵";
+            }
             stats.unlockedTitles = Array.from(new Set(stats.unlockedTitles)).filter(t => validTitleSet.has(t));
             if (stats.equippedTitle && !stats.unlockedTitles.includes(stats.equippedTitle)) {
                 stats.equippedTitle = "";
@@ -4218,7 +4414,9 @@
                 const mixPct = Math.round(mixBonus * 1000) / 10;
                 const wildPct = Math.round(wildJoinBonus * 1000) / 10;
                 const expPct = Math.round(expBonusRate * 1000) / 10;
-                bonusBar.innerText = "特典合計：📦上限+" + boxBonusTotal + " (最大200) ／ 🧬配合+" + mixPct + "% (上限75%) ／ 🧲加入+" + wildPct + "% (上限5%) ／ 💎EXP+" + expPct + "% ／ 🏷️称号:" + titleCount + "個";
+                bonusBar.innerHTML =
+                    '<div class="mission-bonus-line">特典合計：📦上限+' + boxBonusTotal + ' (最大200) ／ 🧬配合+' + mixPct + '% (上限75%)</div>' +
+                    '<div class="mission-bonus-line">🧲加入+' + wildPct + '% (上限5%) ／ 💎EXP+' + expPct + '% ／ 🏷️称号:' + titleCount + '個</div>';
             }
         }
 
@@ -4768,7 +4966,7 @@
         function setBoxFilter(mode) {
             boxFilterMode = mode;
             const chips = document.querySelectorAll("#boxFilterRow .filter-chip");
-            const modes = ["all", "rare", "unlocked", "reserve", "boss"];
+            const modes = ["all", "party", "rare", "unlocked", "reserve", "boss"];
             chips.forEach((el, idx) => {
                 if (modes[idx] === mode) el.classList.add("active");
                 else el.classList.remove("active");
@@ -4778,6 +4976,7 @@
 
         function matchesBoxFilter(mon) {
             if (!mon) return false;
+            if (boxFilterMode === "party") return Boolean(mon.inParty);
             if (boxFilterMode === "rare") return Boolean(mon.isRare);
             if (boxFilterMode === "unlocked") return !mon.locked;
             if (boxFilterMode === "reserve") return !mon.inParty;
@@ -4797,6 +4996,171 @@
             boxToastTimer = setTimeout(() => {
                 el.style.display = "none";
             }, duration);
+        }
+
+        function getPartyMembersOrdered() {
+            return p.filter(m => m.inParty).sort((a, b) => (a.partyOrder || 0) - (b.partyOrder || 0)).slice(0, 3);
+        }
+
+        function normalizePartyOrders() {
+            const list = getPartyMembersOrdered();
+            p.forEach(m => {
+                if (!list.includes(m)) {
+                    m.inParty = false;
+                    m.partyOrder = 0;
+                }
+            });
+            list.forEach((m, idx) => {
+                m.inParty = true;
+                m.partyOrder = idx + 1;
+            });
+            partyOrderCounter = list.length;
+        }
+
+        function renderBoxPartyPanel() {
+            const slotsEl = document.getElementById("boxPartySlots");
+            const titleEl = document.querySelector("#boxPartyPanel .box-party-title");
+            if (!slotsEl) return;
+            if (titleEl) {
+                titleEl.innerText = inDungeon
+                    ? "⚔️ 現在の戦闘パーティ（探索中は変更不可）"
+                    : "⚔️ 現在の戦闘パーティ（1〜3番手・◀▶で順番入替／外すで解除）";
+            }
+            const partyMembers = getPartyMembersOrdered();
+            const disAttr = inDungeon ? " disabled" : "";
+            let html = "";
+            for (let slotIdx = 0; slotIdx < 3; slotIdx++) {
+                const mon = partyMembers[slotIdx];
+                const slotNum = slotIdx + 1;
+                if (!mon) {
+                    html += '<div class="box-party-slot empty">' +
+                        '<span class="slot-badge-pill slot-' + slotNum + '-pill">' + slotNum + '番手</span>' +
+                        '<div style="font-size:18px; margin:2px 0;">➕</div>' +
+                        '<div>空き枠</div>' +
+                        '</div>';
+                    continue;
+                }
+                const inf = getMonData(mon.n);
+                const isZmb = isZombieMon(mon);
+                const isGod = isGodMon(mon);
+                const emojiHtml = (isZmb || isGod)
+                    ? renderMonEmojiHtml(mon, "", "font-size:20px;")
+                    : (mon.isRare ? ('<span class="rare-shiny-inline">' + (inf ? inf.a : "❓") + '</span>') : (inf ? inf.a : "❓"));
+                const rareStar = mon.isRare ? "✨" : "";
+                const deadTag = mon.hp <= 0 ? ' <span style="color:#dc2626;">⚰️</span>' : "";
+                const leftDis = (inDungeon || slotIdx === 0) ? " disabled" : "";
+                const rightDis = (inDungeon || slotIdx >= partyMembers.length - 1) ? " disabled" : "";
+                html += '<div class="box-party-slot slot-' + slotNum + '">' +
+                    '<span class="slot-badge-pill slot-' + slotNum + '-pill">' + slotNum + '番手</span>' +
+                    '<div class="slot-mon-emoji">' + emojiHtml + '</div>' +
+                    '<div class="slot-mon-name">' + escapeHtml(mon.n + rareStar) + deadTag + '</div>' +
+                    '<div class="slot-mon-meta">Lv.' + mon.lv + ' / HP ' + mon.m + '</div>' +
+                    '<div class="slot-ctrl-row">' +
+                        '<button type="button" class="slot-mini-btn" onclick="movePartySlot(' + slotIdx + ', -1)"' + leftDis + '>◀</button>' +
+                        '<button type="button" class="slot-mini-btn-del" onclick="removePartySlot(' + slotIdx + ')"' + disAttr + '>外す</button>' +
+                        '<button type="button" class="slot-mini-btn" onclick="movePartySlot(' + slotIdx + ', 1)"' + rightDis + '>▶</button>' +
+                    '</div>' +
+                    '</div>';
+            }
+            slotsEl.innerHTML = html;
+        }
+
+        function movePartySlot(slotIdx, dir) {
+            if (inDungeon) return showGameAlert("ダンジョン探索中はパーティを変更できません！", "⚠️ お知らせ");
+            normalizePartyOrders();
+            const list = getPartyMembersOrdered();
+            const targetIdx = slotIdx + dir;
+            if (!list[slotIdx] || !list[targetIdx]) return;
+            const moved = list[slotIdx];
+            const tmp = moved.partyOrder;
+            moved.partyOrder = list[targetIdx].partyOrder;
+            list[targetIdx].partyOrder = tmp;
+            normalizePartyOrders();
+            const msg = "🔄 " + moved.n + " を【" + (targetIdx + 1) + "番手】に移動しました！";
+            const logEl = document.getElementById("battleLog");
+            if (logEl) logEl.innerText = msg;
+            showBoxToast(msg);
+            saveGame();
+            up(true);
+        }
+
+        function removePartySlot(slotIdx) {
+            if (inDungeon) return showGameAlert("ダンジョン探索中はパーティを変更できません！", "⚠️ お知らせ");
+            normalizePartyOrders();
+            const list = getPartyMembersOrdered();
+            const target = list[slotIdx];
+            if (!target) return;
+            target.inParty = false;
+            target.partyOrder = 0;
+            normalizePartyOrders();
+            const msg = "🛡️ " + target.n + " を【" + (slotIdx + 1) + "番手】から外しました。";
+            const logEl = document.getElementById("battleLog");
+            if (logEl) logEl.innerText = msg;
+            showBoxToast(msg);
+            saveGame();
+            up(true);
+        }
+
+        function closePartySwapModal() {
+            const modal = document.getElementById("partySwapModal");
+            if (modal) modal.style.display = "none";
+        }
+
+        function openPartySwapModal(reserveIndex) {
+            if (inDungeon) return;
+            const newMon = p[reserveIndex];
+            if (!newMon || newMon.inParty) return;
+            normalizePartyOrders();
+            const partyMembers = getPartyMembersOrdered();
+            const modal = document.getElementById("partySwapModal");
+            const msgEl = document.getElementById("partySwapMsg");
+            const btnsEl = document.getElementById("partySwapBtns");
+            if (!modal || !msgEl || !btnsEl) return;
+
+            const newInf = getMonData(newMon.n);
+            msgEl.innerHTML = (newInf ? newInf.a : "") + " <b>" + escapeHtml(newMon.n + (newMon.isRare ? "✨" : "")) + " (Lv." + newMon.lv + " / HP:" + newMon.m + ")</b> を<br>どの番手と入れ替えますか？";
+
+            let bHtml = "";
+            const slotStyles = [
+                "background:linear-gradient(180deg,#fbbf24,#d97706); border-color:#fde68a; border-bottom:3px solid #b45309;",
+                "background:linear-gradient(180deg,#38bdf8,#0284c7); border-color:#7dd3fc; border-bottom:3px solid #0369a1;",
+                "background:linear-gradient(180deg,#34d399,#059669); border-color:#6ee7b7; border-bottom:3px solid #047857;"
+            ];
+            partyMembers.forEach((oldMon, slotIdx) => {
+                const oldInf = getMonData(oldMon.n);
+                bHtml += '<button type="button" class="swap-choice-btn" style="' + (slotStyles[slotIdx] || slotStyles[1]) + '" onclick="confirmPartySwap(' + reserveIndex + ',' + slotIdx + ')">' +
+                    '<span>【' + (slotIdx + 1) + '番手】' + (oldInf ? oldInf.a : "") + ' ' + escapeHtml(oldMon.n + (oldMon.isRare ? "✨" : "")) + ' (Lv.' + oldMon.lv + ')</span>' +
+                    '<span>🔄 交代</span>' +
+                    '</button>';
+            });
+            bHtml += '<button type="button" style="width:100% !important; margin:4px 0 0 !important; padding:9px !important; background:linear-gradient(180deg,#cbd5e1,#94a3b8); color:#1e293b; text-shadow:none; border-color:#e2e8f0; border-bottom:3px solid #64748b;" onclick="closePartySwapModal()">キャンセル</button>';
+            btnsEl.innerHTML = bHtml;
+            modal.style.display = "flex";
+        }
+
+        function confirmPartySwap(reserveIndex, slotIdx) {
+            closePartySwapModal();
+            if (inDungeon) return;
+            const newMon = p[reserveIndex];
+            if (!newMon || newMon.inParty) return;
+            normalizePartyOrders();
+            const partyMembers = getPartyMembersOrdered();
+            const oldMon = partyMembers[slotIdx];
+            if (!oldMon) return;
+
+            oldMon.inParty = false;
+            oldMon.partyOrder = 0;
+            newMon.inParty = true;
+            newMon.partyOrder = slotIdx + 1;
+            bulkSelectedMons.delete(newMon);
+            normalizePartyOrders();
+
+            const msg = "🔄 " + oldMon.n + " と交代して " + newMon.n + " を【" + (slotIdx + 1) + "番手】に選出しました！";
+            const logEl = document.getElementById("battleLog");
+            if (logEl) logEl.innerText = msg;
+            showBoxToast(msg);
+            saveGame();
+            up(true);
         }
 
         function toggleBulkReleaseMode() {
@@ -5057,7 +5421,7 @@
             if (p.length <= 3) return showNotice("⚠️ モンスターが3体以下のため、これ以上お別れできません！", 2500);
             const target = p[index];
             if (!target) return;
-            if (target.inParty) return showNotice("⚠️ 戦闘参加中のモンスターはお別れできません！先に「戻す」を押してください。", 3000);
+            if (target.inParty) return showNotice("⚠️ 戦闘参加中のモンスターはお別れできません！先に「外す」を押してください。", 3000);
             if (target.locked) return showNotice("🔒 鍵がかかっているモンスターとはお別れできません！先に鍵を解除してください。", 3000);
 
             pendingReleaseList = [target];
@@ -7229,25 +7593,29 @@
         }
 
         function toggleParty(index) {
-            if(inDungeon) return;
+            if (inDungeon) return;
             const target = p[index];
             if (!target) return;
             if (target.inParty) {
                 target.inParty = false;
                 target.partyOrder = 0;
+                normalizePartyOrders();
                 const msg = "🛡️ " + target.n + " を戦闘メンバーから外しました。";
                 document.getElementById("battleLog").innerText = msg;
                 showBoxToast(msg);
             } else {
-                let currentPartyCount = 0;
-                p.forEach(m => { if(m.inParty) currentPartyCount++; });
-                if (currentPartyCount >= 3) return showGameAlert("戦闘メンバーは3体までです！", "⚠️ 編成上限");
-                partyOrderCounter++;
+                normalizePartyOrders();
+                let currentPartyCount = getPartyMembersOrdered().length;
+                if (currentPartyCount >= 3) {
+                    openPartySwapModal(index);
+                    return;
+                }
                 target.inParty = true;
-                target.partyOrder = partyOrderCounter;
+                target.partyOrder = currentPartyCount + 1;
+                normalizePartyOrders();
                 bulkSelectedMons.delete(target);
 
-                const partyMembers = p.filter(m => m.inParty).sort((a, b) => (a.partyOrder || 0) - (b.partyOrder || 0));
+                const partyMembers = getPartyMembersOrdered();
                 const slotNum = partyMembers.indexOf(target) + 1;
                 const msg = "⚔️ " + target.n + " を【" + slotNum + "番手】に選出しました！";
                 document.getElementById("battleLog").innerText = msg;
@@ -7384,6 +7752,34 @@
             const head = isFound ? "🐉 No.B 星辰の神龍（入手済み）" : "No.B（星辰の神龍）";
             showGameAlert(head + "\n\nボス以外の階で0.01%の確率で遭遇！Lv.100の強敵ですが、倒すと確実にLv.100で仲間になります！（配合不可）", "🌌 超特別遭遇情報");
         }
+        function updateBattleTitleDisplay() {
+            const el = document.getElementById("dispBattleTitle");
+            if (!el) return;
+            let curTitle = "";
+            if (typeof getEquippedTitle === "function") {
+                curTitle = getEquippedTitle();
+            } else if (typeof stats === "object" && stats && typeof stats.equippedTitle === "string") {
+                curTitle = stats.equippedTitle;
+            }
+            if (curTitle === "黒い鍵") curTitle = "🗝️黒い鍵";
+            if (el.dataset.prevTitle === curTitle && el.dataset.rendered === "1") return;
+            el.dataset.prevTitle = curTitle;
+            el.dataset.rendered = "1";
+            if (curTitle) {
+                el.style.display = "inline-flex";
+                if (typeof renderTitleBadgeHtml === "function") {
+                    el.innerHTML = renderTitleBadgeHtml(curTitle);
+                } else {
+                    const tierCls = getTitleRarityClass(curTitle);
+                    const cls = tierCls ? ("rk-title-badge " + tierCls) : "rk-title-badge";
+                    el.innerHTML = '<span class="' + cls + '">' + escapeHtml(curTitle) + '</span>';
+                }
+            } else {
+                el.style.display = "none";
+                el.innerHTML = "";
+            }
+        }
+
         function upBattleUI() {
             if (!inDungeon) {
                 clearBattleVisualEffects();
@@ -7477,6 +7873,7 @@
                 if (stgEl.textContent !== nextStgText) stgEl.textContent = nextStgText;
             }
             if (clearStgEl && clearStgEl.textContent !== String(maxClearStg)) clearStgEl.textContent = maxClearStg;
+            updateBattleTitleDisplay();
 
             updateDungeonLockBanner();
             updateRepeatButtonUI();
@@ -8079,7 +8476,11 @@
                 if (forceAll || boxSig !== lastRenderedBoxSig) {
                     lastRenderedBoxSig = boxSig;
 
-                    const partyOrderList = p.filter(m => m.inParty).sort((a, b) => (a.partyOrder || 0) - (b.partyOrder || 0));
+                    if (forceAll || currentTab === "box") {
+                        renderBoxPartyPanel();
+                    }
+
+                    const partyOrderList = getPartyMembersOrdered();
                     const list = document.getElementById("box");
                     if (list && (forceAll || currentTab === "box")) {
                         let boxParts = [];
@@ -8091,13 +8492,14 @@
                             if (!inf) continue;
                             let isZmb = isZombieMon(n);
                             let isGod = isGodMon(n);
-                            let liClass = "compact-li" + (inDungeon ? " locked" : "") + (isGod ? " god-card" : (isZmb ? " zombie-card" : (n.isRare ? " rare-card" : "")));
+                            let slotIdx = n.inParty ? (partyOrderList.indexOf(n) + 1) : 0;
+                            let partyCardCls = (n.inParty && slotIdx > 0) ? (" party-card party-slot-" + slotIdx) : "";
+                            let liClass = "compact-li" + (inDungeon ? " locked" : "") + (isGod ? " god-card" : (isZmb ? " zombie-card" : (n.isRare ? " rare-card" : ""))) + partyCardCls;
                             let deadText = n.hp <= 0 ? " <span style='color:red;font-weight:bold;'>[戦闘不能]</span>" : "";
                             let maxLv = getMaxLv(n);
                             let capB = n.lvCapBonus || 0;
                             let expText = n.lv >= maxLv ? (n.ex > 0 ? ("MAX(+" + n.ex + ")") : "MAX") : (n.ex + "/" + n.nx);
-                            let slotIdx = n.inParty ? (partyOrderList.indexOf(n) + 1) : 0;
-                            let partyTag = n.inParty ? (" <span style='color:#059669;font-weight:900;'>[参加中・" + slotIdx + "番手]</span>") : "";
+                            let partyTag = (n.inParty && slotIdx > 0) ? ('<span class="party-badge-slot slot-' + slotIdx + '">⚔️ ' + slotIdx + '番手</span>') : "";
                             let lockTag = n.locked ? "<span class='lock-badge'>🔒保護</span>" : "";
                             let rareTag = n.isRare ? "<span class='rare-badge'>✨色違い</span>" : "";
                             let synthTag = n.isSynthBorn ? "<span class='synth-badge'>🧬配合1.2倍</span>" : "";
@@ -8120,7 +8522,7 @@
 
                             let actionBtns = "";
                             if (!inDungeon) {
-                                let btnText = n.inParty ? "🛡️ 戻す" : "⚔️ 戦闘に出す";
+                                let btnText = n.inParty ? ("🛡️ 外す (" + slotIdx + "番手)") : "⚔️ 戦闘に出す";
                                 let btnBg = n.inParty ? "background:linear-gradient(180deg, #94a3b8 0%, #64748b 100%); border-color:#cbd5e1; border-bottom: 2.5px solid #475569;" : "";
                                 let lockBtnText = n.locked ? "🔓 鍵解除" : "🔒 鍵";
                                 let lockBtnBg = n.locked
@@ -8154,7 +8556,7 @@
                             }
 
                             boxParts.push('<li class="' + liClass + '">' +
-                                '<div class="box-header-row"><span>' + bulkCheckHtml + emojiHtml + ' <b>No.' + inf.no + ' ' + n.n + rareStar + '</b>' + synthTag + godTag + zmbTag + rareTag + partyTag + lockTag + deadText + '</span><span><span style="font-weight:900; color:#0284c7;">Lv.' + n.lv + '</span> <span style="font-weight:900; font-size:10px; color:' + (capB > 0 ? '#7c3aed' : '#94a3b8') + ';">(+' + capB + ')</span></span></div>' +
+                                '<div class="box-header-row"><span>' + bulkCheckHtml + partyTag + emojiHtml + ' <b>No.' + inf.no + ' ' + n.n + rareStar + '</b>' + synthTag + godTag + zmbTag + rareTag + lockTag + deadText + '</span><span><span style="font-weight:900; color:#0284c7;">Lv.' + n.lv + '</span> <span style="font-weight:900; font-size:10px; color:' + (capB > 0 ? '#7c3aed' : '#94a3b8') + ';">(+' + capB + ')</span></span></div>' +
                                 '<span class="status-text">HP:' + n.hp + '/' + n.m + ' 攻:' + n.at + ' 防:' + n.df + ' 素:' + n.sp + ' (EXP:' + expText + ')</span>' +
                                 skillHtml + actionBtns + '</li>');
                         }
@@ -9771,7 +10173,7 @@
             if (!m1 || !m2) return;
 
             if (m1.inParty || m2.inParty) {
-                return showGameAlert("⚠️ 戦闘参加中のモンスターは配合の材料にできません！先に「戻す」を押してください。", "🧬 配合できません");
+                return showGameAlert("⚠️ 戦闘参加中のモンスターは配合の材料にできません！先に「外す」を押してください。", "🧬 配合できません");
             }
             if (m1.locked || m2.locked) {
                 return showGameAlert("🔒 鍵がかかっているモンスターは配合の材料にできません！先に鍵を解除してください。", "🧬 配合できません");
@@ -10129,6 +10531,10 @@
                     t = localStorage.getItem("mix_emoji_rk_title") || "";
                 } catch (e) {}
             }
+            if (t === "黒い鍵") {
+                t = "🗝️黒い鍵";
+                try { localStorage.setItem("mix_emoji_rk_title", t); } catch (e) {}
+            }
             if (t && unlocked.includes(t)) return t;
             return "";
         }
@@ -10369,7 +10775,7 @@
 
             if (titleCardEl) {
                 if (equipped) {
-                    titleCardEl.innerHTML = '🏷️ 現在設定中の称号：' + renderTitleBadgeHtml(equipped) + '<br><span style="font-size:10px; color:#64748b;">獲得済み：' + unlocked.length + '個（全国ランキングにも表示されます）</span>';
+                    titleCardEl.innerHTML = '🏷️ 現在設定中の称号：' + renderTitleBadgeHtml(equipped) + '<br><span style="font-size:10px; color:#64748b;">獲得済み：' + unlocked.length + '個（全国ランキング・バトル画面にも表示されます）</span>';
                 } else {
                     titleCardEl.innerHTML = '🏷️ 現在設定中の称号：<b style="color:#64748b;">なし（未設定）</b><br><span style="font-size:10px; color:#64748b;">獲得済み：' + unlocked.length + '個（下のリストから選んで設定できます）</span>';
                 }
@@ -10441,6 +10847,8 @@
                     statusEl.style.color = "#059669";
                 }
             }
+
+            if (typeof updateBattleTitleDisplay === "function") updateBattleTitleDisplay();
         }
 
         function renderTitleBadgeHtml(titleStr) {
@@ -10663,7 +11071,6 @@
             });
             return uniqueList;
         }
-
         function renderTop1Html(entry) {
             if (entry === null) return "<b>取得中...</b>";
             if (!entry || entry.empty) return "<b>未登録</b>";
@@ -11142,6 +11549,7 @@
             saveRankTitleMeta(chosen);
             selectedRankTitle = chosen;
             titleSelectionDirty = false;
+            if (typeof updateBattleTitleDisplay === "function") updateBattleTitleDisplay();
             const clearFloor = getSavedMaxClearStg();
             const reachedFloor = getSavedMaxStg();
             const zukanCount = getSavedZukanCount();
