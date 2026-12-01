@@ -1762,7 +1762,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 6px;
-        }
+            }
         .box-ctrl-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -3413,7 +3413,6 @@
             }
             return list;
         }
-
         const SKILLS = [
             { id: 1, name: "🛡️イージスバリア", desc: "攻撃後に10%の確率で、相手の攻撃を一度だけ無効化するバリアを張る。" },
             { id: 2, name: "💚リジェネレーション", desc: "攻撃後に10%の確率で、自分の最大HPの5%を回復する。" },
@@ -4279,7 +4278,6 @@
             const existingIds = new Set((stats.extraMissions || []).map(x => x.id));
             return GUILD_EXTRA_MISSIONS.filter(x => !existingIds.has(x.id));
         }
-
         function renderMissions(force = false) {
             const badge = document.getElementById("missionBadge");
             const bonusBar = document.getElementById("missionBonusBar");
@@ -5162,7 +5160,6 @@
             saveGame();
             up(true);
         }
-
         function toggleBulkReleaseMode() {
             if (inDungeon) return showNotice("⚠️ ダンジョン内では一括お別れできません！", 2500);
             bulkReleaseMode = !bulkReleaseMode;
@@ -6022,7 +6019,6 @@
             }
             bgCanvasRaf = requestAnimationFrame(bgLoop);
         }
-
         function drawMagicCircle(ctx, cx, cy, r, angle, color, alpha) {
             ctx.save();
             ctx.translate(cx, cy);
@@ -6843,7 +6839,6 @@
             showNotice(msg, 5500);
             advanceStageAfterEvent("", true);
         }
-
         function chooseTransferGate(go) {
             if (!inDungeon || currentEvent !== "transfer_gate") return;
             if (!go) {
@@ -7636,7 +7631,6 @@
             if (mon.isParalyzed) icons += "⚡麻痺";
             return icons ? " <span class='status-badge'>" + icons + "</span>" : "";
         }
-
         function showRecipeHint(targetName) {
             const inf = D[targetName];
             const entries = Object.entries(R).filter(([k, v]) => v === targetName);
@@ -10382,7 +10376,6 @@
             try { updateTitleSelectUI(true); } catch (e) {}
             try { updateHpSelectUI(true); } catch (e) {}
             try { updateCurrentDisplay(); } catch (e) {}
-            try { loadRanking(false); } catch (e) {}
             try { loadTop1Champions(false); } catch (e) {}
             if (window.__START_REQUESTED__) {
                 startGame();
@@ -10415,11 +10408,15 @@
         const RK_QUERY_ENDPOINT = RK_DOCS_BASE + ":runQuery?key=" + RK_KEY;
         const RK_NAME_COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000;
         const RK_MAX_RANK = 100;
+        const RK_CACHE_KEY = "mix_emoji_rk_cache_v1";
+        const RK_CACHE_TTL_MS = 5 * 60 * 1000;
 
         let currentRankTab = "hp";
         let rankingCache = { hp: null, floor: null, zukan: null };
         let topHpCache = null;
         let top1Cache = { floor: null, zukan: null };
+        let rankingInflight = { hp: null, floor: null, zukan: null };
+        let top1Inflight = { hp: null, floor: null, zukan: null };
         let selectedRankTitle = null;
         let titleSelectionDirty = false;
         let selectedHpMonKey = "";
@@ -10954,6 +10951,96 @@
             updateTitleSelectUI();
             updateHpSelectUI();
         }
+        function isQuotaErrorMsg(msg) {
+            const s = String(msg || "").toLowerCase();
+            return s.includes("quota") || s.includes("resource_exhausted") || s.includes("429") || s.includes("too many");
+        }
+
+        function readRankStorageCache() {
+            try {
+                const raw = localStorage.getItem(RK_CACHE_KEY);
+                if (!raw) return null;
+                const obj = JSON.parse(raw);
+                return (obj && typeof obj === "object") ? obj : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function writeRankStorageCache(updater) {
+            try {
+                const cur = readRankStorageCache() || { lists: {}, listTs: {}, topHp: null, topHpTs: 0, top1: {}, top1Ts: {} };
+                if (!cur.lists) cur.lists = {};
+                if (!cur.listTs) cur.listTs = {};
+                if (!cur.top1) cur.top1 = {};
+                if (!cur.top1Ts) cur.top1Ts = {};
+                updater(cur);
+                localStorage.setItem(RK_CACHE_KEY, JSON.stringify(cur));
+            } catch (e) {}
+        }
+
+        function makeLocalRankEntry(uid, playerName, clearFloor, zukanCount, now, playerTitle, hpSnap) {
+            return {
+                uid: uid,
+                name: playerName || "名無し",
+                title: String(playerTitle || ""),
+                score: Math.floor(Number(clearFloor) || 0),
+                maxClearStg: Math.floor(Number(clearFloor) || 0),
+                zukanScore: Math.floor(Number(zukanCount) || 0),
+                hpScore: (hpSnap && Number(hpSnap.m) > 0) ? Math.floor(Number(hpSnap.m)) : 0,
+                hpMonName: (hpSnap && hpSnap.n) ? String(hpSnap.n) : "",
+                hpMonLv: (hpSnap && hpSnap.lv) ? Math.floor(Number(hpSnap.lv)) : 1,
+                hpMonRare: Boolean(hpSnap && hpSnap.isRare),
+                hpMonSynth: Boolean(hpSnap && hpSnap.isSynthBorn),
+                updatedAt: now
+            };
+        }
+
+        function patchLocalRankingCaches(entry) {
+            if (!entry || !entry.uid) return;
+            const now = Date.now();
+            ["hp", "floor", "zukan"].forEach(tabKey => {
+                if (Array.isArray(rankingCache[tabKey])) {
+                    const merged = rankingCache[tabKey].filter(d => d && d.uid !== entry.uid);
+                    merged.push(entry);
+                    const sorted = parseAndSortRanking(merged, tabKey).slice(0, RK_MAX_RANK);
+                    rankingCache[tabKey] = sorted;
+                    writeRankStorageCache(c => {
+                        c.lists[tabKey] = sorted;
+                        c.listTs[tabKey] = now;
+                    });
+                }
+            });
+            if (Array.isArray(topHpCache) && entry.hpScore > 0) {
+                const mergedHp = topHpCache.filter(d => d && d.uid !== entry.uid);
+                mergedHp.push(entry);
+                topHpCache = parseAndSortRanking(mergedHp, "hp").slice(0, 3);
+                writeRankStorageCache(c => {
+                    c.topHp = topHpCache;
+                    c.topHpTs = now;
+                });
+            }
+            if (top1Cache.floor && !top1Cache.floor.error && entry.score > 0) {
+                const curFloor = top1Cache.floor.rawScore || 0;
+                if (top1Cache.floor.uid === entry.uid || entry.score >= curFloor) {
+                    if (top1Cache.floor.empty || entry.score >= curFloor) {
+                        top1Cache.floor = { empty: false, uid: entry.uid, name: entry.name, title: entry.title, rawScore: entry.score, scoreText: entry.score + "階" };
+                        writeRankStorageCache(c => { c.top1.floor = top1Cache.floor; c.top1Ts.floor = now; });
+                    }
+                }
+            }
+            if (top1Cache.zukan && !top1Cache.zukan.error && entry.zukanScore > 0) {
+                const curZk = top1Cache.zukan.rawScore || 0;
+                if (top1Cache.zukan.uid === entry.uid || entry.zukanScore >= curZk) {
+                    if (top1Cache.zukan.empty || entry.zukanScore >= curZk) {
+                        top1Cache.zukan = { empty: false, uid: entry.uid, name: entry.name, title: entry.title, rawScore: entry.zukanScore, scoreText: entry.zukanScore + "種" };
+                        writeRankStorageCache(c => { c.top1.zukan = top1Cache.zukan; c.top1Ts.zukan = now; });
+                    }
+                }
+            }
+            updateTop1ChampionBarUI();
+        }
+
         function switchRankTab(tab) {
             currentRankTab = (tab === "zukan" || tab === "floor" || tab === "hp") ? tab : "hp";
             const bHp = document.getElementById("rkTab_hp");
@@ -11016,8 +11103,11 @@
         function parseAndSortRanking(docs, tabKey) {
             const mode = (tabKey === "hp" || tabKey === "zukan" || tabKey === "floor") ? tabKey : "floor";
             const parsed = (docs || []).map(doc => {
-                const f = doc.fields || {};
-                const docName = doc.name || "";
+                if (doc && !doc.fields && doc.uid !== undefined) {
+                    return Object.assign({}, doc);
+                }
+                const f = (doc && doc.fields) ? doc.fields : {};
+                const docName = (doc && doc.name) ? doc.name : "";
                 const docId = docName ? docName.split("/").pop() : "";
                 const fUid = (f.uid && f.uid.stringValue) ? f.uid.stringValue : docId;
                 const scoreVal = getFirestoreInt(f.score);
@@ -11040,6 +11130,7 @@
                     updatedAt: getFirestoreInt(f.updatedAt)
                 };
             }).filter(item => {
+                if (!item) return false;
                 if (mode === "hp") return item.hpScore > 0;
                 if (mode === "zukan") return item.zukanScore > 0;
                 return item.score > 0;
@@ -11071,8 +11162,12 @@
             });
             return uniqueList;
         }
+
         function renderTop1Html(entry) {
             if (entry === null) return "<b>取得中...</b>";
+            if (entry && entry.error) {
+                return '<b style="color:#b45309;">' + (entry.quota ? "一時停止中（読込上限・17時頃リセット）" : "取得失敗") + '</b>';
+            }
             if (!entry || entry.empty) return "<b>未登録</b>";
             return '<b style="word-break:break-all;">' + escapeHtml(entry.name) + '</b>' +
                 renderTitleBadgeHtml(entry.title) +
@@ -11086,6 +11181,12 @@
                 return [0, 1, 2].map(idx =>
                     '<div class="rk-top-hp-row ' + rowClasses[idx] + '">' + medals[idx] + ': <b>取得中...</b></div>'
                 ).join("");
+            }
+            if (!Array.isArray(list) && list && list.error) {
+                const msg = list.quota
+                    ? "⚠️ アクセス集中により読込上限に達したため一時停止中です（日本時間17時頃リセット）"
+                    : "⚠️ ランキングの取得に失敗しました（ランキングタブから再読込できます）";
+                return '<div class="rk-top-hp-row r1" style="color:#b45309; font-size:10.5px;">' + msg + '</div>';
             }
             let html = "";
             for (let idx = 0; idx < 3; idx++) {
@@ -11119,26 +11220,31 @@
 
         function syncTop1FromDocs(tabKey, docs) {
             const sorted = parseAndSortRanking(docs, tabKey);
+            const now = Date.now();
             if (tabKey === "hp") {
                 topHpCache = sorted.slice(0, 3);
+                writeRankStorageCache(c => { c.topHp = topHpCache; c.topHpTs = now; });
             } else {
                 const isZukan = (tabKey === "zukan");
                 if (sorted.length > 0) {
                     const top = sorted[0];
                     top1Cache[tabKey] = {
                         empty: false,
+                        uid: top.uid || "",
                         name: top.name,
                         title: top.title || "",
+                        rawScore: isZukan ? top.zukanScore : top.score,
                         scoreText: isZukan ? (top.zukanScore + "種") : (top.score + "階")
                     };
                 } else {
                     top1Cache[tabKey] = { empty: true };
                 }
+                writeRankStorageCache(c => { c.top1[tabKey] = top1Cache[tabKey]; c.top1Ts[tabKey] = now; });
             }
             updateTop1ChampionBarUI();
         }
 
-        async function fetchAllRankingDocs(maxPages = 10) {
+        async function fetchAllRankingDocs(maxPages = 2) {
             let allDocs = [];
             let pageToken = "";
             for (let page = 0; page < maxPages; page++) {
@@ -11158,35 +11264,52 @@
             return allDocs;
         }
 
-        async function fetchRankingDocsByField(orderField, limitCount = 300) {
-            const tabKey = (orderField === "hpScore") ? "hp" : ((orderField === "zukanScore") ? "zukan" : "floor");
-            try {
-                const qRes = await fetch(RK_QUERY_ENDPOINT, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        structuredQuery: {
-                            from: [{ collectionId: "rankings" }],
-                            orderBy: [{ field: { fieldPath: orderField }, direction: "DESCENDING" }],
-                            limit: limitCount
-                        }
-                    })
-                });
-                if (qRes.ok) {
-                    const rows = await qRes.json();
-                    const qDocs = Array.isArray(rows) ? rows.filter(r => r && r.document).map(r => r.document) : [];
-                    const minNeeded = (tabKey === "hp") ? 3 : 1;
-                    if (parseAndSortRanking(qDocs, tabKey).length >= minNeeded) {
-                        return qDocs;
+        async function fetchRankingDocsByField(orderField, limitCount = 120) {
+            const qRes = await fetch(RK_QUERY_ENDPOINT, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    structuredQuery: {
+                        from: [{ collectionId: "rankings" }],
+                        orderBy: [{ field: { fieldPath: orderField }, direction: "DESCENDING" }],
+                        limit: limitCount
                     }
-                }
-            } catch (e) {}
-
-            return await fetchAllRankingDocs(10);
+                })
+            });
+            let rows = null;
+            try { rows = await qRes.json(); } catch (e) { rows = null; }
+            if (qRes.ok) {
+                return Array.isArray(rows) ? rows.filter(r => r && r.document).map(r => r.document) : [];
+            }
+            const errObj = Array.isArray(rows) ? (rows[0] && rows[0].error) : (rows && rows.error);
+            const errMsg = (errObj && errObj.message) ? errObj.message : String(qRes.status);
+            if (qRes.status === 429 || qRes.status === 403 || isQuotaErrorMsg(errMsg)) {
+                throw new Error(errMsg || "Quota exceeded.");
+            }
+            if (qRes.status === 400 || qRes.status === 404) {
+                return await fetchAllRankingDocs(2);
+            }
+            throw new Error(errMsg);
         }
 
         async function loadTop1Champions(force = false) {
             try {
+                const disk = readRankStorageCache();
+                const now = Date.now();
+
+                if (!force && disk) {
+                    if (topHpCache === null && Array.isArray(disk.topHp)) {
+                        topHpCache = disk.topHp;
+                    }
+                    if (top1Cache.floor === null && disk.top1 && disk.top1.floor) {
+                        top1Cache.floor = disk.top1.floor;
+                    }
+                    if (top1Cache.zukan === null && disk.top1 && disk.top1.zukan) {
+                        top1Cache.zukan = disk.top1.zukan;
+                    }
+                    updateTop1ChampionBarUI();
+                }
+
                 if (!force && Array.isArray(rankingCache.hp)) {
                     syncTop1FromDocs("hp", rankingCache.hp);
                 }
@@ -11197,51 +11320,64 @@
                     syncTop1FromDocs("zukan", rankingCache.zukan);
                 }
 
+                const hpFresh = !force && disk && Array.isArray(disk.topHp) && (now - (disk.topHpTs || 0) < RK_CACHE_TTL_MS);
+                const floorFresh = !force && disk && disk.top1 && disk.top1.floor && !disk.top1.floor.error && (now - ((disk.top1Ts && disk.top1Ts.floor) || 0) < RK_CACHE_TTL_MS);
+                const zukanFresh = !force && disk && disk.top1 && disk.top1.zukan && !disk.top1.zukan.error && (now - ((disk.top1Ts && disk.top1Ts.zukan) || 0) < RK_CACHE_TTL_MS);
+
                 const tasks = [];
-                if (force || !Array.isArray(rankingCache.hp)) {
-                    tasks.push(
-                        fetchRankingDocsByField("hpScore", 300)
+                if (!hpFresh && (force || !Array.isArray(rankingCache.hp))) {
+                    if (!top1Inflight.hp) {
+                        top1Inflight.hp = fetchRankingDocsByField("hpScore", 10)
                             .then(docs => {
-                                rankingCache.hp = docs;
                                 syncTop1FromDocs("hp", docs);
-                                if (currentTab === "ranking" && currentRankTab === "hp") {
-                                    renderRankingList(docs);
+                            })
+                            .catch(err => {
+                                if (!Array.isArray(topHpCache)) {
+                                    topHpCache = { error: true, quota: isQuotaErrorMsg(err && err.message) };
+                                    updateTop1ChampionBarUI();
                                 }
                             })
-                            .catch(() => {})
-                    );
+                            .finally(() => { top1Inflight.hp = null; });
+                    }
+                    tasks.push(top1Inflight.hp);
                 }
-                if (force || !Array.isArray(rankingCache.floor)) {
-                    tasks.push(
-                        fetchRankingDocsByField("score", 300)
+                if (!floorFresh && (force || !Array.isArray(rankingCache.floor))) {
+                    if (!top1Inflight.floor) {
+                        top1Inflight.floor = fetchRankingDocsByField("score", 5)
                             .then(docs => {
-                                rankingCache.floor = docs;
                                 syncTop1FromDocs("floor", docs);
-                                if (currentTab === "ranking" && currentRankTab === "floor") {
-                                    renderRankingList(docs);
+                            })
+                            .catch(err => {
+                                if (!top1Cache.floor || top1Cache.floor.error) {
+                                    top1Cache.floor = { error: true, quota: isQuotaErrorMsg(err && err.message) };
+                                    updateTop1ChampionBarUI();
                                 }
                             })
-                            .catch(() => {})
-                    );
+                            .finally(() => { top1Inflight.floor = null; });
+                    }
+                    tasks.push(top1Inflight.floor);
                 }
-                if (force || !Array.isArray(rankingCache.zukan)) {
-                    tasks.push(
-                        fetchRankingDocsByField("zukanScore", 300)
+                if (!zukanFresh && (force || !Array.isArray(rankingCache.zukan))) {
+                    if (!top1Inflight.zukan) {
+                        top1Inflight.zukan = fetchRankingDocsByField("zukanScore", 5)
                             .then(docs => {
-                                rankingCache.zukan = docs;
                                 syncTop1FromDocs("zukan", docs);
-                                if (currentTab === "ranking" && currentRankTab === "zukan") {
-                                    renderRankingList(docs);
+                            })
+                            .catch(err => {
+                                if (!top1Cache.zukan || top1Cache.zukan.error) {
+                                    top1Cache.zukan = { error: true, quota: isQuotaErrorMsg(err && err.message) };
+                                    updateTop1ChampionBarUI();
                                 }
                             })
-                            .catch(() => {})
-                    );
+                            .finally(() => { top1Inflight.zukan = null; });
+                    }
+                    tasks.push(top1Inflight.zukan);
                 }
                 if (tasks.length > 0) await Promise.all(tasks);
             } catch (e) {}
         }
 
-        function renderRankingList(docs) {
+        function renderRankingList(docs, staleNotice = "") {
             const listEl = document.getElementById("rk-list");
             const metaEl = document.getElementById("rk-list-meta");
             if (!listEl) return;
@@ -11251,19 +11387,22 @@
             const isZukan = (tabKey === "zukan");
 
             const uniqueList = parseAndSortRanking(docs, tabKey);
-            syncTop1FromDocs(tabKey, docs);
+            syncTop1FromDocs(tabKey, uniqueList);
 
             const top100 = uniqueList.slice(0, RK_MAX_RANK);
             const myIndex = top100.findIndex(d => d.uid && d.uid === myUid);
 
             if (metaEl) {
-                if (top100.length === 0) {
-                    metaEl.innerText = "";
-                } else if (myIndex >= 0) {
-                    metaEl.innerText = "📊 1位〜" + top100.length + "位を表示中（あなたの現在順位：" + (myIndex + 1) + "位）";
-                } else {
-                    metaEl.innerText = "📊 1位〜" + top100.length + "位を表示中（あなたは100位圏外または未登録）";
+                let metaText = "";
+                if (top100.length > 0) {
+                    metaText = myIndex >= 0
+                        ? ("📊 1位〜" + top100.length + "位を表示中（あなたの現在順位：" + (myIndex + 1) + "位）")
+                        : ("📊 1位〜" + top100.length + "位を表示中（あなたは100位圏外または未登録）");
                 }
+                if (staleNotice) {
+                    metaText = staleNotice + (metaText ? ("\n" + metaText) : "");
+                }
+                metaEl.innerText = metaText;
             }
 
             if (top100.length === 0) {
@@ -11319,21 +11458,59 @@
             const metaEl = document.getElementById("rk-list-meta");
             if (!listEl) return;
             const tabKey = currentRankTab;
+            const now = Date.now();
+            const disk = readRankStorageCache();
+            const diskList = (disk && disk.lists && Array.isArray(disk.lists[tabKey])) ? disk.lists[tabKey] : null;
+            const diskTs = (disk && disk.listTs && disk.listTs[tabKey]) ? disk.listTs[tabKey] : 0;
+
             if (!force && Array.isArray(rankingCache[tabKey])) {
                 renderRankingList(rankingCache[tabKey]);
                 return;
             }
+            if (!force && diskList && (now - diskTs < RK_CACHE_TTL_MS)) {
+                rankingCache[tabKey] = diskList;
+                renderRankingList(diskList);
+                return;
+            }
+
             if (metaEl) metaEl.innerText = "";
             listEl.innerHTML = "<p style='text-align:center; color:#64748b; font-size:11.5px; margin:14px 0; font-weight:800;'>⏳ ランキングを読み込み中...</p>";
 
             const orderField = (tabKey === "hp") ? "hpScore" : ((tabKey === "zukan") ? "zukanScore" : "score");
             try {
-                const docs = await fetchRankingDocsByField(orderField, 300);
-                rankingCache[tabKey] = docs;
-                if (currentRankTab === tabKey) renderRankingList(docs);
-                else syncTop1FromDocs(tabKey, docs);
+                if (!rankingInflight[tabKey]) {
+                    rankingInflight[tabKey] = fetchRankingDocsByField(orderField, 120)
+                        .then(docs => {
+                            const parsed = parseAndSortRanking(docs, tabKey).slice(0, RK_MAX_RANK);
+                            rankingCache[tabKey] = parsed;
+                            writeRankStorageCache(c => {
+                                c.lists[tabKey] = parsed;
+                                c.listTs[tabKey] = Date.now();
+                            });
+                            return parsed;
+                        })
+                        .finally(() => { rankingInflight[tabKey] = null; });
+                }
+                const parsedList = await rankingInflight[tabKey];
+                if (currentRankTab === tabKey) renderRankingList(parsedList);
+                else syncTop1FromDocs(tabKey, parsedList);
             } catch (e) {
-                listEl.innerHTML = "<p style='color:#dc2626; text-align:center; font-size:11.5px; font-weight:800;'>⚠️ 読み込みエラー: " + e.message + "</p>";
+                const isQuota = isQuotaErrorMsg(e && e.message);
+                if (diskList && diskList.length > 0) {
+                    rankingCache[tabKey] = diskList;
+                    if (currentRankTab === tabKey) {
+                        const notice = isQuota
+                            ? "⚠️ 読込上限到達のため前回取得データを表示中（日本時間17時頃リセット）"
+                            : "⚠️ 最新取得に失敗したため前回取得データを表示中";
+                        renderRankingList(diskList, notice);
+                    }
+                    return;
+                }
+                if (isQuota) {
+                    listEl.innerHTML = "<p style='color:#b45309; text-align:center; font-size:11.5px; font-weight:800; line-height:1.6;'>⚠️ アクセス集中によりサーバーの1日の読み込み上限に達しました。<br>日本時間17時頃のリセット後に再読み込みをお試しください。</p>";
+                } else {
+                    listEl.innerHTML = "<p style='color:#dc2626; text-align:center; font-size:11.5px; font-weight:800;'>⚠️ 読み込みエラー: " + escapeHtml(e.message) + "</p>";
+                }
             }
         }
 
@@ -11373,17 +11550,17 @@
 
             try {
                 await upsertRankingDoc(uid, payload);
-                rankingCache.hp = null;
-                rankingCache.floor = null;
-                rankingCache.zukan = null;
+                const localEntry = makeLocalRankEntry(uid, playerName, clearFloor, zukanCount, now, playerTitle, snap);
+                patchLocalRankingCaches(localEntry);
                 if (typeof seStageClear === "function") seStageClear();
                 const em = getMonEmojiByName(snap.n);
                 msgEl.style.color = "#059669";
                 msgEl.textContent = "❤️ 「" + em + snap.n + (snap.isRare ? "✨" : "") + " (Lv." + snap.lv + " / 最大HP:" + Number(snap.m).toLocaleString() + ")」を最大HPランキングに設定・更新しました！";
                 updateCurrentDisplay();
                 updateHpSelectUI(true);
-                await loadRanking(true);
-                await loadTop1Champions(true);
+                if (currentTab === "ranking") {
+                    await loadRanking(true);
+                }
             } catch (e) {
                 if (typeof seFail === "function") seFail();
                 msgEl.style.color = "#dc2626";
@@ -11420,15 +11597,15 @@
 
             try {
                 await upsertRankingDoc(uid, payload);
-                rankingCache.hp = null;
-                rankingCache.floor = null;
-                rankingCache.zukan = null;
+                const localEntry = makeLocalRankEntry(uid, playerName, clearFloor, zukanCount, now, playerTitle, hpSnap);
+                patchLocalRankingCaches(localEntry);
                 if (typeof seStageClear === "function") seStageClear();
                 msgEl.style.color = "#059669";
                 msgEl.textContent = "🎉 「" + playerName + "」の最新記録（最高クリア" + clearFloor + "階 / 図鑑" + zukanCount + "種" + (hpSnap ? (" / 最大HP " + Number(hpSnap.m).toLocaleString()) : "") + "）で更新しました！";
                 updateCurrentDisplay();
-                await loadRanking(true);
-                await loadTop1Champions(true);
+                if (currentTab === "ranking") {
+                    await loadRanking(true);
+                }
             } catch (e) {
                 if (typeof seFail === "function") seFail();
                 msgEl.style.color = "#dc2626";
@@ -11504,15 +11681,15 @@
             try {
                 await upsertRankingDoc(uid, payload);
                 saveRankNameMeta(newName, now);
-                rankingCache.hp = null;
-                rankingCache.floor = null;
-                rankingCache.zukan = null;
+                const localEntry = makeLocalRankEntry(uid, newName, clearFloor, zukanCount, now, playerTitle, hpSnap);
+                patchLocalRankingCaches(localEntry);
                 if (typeof seStageClear === "function") seStageClear();
                 msgEl.style.color = "#059669";
                 msgEl.textContent = "✅ プレイヤー名を「" + newName + "」に登録・変更しました！";
                 updateCurrentDisplay();
-                await loadRanking(true);
-                await loadTop1Champions(true);
+                if (currentTab === "ranking") {
+                    await loadRanking(true);
+                }
             } catch (e) {
                 if (typeof seFail === "function") seFail();
                 msgEl.style.color = "#dc2626";
@@ -11577,9 +11754,8 @@
 
             try {
                 await upsertRankingDoc(uid, payload);
-                rankingCache.hp = null;
-                rankingCache.floor = null;
-                rankingCache.zukan = null;
+                const localEntry = makeLocalRankEntry(uid, playerName, clearFloor, zukanCount, now, chosen, hpSnap);
+                patchLocalRankingCaches(localEntry);
                 if (typeof seStageClear === "function") seStageClear();
                 const okTxt = chosen
                     ? ("🏷️ 称号を「" + chosen + "」に設定し、ランキングへ反映しました！")
@@ -11587,8 +11763,9 @@
                 setTitleMsgFeedback(okTxt, "#059669");
                 updateCurrentDisplay();
                 updateTitleSelectUI(true);
-                await loadRanking(true);
-                await loadTop1Champions(true);
+                if (currentTab === "ranking") {
+                    await loadRanking(true);
+                }
             } catch (e) {
                 if (typeof seFail === "function") seFail();
                 setTitleMsgFeedback("⚠️ 称号更新エラー: " + e.message, "#dc2626");
