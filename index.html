@@ -1648,7 +1648,7 @@
         .box-party-slot.slot-3 {
             border-color: #34d399;
             background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
-        }
+            }
         .slot-badge-pill {
             display: inline-block;
             font-size: 9px;
@@ -2205,7 +2205,7 @@
             background: #faf5ff;
         }
         .rk-hp-scroll {
-            max-height: 215px;
+            max-height: 155px;
             border-color: #fed7aa;
             background: #fffaf5;
         }
@@ -2431,7 +2431,7 @@
             padding: 24px 16px;
             color: #e2e8f0;
             box-shadow: 0 10px 26px rgba(15, 23, 42, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-        }
+            }
         .x-banner-card {
             position: relative;
             z-index: 1;
@@ -2830,24 +2830,15 @@
             <div id="rk-current" class="rk-summary-card">現在のセーブ記録を確認中...</div>
 
             <div class="rk-form-card">
-                <button type="button" id="rk-score-btn" class="rk-score-btn" onclick="submitRankScore()">
-                    🚀 最新スコアでランキングを更新（回数制限なし）
-                </button>
-                <div style="border-top: 1.5px dashed #bae6fd; margin: 4px 0 8px;"></div>
                 <div class="rk-form-row">
                     <input type="text" id="rk-name" class="rk-name-input" placeholder="プレイヤー名（10文字まで）" maxlength="10">
                     <button type="button" id="rk-name-btn" class="rk-submit-btn" onclick="submitRankName()">✏️ 名前登録・変更</button>
                 </div>
                 <div id="rk-name-status" class="rk-name-lock-info">※プレイヤー名の変更は1週間に1回までです（不適切な言葉は使用できません）</div>
-
-                <div class="rk-hp-box">
-                    <div class="rk-hp-head">
-                        <span>❤️ 最大HPモンスター一覧 <span id="rk-hp-count" style="color:#c2410c;">(全0体)</span></span>
-                        <button type="button" class="rk-hp-pick-btn" onclick="pickHighestHpMonster()">👑 最高HPを選択</button>
-                    </div>
-                    <div id="rk-hp-list" class="rk-scroll-list rk-hp-scroll"></div>
-                    <button type="button" id="rk-hp-set-btn" class="rk-hp-set-btn" onclick="submitRankHpMonster()">❤️ 選択中のモンスターで最大HPランキングを更新</button>
-                    <div id="rk-hp-status" class="rk-name-lock-info" style="margin-top:5px;">※最大HPが高い順に表示されます。設定は何回でも変更でき、配合・お別れ後も更新するまで記録が残ります。</div>
+                <div id="rk-score-btn-wrap" style="display:none; margin-top:8px; padding-top:8px; border-top:1.5px dashed #bae6fd;">
+                    <button type="button" id="rk-score-btn" class="rk-score-btn" style="margin-bottom:0 !important;" onclick="submitRankScore()">
+                        🚀 最新スコアでランキングを更新（回数制限なし）
+                    </button>
                 </div>
                 <div id="rk-msg" class="rk-msg-bar"></div>
             </div>
@@ -2858,11 +2849,19 @@
                 <button type="button" id="rkTab_zukan" class="rk-subtab-btn" onclick="switchRankTab('zukan')">📖 みつけた図鑑</button>
             </div>
 
+            <div id="rk-hp-box" class="rk-hp-box" style="margin-top:0; margin-bottom:10px;">
+                <div class="rk-hp-head">
+                    <span>❤️ 最大HPモンスター一覧 <span id="rk-hp-count" style="color:#c2410c;">(全0体)</span></span>
+                    <button type="button" class="rk-hp-pick-btn" onclick="pickHighestHpMonster()">👑 最高HPを選択</button>
+                </div>
+                <div id="rk-hp-list" class="rk-scroll-list rk-hp-scroll"></div>
+                <button type="button" id="rk-hp-set-btn" class="rk-hp-set-btn" onclick="submitRankHpMonster()">❤️ 選択中のモンスターで最大HPランキングを更新</button>
+                <div id="rk-hp-status" class="rk-name-lock-info" style="margin-top:5px;">※最大HPが高い順に表示されます。設定は何回でも変更でき、配合・お別れ後も更新するまで記録が残ります。</div>
+                <div id="rk-hp-msg" class="rk-msg-bar"></div>
+            </div>
+
             <div id="rk-list-meta" class="rk-list-meta"></div>
             <div id="rk-list" class="rk-list-box">読み込み中...</div>
-            <button type="button" onclick="loadRanking(true)" style="margin-top:8px; padding:7px 12px; font-size:11px; width:auto; border-radius:11px; background:linear-gradient(180deg,#ffffff 0%,#e2e8f0 100%); color:#334155; text-shadow:none; border:1px solid #cbd5e1; border-bottom:2.5px solid #94a3b8;">
-                🔄 ランキング一覧を再読み込み
-            </button>
         </div>
     </div>
 
@@ -3212,7 +3211,6 @@
             "廃国のゾンビ絵文字勇者": { no: "A", a: "🤺", hp: 1100, at: 550, df: 360, sp: 210, ex: 450, isZombieHero: true, recruitable: true },
             "星辰の神龍": { no: "B", a: "🐉", hp: 1650, at: 950, df: 420, sp: 320, ex: 2500, isGodEntity: true, recruitable: true }
         };
-
         const BOSS_ALLY_BASE_CACHE = {};
 
         function getMonData(name) {
@@ -4792,6 +4790,7 @@
             } else if (tabName === "quest") {
                 renderMissions(false);
             } else if (tabName === "ranking") {
+                if (typeof updateRankTabSubViews === "function") updateRankTabSubViews();
                 if (typeof updateTitleSelectUI === "function") updateTitleSelectUI();
                 if (typeof updateHpSelectUI === "function") updateHpSelectUI();
                 if (typeof updateCurrentDisplay === "function") updateCurrentDisplay();
@@ -6692,7 +6691,6 @@
                 eg.push(enemyMon);
             }
         }
-
         function advanceStageAfterEvent(shortMsg, noticeAlreadyShown = false) {
             clearAllBattleTimers();
             clearBattleVisualEffects();
@@ -9531,7 +9529,6 @@
             }
             return skillLogs;
         }
-
         function grantExpToParty(gainExp) {
             let logs = "";
             let partyCount = 0;
@@ -10906,7 +10903,7 @@
             if (el) {
                 const safeDispName = escapeHtml(dispName);
                 const titleHtml = equippedTitle ? (" " + renderTitleBadgeHtml(equippedTitle)) : "";
-                let hpLine = "❤️ 最大HP登録：<span style='color:#94a3b8;'>未設定（下から1体選んで設定できます）</span>";
+                let hpLine = "❤️ 最大HP登録：<span style='color:#94a3b8;'>未設定（最大HPタブから1体選んで設定できます）</span>";
                 if (hpSnap) {
                     const emHtml = renderHpMonEmojiHtml(hpSnap.n, hpSnap.isRare);
                     hpLine = "❤️ 最大HP登録：<b style='color:#be123c;'>" + emHtml + " " + escapeHtml(hpSnap.n) + (hpSnap.isRare ? "✨" : "") + " (Lv." + hpSnap.lv + " / HP " + Number(hpSnap.m).toLocaleString() + ")</b>";
@@ -10940,7 +10937,7 @@
                 } else {
                     const remain = RK_NAME_COOLDOWN_MS - (Date.now() - meta.changedAt);
                     if (meta.changedAt > 0 && remain > 0) {
-                        statusEl.innerText = "🔒 名前変更：あと " + formatCooldownRemain(remain) + " 後に可能（※上の「最新スコアでランキングを更新」はいつでも何回でも押せます！）";
+                        statusEl.innerText = "🔒 名前変更：あと " + formatCooldownRemain(remain) + " 後に可能（※スコア更新は「🏰最高クリア階」「📖みつけた図鑑」タブからいつでも何回でも押せます！）";
                         statusEl.style.color = "#b45309";
                     } else {
                         statusEl.innerText = "✅ 現在の登録名：「" + meta.name + "」（現在、名前を変更できます／スコア更新はいつでもOK！）";
@@ -11041,6 +11038,14 @@
             updateTop1ChampionBarUI();
         }
 
+        function updateRankTabSubViews() {
+            const isHpTab = (currentRankTab === "hp");
+            const hpBox = document.getElementById("rk-hp-box");
+            const scoreWrap = document.getElementById("rk-score-btn-wrap");
+            if (hpBox) hpBox.style.display = isHpTab ? "block" : "none";
+            if (scoreWrap) scoreWrap.style.display = isHpTab ? "none" : "block";
+        }
+
         function switchRankTab(tab) {
             currentRankTab = (tab === "zukan" || tab === "floor" || tab === "hp") ? tab : "hp";
             const bHp = document.getElementById("rkTab_hp");
@@ -11049,6 +11054,7 @@
             if (bHp) bHp.classList.toggle("active", currentRankTab === "hp");
             if (bFloor) bFloor.classList.toggle("active", currentRankTab === "floor");
             if (bZukan) bZukan.classList.toggle("active", currentRankTab === "zukan");
+            updateRankTabSubViews();
             loadRanking(false);
         }
 
@@ -11243,7 +11249,6 @@
             }
             updateTop1ChampionBarUI();
         }
-
         async function fetchAllRankingDocs(maxPages = 6) {
             let allDocs = [];
             let pageToken = "";
@@ -11535,16 +11540,19 @@
         }
 
         async function submitRankHpMonster() {
+            const hpMsgEl = document.getElementById("rk-hp-msg");
             const msgEl = document.getElementById("rk-msg");
+            const targetMsgEl = hpMsgEl || msgEl;
             const btn = document.getElementById("rk-hp-set-btn");
-            if (!msgEl || !btn) return;
+            if (!targetMsgEl || !btn) return;
+            if (hpMsgEl && msgEl) msgEl.textContent = "";
 
             const list = getOwnedMonstersSortedByHp();
             const chosen = list.find(m => getHpMonKey(m) === selectedHpMonKey) || list[0];
             if (!chosen) {
                 if (typeof seFail === "function") seFail();
-                msgEl.style.color = "#dc2626";
-                msgEl.textContent = "⚠️ 設定できるモンスターがいません。";
+                targetMsgEl.style.color = "#dc2626";
+                targetMsgEl.textContent = "⚠️ 設定できるモンスターがいません。";
                 return;
             }
 
@@ -11565,8 +11573,8 @@
             const payload = buildRankingPayload(uid, playerName, clearFloor, reachedFloor, zukanCount, now, playerTitle, snap);
 
             btn.disabled = true;
-            msgEl.style.color = "#0369a1";
-            msgEl.textContent = "⏳ 最大HPランキングを更新中...";
+            targetMsgEl.style.color = "#0369a1";
+            targetMsgEl.textContent = "⏳ 最大HPランキングを更新中...";
 
             try {
                 await upsertRankingDoc(uid, payload);
@@ -11574,8 +11582,8 @@
                 patchLocalRankingCaches(localEntry);
                 if (typeof seStageClear === "function") seStageClear();
                 const em = getMonEmojiByName(snap.n);
-                msgEl.style.color = "#059669";
-                msgEl.textContent = "❤️ 「" + em + snap.n + (snap.isRare ? "✨" : "") + " (Lv." + snap.lv + " / 最大HP:" + Number(snap.m).toLocaleString() + ")」を最大HPランキングに設定・更新しました！";
+                targetMsgEl.style.color = "#059669";
+                targetMsgEl.textContent = "❤️ 「" + em + snap.n + (snap.isRare ? "✨" : "") + " (Lv." + snap.lv + " / 最大HP:" + Number(snap.m).toLocaleString() + ")」を最大HPランキングに設定・更新しました！";
                 updateCurrentDisplay();
                 updateHpSelectUI(true);
                 if (currentTab === "ranking") {
@@ -11583,16 +11591,18 @@
                 }
             } catch (e) {
                 if (typeof seFail === "function") seFail();
-                msgEl.style.color = "#dc2626";
-                msgEl.textContent = "⚠️ 最大HPランキング更新エラー: " + e.message;
+                targetMsgEl.style.color = "#dc2626";
+                targetMsgEl.textContent = "⚠️ 最大HPランキング更新エラー: " + e.message;
             }
             btn.disabled = false;
         }
 
         async function submitRankScore() {
             const msgEl = document.getElementById("rk-msg");
+            const hpMsgEl = document.getElementById("rk-hp-msg");
             const btn = document.getElementById("rk-score-btn");
             if (!msgEl || !btn) return;
+            if (hpMsgEl) hpMsgEl.textContent = "";
 
             const clearFloor = getSavedMaxClearStg();
             const reachedFloor = getSavedMaxStg();
@@ -11637,8 +11647,10 @@
         async function submitRankName() {
             const nameInput = document.getElementById("rk-name");
             const msgEl = document.getElementById("rk-msg");
+            const hpMsgEl = document.getElementById("rk-hp-msg");
             const btn = document.getElementById("rk-name-btn");
             if (!nameInput || !msgEl || !btn) return;
+            if (hpMsgEl) hpMsgEl.textContent = "";
 
             const rawInput = nameInput.value.trim();
             if (!rawInput) {
@@ -11661,7 +11673,7 @@
 
             if (meta.name && newName === meta.name && meta.changedAt > 0) {
                 msgEl.style.color = "#0369a1";
-                msgEl.textContent = "ℹ️ すでに「" + newName + "」で登録されています。スコア更新は上の緑ボタンを押してください！";
+                msgEl.textContent = "ℹ️ すでに「" + newName + "」で登録されています。スコア更新は「🏰最高クリア階」「📖みつけた図鑑」タブの緑ボタンから行えます！";
                 return;
             }
 
@@ -11793,6 +11805,7 @@
             btn.disabled = false;
         }
 
+        updateRankTabSubViews();
         updateTitleSelectUI(true);
         updateHpSelectUI(true);
         updateCurrentDisplay();
