@@ -11047,8 +11047,10 @@
             const isHpTab = (currentRankTab === "hp");
             const hpBox = document.getElementById("rk-hp-box");
             const scoreWrap = document.getElementById("rk-score-btn-wrap");
+            const scoreBtn = document.getElementById("rk-score-btn");
             if (hpBox) hpBox.style.display = isHpTab ? "block" : "none";
             if (scoreWrap) scoreWrap.style.display = isHpTab ? "none" : "block";
+            if (scoreBtn) scoreBtn.classList.toggle("purple", currentRankTab === "floor");
         }
 
         function switchRankTab(tab) {
