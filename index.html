@@ -277,6 +277,31 @@
             0%   { box-shadow: 0 0 26px rgba(250, 204, 21, 0.55), 0 20px 48px rgba(180, 83, 9, 0.40), inset 0 2px 0 #ffffff; }
             100% { box-shadow: 0 0 48px rgba(244, 114, 182, 0.65), 0 22px 56px rgba(124, 58, 237, 0.35), inset 0 2px 0 #ffffff; }
         }
+        .congrats-box-1101 {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 375px;
+            background: linear-gradient(145deg, #0f172a 0%, #3b0764 38%, #7f1d1d 72%, #1e1b4b 100%);
+            border: 3px solid #facc15;
+            border-radius: 28px;
+            padding: 24px 18px 22px;
+            color: #f8fafc;
+            box-shadow: 0 0 52px rgba(250, 204, 21, 0.85), 0 0 80px rgba(168, 85, 247, 0.65), inset 0 2px 0 rgba(255, 255, 255, 0.45);
+            animation: popIn 0.42s ease-out, congrats1101Glow 2.2s ease-in-out infinite alternate;
+            text-align: center;
+            overflow: hidden;
+        }
+        @keyframes congrats1101Glow {
+            0%   { box-shadow: 0 0 34px rgba(250, 204, 21, 0.72), 0 0 58px rgba(220, 38, 38, 0.55), inset 0 2px 0 rgba(255, 255, 255, 0.45); }
+            100% { box-shadow: 0 0 60px rgba(250, 204, 21, 0.98), 0 0 88px rgba(168, 85, 247, 0.85), inset 0 2px 0 rgba(255, 255, 255, 0.65); }
+        }
+        .congrats-box-1101 .congrats-stats-box {
+            background: rgba(15, 23, 42, 0.82);
+            border: 1.5px solid #facc15;
+            color: #f1f5f9;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        }
         .congrats-ribbon {
             display: inline-block;
             background: linear-gradient(90deg, #f59e0b, #ec4899, #8b5cf6, #0284c7);
@@ -1025,6 +1050,10 @@
         .bg-captain { border-color: #0284c7 !important; background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 52%, #fef9c3 100%) !important; box-shadow: 0 0 22px rgba(2, 132, 199, 0.28); }
         .bg-zombie { border-color: #14532d !important; background: linear-gradient(180deg, #1e293b 0%, #0f172a 55%, #14532d 100%) !important; box-shadow: 0 0 26px rgba(0, 0, 0, 0.45); }
         .bg-god { border-color: #eab308 !important; background: linear-gradient(180deg, #1e1b4b 0%, #312e81 55%, #581c87 100%) !important; box-shadow: 0 0 28px rgba(250, 204, 21, 0.48); }
+        .bg-mystery { border-color: #6b21a8 !important; background: linear-gradient(180deg, #090d16 0%, #1e1b4b 55%, #3b0764 100%) !important; box-shadow: 0 0 28px rgba(147, 51, 234, 0.55); }
+        .bg-1101 { border-color: #dc2626 !important; background: linear-gradient(180deg, #020617 0%, #3b0764 48%, #7f1d1d 100%) !important; box-shadow: 0 0 32px rgba(220, 38, 38, 0.62); }
+        #battleHeaderBar.bg-mystery #stg,
+        #battleHeaderBar.bg-1101 #stg { color: #f3e8ff !important; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9); }
         .silhouette { filter: brightness(0) opacity(0.35); display: inline-block; }
         .zombie-aura-wrap {
             position: relative;
@@ -1125,6 +1154,56 @@
             font-weight: 900;
             margin-left: 3px;
             border: 1px solid #f59e0b;
+        }
+        .king-evil-aura-wrap {
+            position: relative;
+            display: inline-block;
+            isolation: isolate;
+        }
+        .king-evil-aura-wrap::before {
+            content: "";
+            position: absolute;
+            inset: -9px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(88, 28, 135, 0.92) 20%, rgba(185, 28, 28, 0.65) 56%, transparent 78%);
+            z-index: -1;
+            animation: kingEvilPulse 1.15s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+        .king-evil-aura-wrap::after {
+            content: "";
+            position: absolute;
+            inset: -14px;
+            border-radius: 50%;
+            border: 2.5px dashed rgba(220, 38, 38, 0.85);
+            box-shadow: 0 0 18px rgba(126, 34, 206, 0.95), 0 0 28px rgba(185, 28, 28, 0.80), inset 0 0 12px rgba(0, 0, 0, 0.90);
+            z-index: -1;
+            animation: zombieAuraSpin 3.6s linear infinite;
+            pointer-events: none;
+        }
+        .king-evil-emoji {
+            display: inline-block;
+            filter: drop-shadow(0 0 7px #9333ea) drop-shadow(0 0 15px #dc2626) drop-shadow(0 0 22px #000000);
+        }
+        @keyframes kingEvilPulse {
+            0%   { transform: scale(0.90); opacity: 0.82; }
+            100% { transform: scale(1.22); opacity: 1; }
+        }
+        .king-evil-card {
+            background: linear-gradient(135deg, #faf5ff 0%, #fee2e2 52%, #ede9fe 100%) !important;
+            border: 2px solid #9333ea !important;
+            box-shadow: 0 4px 16px rgba(147, 51, 234, 0.38) !important;
+        }
+        .king-evil-badge {
+            display: inline-block;
+            background: linear-gradient(90deg, #1e1b4b, #991b1b, #6b21a8);
+            color: #fde047;
+            border-radius: 5px;
+            padding: 0 5px;
+            font-size: 9px;
+            font-weight: 900;
+            margin-left: 3px;
+            border: 1px solid #dc2626;
         }
         .congrats-box {
             width: 100%;
@@ -1572,7 +1651,7 @@
             border-radius: 14px;
             background: #f0fdf4;
             box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.04);
-            }
+        }
         .compact-li {
             margin: 4px 0 !important;
             padding: 7px 9px !important;
@@ -1661,7 +1740,7 @@
         .box-party-slot.slot-3 {
             border-color: #34d399;
             background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
-            }
+        }
         .slot-badge-pill {
             display: inline-block;
             font-size: 9px;
@@ -1775,7 +1854,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 6px;
-            }
+        }
         .box-ctrl-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -2352,7 +2431,7 @@
             background: #f8fafc;
             text-align: left;
             box-shadow: inset 0 2px 5px rgba(2, 132, 199, 0.05);
-            }
+        }
         .rk-row {
             display: flex;
             justify-content: space-between;
@@ -2451,7 +2530,7 @@
             padding: 24px 16px;
             color: #e2e8f0;
             box-shadow: 0 10px 26px rgba(15, 23, 42, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-            }
+        }
         .x-banner-card {
             position: relative;
             z-index: 1;
@@ -2710,7 +2789,7 @@
                 <button class="filter-chip" onclick="setBoxFilter('rare')">✨色違い</button>
                 <button class="filter-chip" onclick="setBoxFilter('unlocked')">🔓鍵なし</button>
                 <button class="filter-chip" onclick="setBoxFilter('reserve')">🛡️控えのみ</button>
-                <button class="filter-chip" onclick="setBoxFilter('boss')">👑ボス・No.A/B</button>
+                <button class="filter-chip" onclick="setBoxFilter('boss')">👑ボス・No.A/B/C</button>
             </div>
             <button id="btnBulkModeToggle" onclick="toggleBulkReleaseMode()" style="background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%); border-color: #fda4af; border-bottom: 3.5px solid #be123c; padding: 8px 10px; font-size: 11.5px; margin-bottom: 6px;">
                 🗑️ 一括お別れモード: OFF
@@ -2737,7 +2816,7 @@
             </p>
             <div class="limit-hint">※配合成功率：初期25% ／ イベント・アイテムでの上昇上限75%まで（図鑑No.が高いほど難化します）</div>
             <div style="background: #fef2f2; border: 1.5px solid #fca5a5; color: #dc2626; font-size: 11px; font-weight: 900; padding: 6px 8px; border-radius: 12px; margin-bottom: 6px;">
-                ⚠️ 基礎配合成功率：<span id="dispMixRate">25</span>%<span id="dispWeekendMixTag" style="color:#d97706;"></span> ／ 失敗すると選んだ2匹は消滅します！（参加中・鍵付き・ボス/No.A/Bは保護）
+                ⚠️ 基礎配合成功率：<span id="dispMixRate">25</span>%<span id="dispWeekendMixTag" style="color:#d97706;"></span> ／ 失敗すると選んだ2匹は消滅します！（参加中・鍵付き・ボス/No.A/B/Cは保護）
             </div>
             <button style="background: linear-gradient(180deg, #34d399 0%, #059669 100%); border-color: #6ee7b7; border-bottom: 4px solid #047857;" id="btnMix" onclick="mix()">
                 🧬 配合実行！（成功率<span id="btnMixRateText">25</span>%）
@@ -2814,7 +2893,7 @@
                     <h4 style="margin: 0 0 6px; color: #b91c1c; font-size: 13.5px;">
                         👑 ボス専用図鑑 <span id="bossZukanSubBadge" style="font-size:12px;">(0/20種)</span>
                     </h4>
-                    <p style="font-size: 10.5px; color: #7f1d1d; margin: 0 0 8px; font-weight: bold;">
+                    <p id="bossZukanDesc" style="font-size: 10.5px; color: #7f1d1d; margin: 0 0 8px; font-weight: bold;">
                         ※50階ごとのボス戦にのみ出現！配合不可・野生加入（1%）限定モンスター（仲間になると敵時ステータスの1/4(切り上げ)になります）
                     </p>
                     <div id="bossZk" class="grid zukan-scroll-grid"></div>
@@ -2834,7 +2913,7 @@
                     <h4 style="margin: 0 0 6px; color: #14532d; font-size: 13.5px;">
                         💀 特別遭遇図鑑 <span id="specialZukanSubBadge" style="font-size:12px;">(0/2種)</span>
                     </h4>
-                    <p style="font-size: 10.5px; color: #166534; margin: 0 0 8px; font-weight: bold;">
+                    <p id="specialZukanDesc" style="font-size: 10.5px; color: #166534; margin: 0 0 8px; font-weight: bold;">
                         ※ボス以外の階で超低確率出現（No.A: 0.4%・撃破時0.1%加入 / No.B: 0.01%・撃破時100%加入）！配合不可
                     </p>
                     <div id="specialZk" class="grid zukan-scroll-grid"></div>
@@ -3057,6 +3136,29 @@
         </div>
     </div>
 
+    <div id="congrats1101Modal" class="confirm-modal" style="z-index: 10065;">
+        <div id="congrats1101Confetti" class="congrats-confetti-layer"></div>
+        <div class="congrats-box-1101">
+            <div class="congrats-ribbon" style="background:linear-gradient(90deg,#facc15,#dc2626,#9333ea,#facc15);">👑 TRUE FINAL CHAMPION 👑</div><br>
+            <div class="congrats-crown">👑🎭🥷🦹</div>
+            <div style="font-size: 18px; font-weight: 900; color: #fde047; margin: 6px 0 4px; text-shadow: 0 2px 10px rgba(250, 204, 21, 0.7);">
+                🎊 怪しい扉の奥 1101階 完全制覇！！ 🎊
+            </div>
+            <div style="font-size: 12px; font-weight: 800; color: #e2e8f0; line-height: 1.65;" id="congrats1101Msg">
+                <b>真のラスボス討伐、おめでとうございます！！</b><br>
+                『🗝️黒い鍵』で開かれた禁断の怪しい扉の深淵にて、<br>
+                🎭「魔王の左腕」・🥷「魔王の右腕」・<br>
+                そして災厄を纏いし <b style="color:#f472b6;">🦹「国王」</b>の3体同時決戦を制しました！！<br>
+                天界をも超える闇の魔王軍を打ち砕いたあなたは、<br>
+                まさに『みっくすえもじ』<b style="color:#fde047;">真の伝説・究極の英雄</b>です！！
+            </div>
+            <div id="congrats1101Stats" class="congrats-stats-box"></div>
+            <button style="width: 88%; background: linear-gradient(180deg, #facc15 0%, #ca8a04 100%); color:#1e293b; text-shadow:none; border-color: #fef08a; border-bottom: 4px solid #854d0e; font-size: 14px;" onclick="closeCongrats1101Modal()">
+                🏆 究極の栄光を胸に冒険を続ける！（閉じる）
+            </button>
+        </div>
+    </div>
+
     <div class="x-banner-card">
         <div class="x-banner-text">
             📢 <b>最新情報・感想はこちら！</b><br>
@@ -3222,14 +3324,19 @@
             "魔王城の混沌魔デビル": { no: -19, stage: 950, a: "👿", hp: 9100, at: 1365, df: 885, sp: 505, ex: 540 },
             "魔王城の真祖ドラキュラ": { no: -20, stage: 1000, a: "🧛", hp: 10200, at: 1520, df: 980, sp: 550, ex: 650 },
             "海底神殿の海皇ポセイドン": { no: -21, stage: 1050, a: "🥶", hp: 12000, at: 1850, df: 1200, sp: 700, ex: 1200 },
-            "天空城の天帝ゼウス": { no: -22, stage: 1100, a: "🌞", hp: 15000, at: 2150, df: 1400, sp: 820, ex: 1800 }
+            "天空城の天帝ゼウス": { no: -22, stage: 1100, a: "🌞", hp: 15000, at: 2150, df: 1400, sp: 820, ex: 1800 },
+            "砂漠の魔神カクタス": { no: -23, stage: 301, scaleOverride: 5.0, encounterArea: "desert", rewardTitle: "🌵砂漠の征服者", a: "🌵", hp: 12000, at: 1850, df: 1200, sp: 700, ex: 1200 },
+            "氷界の魔神スノーマン": { no: -24, stage: 801, scaleOverride: 5.0, encounterArea: "ice", rewardTitle: "⛄氷界の征服者", a: "⛄", hp: 12200, at: 1800, df: 1250, sp: 680, ex: 1200 },
+            "魔王の左腕": { no: -25, stage: 1101, scaleOverride: 6.0, a: "🎭", hp: 15000, at: 2150, df: 1400, sp: 820, ex: 1800 },
+            "魔王の右腕": { no: -26, stage: 1101, scaleOverride: 6.0, a: "🥷", hp: 15000, at: 2150, df: 1400, sp: 820, ex: 1800 }
         };
         const SPECIAL_D = {
             "王国の絵文字勇者": { no: "EX", a: "🤺", hp: 6200, at: 1150, df: 780, sp: 460, ex: 0, isSpecialHero: true },
             "王国の配合賢者": { no: "EX2", a: "🧝‍♂️", hp: 14500, at: 2400, df: 1550, sp: 920, ex: 0, isSpecialSage: true },
             "ギルドマスター": { no: "EX3", a: "🧔", hp: 2200, at: 380, df: 220, sp: 185, ex: 0, isSpecialGuildMaster: true },
             "廃国のゾンビ絵文字勇者": { no: "A", a: "🤺", hp: 1100, at: 550, df: 360, sp: 210, ex: 450, isZombieHero: true, recruitable: true },
-            "星辰の神龍": { no: "B", a: "🐉", hp: 1650, at: 950, df: 420, sp: 320, ex: 2500, isGodEntity: true, recruitable: true }
+            "星辰の神龍": { no: "B", a: "🐉", hp: 1650, at: 950, df: 420, sp: 320, ex: 2500, isGodEntity: true, recruitable: true },
+            "国王": { no: "C", a: "🦹", hp: 17500, at: 2450, df: 1600, sp: 950, ex: 3000, isEvilKing: true, recruitable: true, scaleOverride: 6.0 }
         };
         const BOSS_ALLY_BASE_CACHE = {};
 
@@ -3239,10 +3346,10 @@
 
         function getBossAllyCatchBase(name) {
             if (BOSS_ALLY_BASE_CACHE[name]) return BOSS_ALLY_BASE_CACHE[name];
-            const b = BOSS_D[name];
+            const b = BOSS_D[name] || (name === "国王" ? SPECIAL_D[name] : null);
             if (!b) return null;
-            const catchLv = getDungeonEnemyLv(b.stage);
-            const bossScale = (b.stage === 1100) ? 6.0 : ((b.stage === 1050) ? 5.0 : (1 + (catchLv / 50)));
+            const catchLv = b.scaleOverride ? 100 : getDungeonEnemyLv(b.stage);
+            const bossScale = b.scaleOverride ? b.scaleOverride : ((b.stage === 1100) ? 6.0 : ((b.stage === 1050) ? 5.0 : (1 + (catchLv / 50))));
             const eHp = Math.ceil(Math.round(b.hp * bossScale * 1000) / 1000);
             const eAt = Math.ceil(Math.round(b.at * bossScale * 1000) / 1000);
             const eDf = Math.ceil(Math.round(b.df * bossScale * 1000) / 1000);
@@ -3250,7 +3357,7 @@
             const res = {
                 no: b.no,
                 a: b.a,
-                stage: b.stage,
+                stage: b.stage || 1101,
                 catchLv: catchLv,
                 bossScale: bossScale,
                 hp: Math.ceil(eHp / 4),
@@ -3266,7 +3373,7 @@
         function getAllyBaseStats(name) {
             const b = getMonData(name);
             if (!b) return null;
-            if (typeof b.no === "number" && b.no < 0) {
+            if ((typeof b.no === "number" && b.no < 0) || b.no === "C") {
                 return getBossAllyCatchBase(name);
             }
             return b;
@@ -3284,6 +3391,12 @@
             return Boolean(nameOrMon.isGodEntity || nameOrMon.n === "星辰の神龍" || nameOrMon.n === "星辰の大魔神");
         }
 
+        function isEvilKingMon(nameOrMon) {
+            if (!nameOrMon) return false;
+            if (typeof nameOrMon === "string") return nameOrMon === "国王";
+            return Boolean(nameOrMon.isEvilKing || nameOrMon.n === "国王");
+        }
+
         function renderMonEmojiHtml(nameOrMon, extraClass = "", sizeStyle = "") {
             const inf = typeof nameOrMon === "string" ? getMonData(nameOrMon) : getMonData(nameOrMon.n);
             const emoji = inf ? inf.a : "❓";
@@ -3293,6 +3406,9 @@
             }
             if (isGodMon(nameOrMon)) {
                 return '<span class="god-aura-wrap"><span class="god-emoji ' + extraClass + '"' + styleAttr + '>' + emoji + '</span></span>';
+            }
+            if (isEvilKingMon(nameOrMon)) {
+                return '<span class="king-evil-aura-wrap"><span class="king-evil-emoji ' + extraClass + '"' + styleAttr + '>' + emoji + '</span></span>';
             }
             return '<span class="' + extraClass + '"' + styleAttr + '>' + emoji + '</span>';
         }
@@ -3333,7 +3449,7 @@
 
         const DEATH_IMMUNE_SKILL = {
             name: "🛡️即死耐性",
-            desc: "【ボス・No.A/B固有】デスエンドなどの一撃必殺効果を無効化する。"
+            desc: "【ボス・No.A/B/C固有】デスエンドなどの一撃必殺効果を無効化する。"
         };
 
         const BOSS_INNATE_SKILLS = {
@@ -3358,7 +3474,11 @@
             "-19": { name: "👿混沌の連撃", desc: "【ボス固有】攻撃後に100%で追加攻撃を行い、40%の確率で毒・麻痺を付与する。" },
             "-20": { name: "🧛終焉の真祖血宴", desc: "【ボス固有】攻撃後に100%追加攻撃＋HP15%回復＋25%一撃必殺が発動する最強スキル。" },
             "-21": { name: "🥶海皇の大津波", desc: "【ボス固有】攻撃後に100%追加攻撃＋50%で相手を麻痺＆HP15%回復＋攻撃・防御25%上昇。" },
-            "-22": { name: "🌞天帝の創世裁定", desc: "【ボス固有】攻撃後に100%追加攻撃＋HP20%回復＋全能力20%UP＋35%で1回無効バリア＋25%一撃必殺。" }
+            "-22": { name: "🌞天帝の創世裁定", desc: "【ボス固有】攻撃後に100%追加攻撃＋HP20%回復＋全能力20%UP＋35%で1回無効バリア＋25%一撃必殺。" },
+            "-23": { name: "🌵千本針の砂嵐", desc: "【ボス固有】攻撃後に100%追加攻撃＋45%で相手を毒＆麻痺にし、HP15%回復＋攻撃・防御25%上昇。" },
+            "-24": { name: "⛄絶対零度の吹雪", desc: "【ボス固有】攻撃後に100%追加攻撃＋50%で相手を麻痺＆HP15%回復＋防御・素早さ25%上昇＆25%で1回無効バリア。" },
+            "-25": { name: "🎭魔左の幻惑", desc: "【ボス固有】攻撃後に75%の確率で追加攻撃＋HP15%回復＋攻撃・防御15%UP＆25%で1回無効バリア＆15%一撃必殺。" },
+            "-26": { name: "🥷魔右の暗殺剣", desc: "【ボス固有】攻撃後に100%追加攻撃＋HP18%回復＋攻撃・素早さ20%UP＋35%で1回無効バリア＋25%一撃必殺。" }
         };
         const RARE_INNATE_SKILLS = [
             { id: 1, name: "🌈プリズムバースト", desc: "【色違い限定】攻撃後に35%の確率で攻撃力の60%の追加光線ダメージを与え、自分の攻撃力が15%上昇する。" },
@@ -3381,7 +3501,7 @@
             if (!mon) return false;
             const inf = getMonData(mon.n);
             const no = inf ? inf.no : 0;
-            return (typeof no === "number" && no < 0) || no === "A" || no === "B";
+            return (typeof no === "number" && no < 0) || no === "A" || no === "B" || no === "C";
         }
 
         function getInnateSkills(no) {
@@ -3405,6 +3525,11 @@
             }
             if (no === "B") {
                 list.push({ name: "🐉星辰龍閃・メテオブレス", desc: "【No.B特別スキル】攻撃後に70%の確率で攻撃力100%の防御無視龍息追撃＋最大HP20%回復＋相手を毒＆麻痺にし、自分の全能力20%UP＆次回1.5倍＆1回無効バリア展開。" });
+                list.push(DEATH_IMMUNE_SKILL);
+                return list;
+            }
+            if (no === "C") {
+                list.push({ name: "🦹真魔王・王権崩落", desc: "【No.C特別スキル】攻撃後に100%追加攻撃＋攻撃力35%の闇追撃＋HP22%回復＋全能力25%UP＋45%で1回無効バリア＋35%で毒＆麻痺付与＋30%一撃必殺。" });
                 list.push(DEATH_IMMUNE_SKILL);
                 return list;
             }
@@ -3474,6 +3599,9 @@
             if (mon && mon.isGodEntity && !mon.skillId) {
                 return { id: 0, name: "🐉星辰龍閃・メテオブレス", desc: "【No.B特別スキル】攻撃後に70%の確率で攻撃力100%の防御無視龍息追撃＋最大HP20%回復＋相手を毒＆麻痺にし、自分の全能力20%UP＆次回1.5倍＆1回無効バリア展開。" };
             }
+            if (mon && mon.isEvilKing && !mon.skillId) {
+                return { id: 0, name: "🦹真魔王・王権崩落", desc: "【No.C特別スキル】攻撃後に100%追加攻撃＋攻撃力35%の闇追撃＋HP22%回復＋全能力25%UP＋45%で1回無効バリア＋35%で毒＆麻痺付与＋30%一撃必殺。" };
+            }
             if (!mon.skillId || mon.skillId < 1 || mon.skillId > SKILLS.length) {
                 mon.skillId = getRandomSkillId();
             }
@@ -3500,7 +3628,7 @@
             if (titleStr === "🌞天空の覇者" || titleStr === "🌌神話の超越者") {
                 return "rk-title-mythic";
             }
-            if (titleStr === "👑魔王討伐者" || titleStr === "📚えもじ博士" || titleStr === "🌈虹色の探究者") {
+            if (titleStr === "👑魔王討伐者" || titleStr === "📚えもじ博士" || titleStr === "🌈虹色の探究者" || titleStr === "🌵砂漠の征服者" || titleStr === "⛄氷界の征服者") {
                 return "rk-title-legend";
             }
             if (titleStr === "🦈深海の覇者" || titleStr === "🏟️闘技場の英雄" || titleStr === "🧬配合マスター" || titleStr === "⚔️王国最強のライバル") {
@@ -3691,6 +3819,7 @@
         let lastRenderedMissionSig = "";
         let lastRenderedMissionDotSig = "";
         let lastRenderedBoxSig = "";
+        let lastRenderedMixSig = "";
         let lastRenderedMyBattleSig = "";
         let lastRenderedEBattleSig = "";
         let currentTab = "battle";
@@ -3917,14 +4046,14 @@
 
         function calcStatsByLevel(baseData, targetLv, isRare = false, isSynthBorn = false) {
             let mult = (isRare ? 1.25 : 1) * (isSynthBorn ? 1.2 : 1);
-            if (typeof baseData.no === "number" && baseData.no < 0) {
-                let catchLv = (typeof baseData.catchLv === "number") ? baseData.catchLv : getDungeonEnemyLv(baseData.stage || 50);
+            if ((typeof baseData.no === "number" && baseData.no < 0) || baseData.no === "C") {
+                let catchLv = baseData.scaleOverride ? 100 : ((typeof baseData.catchLv === "number") ? baseData.catchLv : getDungeonEnemyLv(baseData.stage || 50));
                 let bHp = baseData.hp;
                 let bAt = baseData.at;
                 let bDf = baseData.df;
                 let bSp = baseData.sp;
                 if (typeof baseData.catchLv !== "number") {
-                    const bs = (baseData.stage === 1100) ? 6.0 : ((baseData.stage === 1050) ? 5.0 : (1 + (catchLv / 50)));
+                    const bs = baseData.scaleOverride ? baseData.scaleOverride : ((baseData.stage === 1100) ? 6.0 : ((baseData.stage === 1050) ? 5.0 : (1 + (catchLv / 50))));
                     bHp = Math.ceil(Math.ceil(Math.round(baseData.hp * bs * 1000) / 1000) / 4);
                     bAt = Math.ceil(Math.ceil(Math.round(baseData.at * bs * 1000) / 1000) / 4);
                     bDf = Math.ceil(Math.ceil(Math.round(baseData.df * bs * 1000) / 1000) / 4);
@@ -3965,7 +4094,7 @@
         function levelUpMonster(mon, addLevels) {
             const b = getAllyBaseStats(mon.n);
             if (!b) return 0;
-            const isBossUnit = (typeof b.no === "number" && b.no < 0);
+            const isBossUnit = (typeof b.no === "number" && b.no < 0) || b.no === "C";
             const growthRate = isBossUnit ? 0.025 : 0.25;
             const mult = (mon.isRare ? 1.25 : 1) * (mon.isSynthBorn ? 1.2 : 1);
             const maxLv = getMaxLv(mon);
@@ -3991,7 +4120,7 @@
             if (!mon || gainExp < 0) return 0;
             const b = getAllyBaseStats(mon.n);
             if (!b) return 0;
-            const isBossUnit = (typeof b.no === "number" && b.no < 0);
+            const isBossUnit = (typeof b.no === "number" && b.no < 0) || b.no === "C";
             const growthRate = isBossUnit ? 0.025 : 0.25;
             const maxLv = getMaxLv(mon);
             const mult = (mon.isRare ? 1.25 : 1) * (mon.isSynthBorn ? 1.2 : 1);
@@ -4131,7 +4260,7 @@
             id: "m_title_blackkey",
             title: "天帝との終わらぬ戦い",
             condText: "No.-22 天空城の天帝ゼウスに10回勝利する",
-            flavorText: "黒い鍵……一体何を開くためのものなのだろうか？",
+            flavorText: "ゼウスが作った魔法の鍵。どんな扉も開く。",
             rewardText: "称号「🗝️黒い鍵」",
             reward: { title: "🗝️黒い鍵" },
             checkType: "zeusWin",
@@ -4242,7 +4371,7 @@
             stats.extraMissions = newExtras.slice(0, GUILD_EXTRA_MISSIONS.length);
 
             const allDefs = MISSIONS.concat([ZEUS_QUEST], GUILD_EXTRA_MISSIONS);
-            const validTitleSet = new Set();
+            const validTitleSet = new Set(["🌵砂漠の征服者", "⛄氷界の征服者"]);
             allDefs.forEach(m => {
                 if (m.reward && m.reward.title) {
                     validTitleSet.add(m.reward.title);
@@ -4573,7 +4702,7 @@
         function hydrateLoadedData(data) {
             let loadedMaxStg = Math.min(1100, Math.max(1, data.maxStg || 1));
             maxClearStg = (typeof data.maxClearStg === "number")
-                ? Math.min(1100, Math.max(0, data.maxClearStg))
+                ? Math.min(1101, Math.max(0, data.maxClearStg))
                 : Math.max(0, loadedMaxStg - 1);
             if (maxClearStg >= 1001) {
                 const unlockTarget = Math.min(1100, maxClearStg + 1);
@@ -4680,6 +4809,7 @@
                 m.isSynthBorn = Boolean(m.isSynthBorn);
                 m.isZombieHero = isZombieMon(m.n);
                 m.isGodEntity = isGodMon(m.n);
+                m.isEvilKing = isEvilKingMon(m.n);
                 m.lvCapBonus = (typeof m.lvCapBonus === "number") ? Math.min(MAX_LV_CAP_BONUS, Math.max(0, Math.floor(m.lvCapBonus))) : 0;
                 assignGotSeq(m);
                 if (m.isRare) getRareSkillObj(m);
@@ -4688,7 +4818,7 @@
                 const allyBase = getAllyBaseStats(m.n);
                 if (allyBase) {
                     const expected = calcStatsByLevel(allyBase, m.lv || 1, m.isRare, m.isSynthBorn);
-                    if (typeof allyBase.no === "number" && allyBase.no < 0) {
+                    if ((typeof allyBase.no === "number" && allyBase.no < 0) || allyBase.no === "C") {
                         if (!m.bossScaleFixedV2) {
                             m.m = expected.m;
                             m.at = expected.at;
@@ -4732,6 +4862,7 @@
             partyOrderCounter = maxOrd;
             lastRenderedZukanSig = "";
             lastRenderedBoxSig = "";
+            lastRenderedMixSig = "";
             lastRenderedMyBattleSig = "";
             lastRenderedEBattleSig = "";
             if (battleSpeed === 3 && maxClearStg < 500) battleSpeed = 1;
@@ -4998,7 +5129,7 @@
             if (boxFilterMode === "reserve") return !mon.inParty;
             if (boxFilterMode === "boss") {
                 const inf = getMonData(mon.n);
-                return inf && ((typeof inf.no === "number" && inf.no < 0) || inf.no === "A" || inf.no === "B");
+                return inf && ((typeof inf.no === "number" && inf.no < 0) || inf.no === "A" || inf.no === "B" || inf.no === "C");
             }
             return true;
         }
@@ -5059,7 +5190,8 @@
                 const inf = getMonData(mon.n);
                 const isZmb = isZombieMon(mon);
                 const isGod = isGodMon(mon);
-                const emojiHtml = (isZmb || isGod)
+                const isEvil = isEvilKingMon(mon);
+                const emojiHtml = (isZmb || isGod || isEvil)
                     ? renderMonEmojiHtml(mon, "", "font-size:20px;")
                     : (mon.isRare ? ('<span class="rare-shiny-inline">' + (inf ? inf.a : "❓") + '</span>') : (inf ? inf.a : "❓"));
                 const rareStar = mon.isRare ? "✨" : "";
@@ -5789,7 +5921,7 @@
         }
 
         function isBossStage(stageNum) {
-            return stageNum > 0 && stageNum % 50 === 0;
+            return stageNum > 0 && (stageNum % 50 === 0 || stageNum === 1101);
         }
         function updateBgmState(forceRestart = false) {
             if (!soundEnabled) {
@@ -5914,10 +6046,10 @@
             } else if (targetMode.indexOf("boss_") === 0) {
                 const bossStage = parseInt(targetMode.replace("boss_", ""), 10) || 50;
                 const bossIdx = Math.max(0, Math.floor(bossStage / 50) - 1);
-                const isSuper = (bossStage === 500 || bossStage === 1000 || bossStage === 1050 || bossStage === 1100);
+                const isSuper = (bossStage === 500 || bossStage === 1000 || bossStage === 1050 || bossStage === 1100 || bossStage === 1101);
                 const pattern = BOSS_PATTERNS[bossIdx % BOSS_PATTERNS.length];
-                const pitchShift = isSuper ? 1.12 : (1 + ((bossIdx % 4) * 0.04));
-                const tempo = (bossStage >= 1000) ? 120 : (bossStage === 500 ? 130 : (145 - (bossIdx % 3) * 8));
+                const pitchShift = (bossStage === 1101) ? 1.15 : (isSuper ? 1.12 : (1 + ((bossIdx % 4) * 0.04)));
+                const tempo = (bossStage === 1101) ? 112 : ((bossStage >= 1000) ? 120 : (bossStage === 500 ? 130 : (145 - (bossIdx % 3) * 8)));
 
                 bgmInterval = setInterval(() => {
                     if (!soundEnabled || currentBgmMode !== targetMode) return;
@@ -6198,6 +6330,8 @@
 
         function getAreaParticleTheme() {
             if (!inDungeon) return { color: "#fbbf24", vx: 0.12, vy: -0.32 };
+            if (currentEvent === "mystery_door") return { color: "#c084fc", vx: 0.04, vy: -0.85 };
+            if (stg === 1101 || eg.some(e => e.isEvilKing)) return { color: "#f43f5e", vx: 0.08, vy: -1.10 };
             if (currentEvent === "god_entity" || eg.some(e => e.isGodEntity)) return { color: "#fde047", vx: 0.1, vy: -0.95 };
             if (currentEvent === "zombie_hero" || eg.some(e => e.isZombieHero)) return { color: "#4ade80", vx: 0, vy: -0.85 };
             if (currentEvent === "captain") return { color: "#38bdf8", vx: 0.25, vy: -0.45 };
@@ -6255,17 +6389,21 @@
                             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
                             const theme = getAreaParticleTheme();
-                            if (inDungeon && (isBossStage(stg) || inKingdom || currentEvent === "transfer_gate" || currentEvent === "zombie_hero" || currentEvent === "god_entity" || currentEvent === "guild_master" || eg.some(e => e.isSpecialHero || e.isSpecialSage || e.isSpecialGuildMaster || e.isZombieHero || e.isGodEntity))) {
+                            if (inDungeon && (isBossStage(stg) || inKingdom || currentEvent === "transfer_gate" || currentEvent === "mystery_door" || currentEvent === "desert_cactus" || currentEvent === "ice_snowman" || currentEvent === "zombie_hero" || currentEvent === "god_entity" || currentEvent === "guild_master" || eg.some(e => e.isSpecialHero || e.isSpecialSage || e.isSpecialGuildMaster || e.isZombieHero || e.isGodEntity || e.isEvilKing))) {
                                 battleMagicAngle += hasActiveFx ? 0.012 : 0.032;
-                                const mColor = (eg.some(e => e.isGodEntity) || currentEvent === "god_entity")
-                                    ? "#facc15"
-                                    : ((eg.some(e => e.isZombieHero) || currentEvent === "zombie_hero")
-                                        ? "#22c55e"
-                                        : (currentEvent === "transfer_gate" || stg === 1100
-                                            ? "#f59e0b"
-                                            : (stg === 1050
-                                                ? "#06b6d4"
-                                                : (inKingdom ? "#eab308" : ((stg === 500 || stg === 1000) ? "#9333ea" : (isBossStage(stg) ? "#dc2626" : "#4f46e5"))))));
+                                const mColor = (stg === 1101 || eg.some(e => e.isEvilKing))
+                                    ? "#dc2626"
+                                    : (currentEvent === "mystery_door"
+                                        ? "#9333ea"
+                                        : ((eg.some(e => e.isGodEntity) || currentEvent === "god_entity")
+                                            ? "#facc15"
+                                            : ((eg.some(e => e.isZombieHero) || currentEvent === "zombie_hero")
+                                                ? "#22c55e"
+                                                : (currentEvent === "transfer_gate" || stg === 1100
+                                                    ? "#f59e0b"
+                                                    : (stg === 1050
+                                                        ? "#06b6d4"
+                                                        : (inKingdom ? "#eab308" : ((stg === 500 || stg === 1000) ? "#9333ea" : (isBossStage(stg) ? "#dc2626" : "#4f46e5"))))))));
                                 drawMagicCircle(ctx, canvas.width / 2, canvas.height / 2, Math.min(canvas.width, canvas.height) * 0.42, battleMagicAngle, mColor, 0.16);
                             }
 
@@ -6504,41 +6642,78 @@
                 else autoAtkTimer = scheduleBattleTimer(() => { atk(); }, Math.floor(550 / spdDiv));
             }
         }
+        function makeBossEnemyObj(name, isRareOverride = null) {
+            const b = BOSS_D[name] || SPECIAL_D[name];
+            if (!b) return null;
+            const isEvil = (b.no === "C");
+            const isRare = (isRareOverride !== null) ? Boolean(isRareOverride) : (!isEvil && Math.random() < 0.03);
+            const mult = isRare ? 1.25 : 1;
+            const bossLv = b.scaleOverride ? 100 : getDungeonEnemyLv(b.stage || stg);
+            const bossScale = b.scaleOverride ? b.scaleOverride : ((b.stage === 1100) ? 6.0 : ((b.stage === 1050) ? 5.0 : (1 + (bossLv / 50))));
+            const bossEx = Math.max(b.ex, Math.floor(b.ex * (0.4 + Math.pow(bossLv, 1.15) * 0.18)));
+            const eHp = Math.ceil(Math.round(b.hp * mult * bossScale * 1000) / 1000);
+            const eAt = Math.ceil(Math.round(b.at * mult * bossScale * 1000) / 1000);
+            const eDf = Math.ceil(Math.round(b.df * mult * bossScale * 1000) / 1000);
+            const eSp = Math.ceil(Math.round(b.sp * mult * bossScale * 1000) / 1000);
+            const mon = {
+                n: name,
+                m: eHp,
+                hp: eHp,
+                at: eAt,
+                df: eDf,
+                sp: eSp,
+                ex: bossEx * (isRare ? 2 : 1),
+                fixedLv: bossLv,
+                isBoss: !isEvil,
+                isEvilKing: isEvil,
+                isRare: isRare,
+                rareSkillId: isRare ? getRandomRareSkillId() : 0,
+                skillId: isEvil ? 0 : getRandomSkillId()
+            };
+            initBattleState(mon);
+            markSeen(name, isRare);
+            return mon;
+        }
         function generateEnemies() {
             eg = [];
             currentEvent = null;
 
+            if (stg === 1101) {
+                lastFloorWasEvent = false;
+                const leftArm = makeBossEnemyObj("魔王の左腕");
+                const rightArm = makeBossEnemyObj("魔王の右腕");
+                const evilKing = makeBossEnemyObj("国王", false);
+                if (leftArm) eg.push(leftArm);
+                if (rightArm) eg.push(rightArm);
+                if (evilKing) eg.push(evilKing);
+                return;
+            }
+
             if (isBossStage(stg)) {
                 lastFloorWasEvent = false;
                 let bossName = Object.keys(BOSS_D).find(k => BOSS_D[k].stage === stg) || "魔王城の真祖ドラキュラ";
-                let b = BOSS_D[bossName];
-                let isRare = Math.random() < 0.03;
-                let mult = isRare ? 1.25 : 1;
-                let bossLv = getDungeonEnemyLv(stg);
-                let bossScale = (stg === 1100) ? 6.0 : ((stg === 1050) ? 5.0 : (1 + (bossLv / 50)));
-                let bossEx = Math.max(b.ex, Math.floor(b.ex * (0.4 + Math.pow(bossLv, 1.15) * 0.18)));
-                let eHp = Math.ceil(Math.round(b.hp * mult * bossScale * 1000) / 1000);
-                let eAt = Math.ceil(Math.round(b.at * mult * bossScale * 1000) / 1000);
-                let eDf = Math.ceil(Math.round(b.df * mult * bossScale * 1000) / 1000);
-                let eSp = Math.ceil(Math.round(b.sp * mult * bossScale * 1000) / 1000);
-                let bossMon = {
-                    n: bossName,
-                    m: eHp,
-                    hp: eHp,
-                    at: eAt,
-                    df: eDf,
-                    sp: eSp,
-                    ex: bossEx * (isRare ? 2 : 1),
-                    fixedLv: bossLv,
-                    isBoss: true,
-                    isRare: isRare,
-                    rareSkillId: isRare ? getRandomRareSkillId() : 0,
-                    skillId: getRandomSkillId()
-                };
-                initBattleState(bossMon);
-                markSeen(bossName, isRare);
-                eg.push(bossMon);
+                let bossMon = makeBossEnemyObj(bossName);
+                if (bossMon) eg.push(bossMon);
                 return;
+            }
+
+            if (!repeatStageMode && !lastFloorWasEvent && maxClearStg >= 1000) {
+                if (stg >= 301 && stg <= 399 && Math.random() < 0.001) {
+                    currentEvent = "desert_cactus";
+                    lastFloorWasEvent = true;
+                    markSeen("砂漠の魔神カクタス", false);
+                    seSkill();
+                    document.getElementById("battleLog").innerText = "🌵 砂漠の奥から異様なトゲの気配が迫る…上の枠から選択してください！";
+                    return;
+                }
+                if (stg >= 801 && stg <= 899 && Math.random() < 0.001) {
+                    currentEvent = "ice_snowman";
+                    lastFloorWasEvent = true;
+                    markSeen("氷界の魔神スノーマン", false);
+                    seSkill();
+                    document.getElementById("battleLog").innerText = "⛄ 氷の世界の吹雪の中に巨大な影が浮かんだ…上の枠から選択してください！";
+                    return;
+                }
             }
 
             if (stg >= 1001 && stg <= 1049) {
@@ -6782,6 +6957,85 @@
                 else autoAtkTimer = scheduleBattleTimer(() => { atk(); }, Math.floor(800 / spdDiv));
             }
         }
+        function chooseMysteryDoor(open) {
+            if (!inDungeon || currentEvent !== "mystery_door") return;
+            if (!open) {
+                showNotice("🚪 怪しい扉を開けず、そのまま次のステージへ進んだ。", 4000);
+                advanceStageAfterEvent("", true);
+                return;
+            }
+
+            clearAllBattleTimers();
+            clearBattleVisualEffects();
+            isTurnRunning = false;
+            currentEvent = null;
+            lastFloorWasEvent = false;
+            stg = 1101;
+            resetStageBuffs();
+            try { updateBgmState(true); } catch (e) {}
+            generateEnemies();
+            seMixSuccess();
+            const msgText = "🗝️ 称号『黒い鍵』が反応した！怪しい扉の封印が解かれた！闇の奥から、底知れぬ魔力が溢れ出してくる……！";
+            showNotice(msgText + " ⚔️ ボス戦 1101階 突入！！", 7500);
+            document.getElementById("battleLog").innerText = msgText + " ⚔️ ボス戦 1101階が始まった！！";
+            saveGame();
+            up(true);
+
+            const spdDiv = battleSpeed;
+            if (inDungeon && !currentEvent && eg.length > 0 && autoBattleEnabled) {
+                if (isDialogOpen) pendingAutoAtkAfterDialog = true;
+                else autoAtkTimer = scheduleBattleTimer(() => { atk(); }, Math.floor(900 / spdDiv));
+            }
+        }
+
+        function chooseDesertCactusAction(fight) {
+            if (!inDungeon || currentEvent !== "desert_cactus") return;
+            if (!fight) {
+                showNotice("💨 砂漠の魔神カクタスから離れて次の階へ進んだ！", 3500);
+                advanceStageAfterEvent("", true);
+                return;
+            }
+            currentEvent = null;
+            const cMon = makeBossEnemyObj("砂漠の魔神カクタス");
+            if (cMon) {
+                cMon.isEncounterBoss = true;
+                eg = [cMon];
+            }
+            document.getElementById("battleLog").innerText = "🌵 砂漠の魔神カクタス(Lv.100)との決戦が始まった！";
+            saveGame();
+            up(true);
+
+            const spdDiv = battleSpeed;
+            if (autoBattleEnabled) {
+                if (isDialogOpen) pendingAutoAtkAfterDialog = true;
+                else autoAtkTimer = scheduleBattleTimer(() => { atk(); }, Math.floor(700 / spdDiv));
+            }
+        }
+
+        function chooseIceSnowmanAction(fight) {
+            if (!inDungeon || currentEvent !== "ice_snowman") return;
+            if (!fight) {
+                showNotice("💨 氷界の魔神スノーマンから離れて次の階へ進んだ！", 3500);
+                advanceStageAfterEvent("", true);
+                return;
+            }
+            currentEvent = null;
+            const sMon = makeBossEnemyObj("氷界の魔神スノーマン");
+            if (sMon) {
+                sMon.isEncounterBoss = true;
+                eg = [sMon];
+            }
+            document.getElementById("battleLog").innerText = "⛄ 氷界の魔神スノーマン(Lv.100)との決戦が始まった！";
+            saveGame();
+            up(true);
+
+            const spdDiv = battleSpeed;
+            if (autoBattleEnabled) {
+                if (isDialogOpen) pendingAutoAtkAfterDialog = true;
+                else autoAtkTimer = scheduleBattleTimer(() => { atk(); }, Math.floor(700 / spdDiv));
+            }
+        }
+
         function chooseUnderseaEntry(go) {
             if (!inDungeon || currentEvent !== "undersea_gate") return;
             if (!go) {
@@ -7585,6 +7839,7 @@
             inKingdom = false;
             kingdomScene = "";
             arenaClearedMonsters = [];
+            if (stg === 1101) stg = 950;
             repeatCount = 0;
             eg = [];
             resetStageBuffs();
@@ -7711,6 +7966,27 @@
             const b = BOSS_D[targetName];
             if (!b) return;
             const isFound = zk.includes(targetName);
+            if (b.no === -23) {
+                const head = isFound
+                    ? (b.a + " No." + b.no + " " + targetName + "（砂漠0.1%遭遇・入手済み）")
+                    : ("No." + b.no + "（砂漠 0.1%特別遭遇）");
+                showGameAlert(head + "\n\n1000階クリア後、砂漠（301〜399階・ボス階除く）で0.1%の確率で遭遇！\n倒すと称号「🌵砂漠の征服者」を獲得し、撃破時1%で仲間になります（仲間時は敵時ステータスの1/4(切り上げ)になります）。", "👑 ボス出現情報");
+                return;
+            }
+            if (b.no === -24) {
+                const head = isFound
+                    ? (b.a + " No." + b.no + " " + targetName + "（氷の世界0.1%遭遇・入手済み）")
+                    : ("No." + b.no + "（氷の世界 0.1%特別遭遇）");
+                showGameAlert(head + "\n\n1000階クリア後、氷の世界（801〜899階・ボス階除く）で0.1%の確率で遭遇！\n倒すと称号「⛄氷界の征服者」を獲得し、撃破時1%で仲間になります（仲間時は敵時ステータスの1/4(切り上げ)になります）。", "👑 ボス出現情報");
+                return;
+            }
+            if (b.no === -25 || b.no === -26) {
+                const head = isFound
+                    ? (b.a + " No." + b.no + " " + targetName + "（1101階ボス・入手済み）")
+                    : ("No." + b.no + "（1101階ボス）");
+                showGameAlert(head + "\n\n1100階クリア後、称号『🗝️黒い鍵』を設定して950階ボスを倒すと現れる「怪しい扉」の先（1101階ボス戦）に出現！\n（撃破時1%で仲間になり、仲間時は敵時ステータスの1/4(切り上げ)になります）", "👑 ボス出現情報");
+                return;
+            }
             let areaNote = b.stage === 1050 ? "（海底神殿）" : (b.stage === 1100 ? "（天空城）" : "");
             const head = isFound
                 ? (b.a + " No." + b.no + " " + targetName + "（" + b.stage + "階ボス" + areaNote + "・入手済み）")
@@ -7745,6 +8021,27 @@
             const b = BOSS_D[targetName];
             if (!b) return;
             const isRareFound = rareZk.includes(targetName);
+            if (b.no === -23) {
+                const head = isRareFound
+                    ? ("👑✨ ボス色違い " + b.a + " No." + b.no + " " + targetName + "（砂漠0.1%遭遇・入手済み）")
+                    : ("👑✨ ボス色違い No." + b.no + "（砂漠 0.1%特別遭遇）");
+                showGameAlert(head + "\n\n1000階クリア後、砂漠（301〜399階・ボス階除く）での遭遇戦に3%の確率で色違いが出現し、撃破時1%で仲間にすると登録されます！\n（※通常ボスとは別枠で図鑑数が+1増えます）", "👑✨ ボス色違い情報");
+                return;
+            }
+            if (b.no === -24) {
+                const head = isRareFound
+                    ? ("👑✨ ボス色違い " + b.a + " No." + b.no + " " + targetName + "（氷の世界0.1%遭遇・入手済み）")
+                    : ("👑✨ ボス色違い No." + b.no + "（氷の世界 0.1%特別遭遇）");
+                showGameAlert(head + "\n\n1000階クリア後、氷の世界（801〜899階・ボス階除く）での遭遇戦に3%の確率で色違いが出現し、撃破時1%で仲間にすると登録されます！\n（※通常ボスとは別枠で図鑑数が+1増えます）", "👑✨ ボス色違い情報");
+                return;
+            }
+            if (b.no === -25 || b.no === -26) {
+                const head = isRareFound
+                    ? ("👑✨ ボス色違い " + b.a + " No." + b.no + " " + targetName + "（1101階ボス・入手済み）")
+                    : ("👑✨ ボス色違い No." + b.no + "（1101階ボス）");
+                showGameAlert(head + "\n\n「怪しい扉」の先（1101階ボス戦）に3%の確率で色違いが出現し、撃破時1%で仲間にすると登録されます！\n（※通常ボスとは別枠で図鑑数が+1増えます）", "👑✨ ボス色違い情報");
+                return;
+            }
             let areaNote = b.stage === 1050 ? "（海底神殿）" : (b.stage === 1100 ? "（天空城）" : "");
             const head = isRareFound
                 ? ("👑✨ ボス色違い " + b.a + " No." + b.no + " " + targetName + "（" + b.stage + "階ボス" + areaNote + "・入手済み）")
@@ -7762,6 +8059,12 @@
             const isFound = zk.includes("星辰の神龍");
             const head = isFound ? "🐉 No.B 星辰の神龍（入手済み）" : "No.B（星辰の神龍）";
             showGameAlert(head + "\n\nボス以外の階で0.01%の確率で遭遇！Lv.100の強敵ですが、倒すと確実にLv.100で仲間になります！（配合不可）", "🌌 超特別遭遇情報");
+        }
+
+        function showEvilKingHint() {
+            const isFound = zk.includes("国王");
+            const head = isFound ? "🦹 No.C 国王（入手済み）" : "No.C（国王）";
+            showGameAlert(head + "\n\n1100階クリア後、称号『🗝️黒い鍵』を設定した状態で950階のボスを倒すと現れる「怪しい扉」の先（1101階）に出現！\n撃破時0.01%（固定）で仲間になります！（仲間時は敵時ステータスの1/4(切り上げ)・配合不可）", "🦹 特別遭遇情報");
         }
         function updateBattleTitleDisplay() {
             const el = document.getElementById("dispBattleTitle");
@@ -7831,7 +8134,8 @@
             if (currentTab !== "battle") return;
 
             let areaName = "", areaEmoji = "", areaClass = "";
-            if (stg >= 1051) { areaName = "天空城"; areaEmoji = "☁️"; areaClass = "bg-skycastle"; }
+            if (stg === 1101) { areaName = "闇の玉座"; areaEmoji = "🦹"; areaClass = "bg-1101"; }
+            else if (stg >= 1051) { areaName = "天空城"; areaEmoji = "☁️"; areaClass = "bg-skycastle"; }
             else if (stg >= 1001) { areaName = "海底神殿"; areaEmoji = "🔱"; areaClass = "bg-undersea"; }
             else if (stg <= 100) { areaName = "草原"; areaEmoji = "🌿"; areaClass = "bg-grass"; }
             else if (stg <= 200) { areaName = "ジャングル"; areaEmoji = "🌴"; areaClass = "bg-jungle"; }
@@ -7849,10 +8153,14 @@
             const isZombieNow = inDungeon && (currentEvent === "zombie_hero" || eg.some(e => e.isZombieHero));
             const isGodNow = inDungeon && (currentEvent === "god_entity" || eg.some(e => e.isGodEntity));
             const isCaptainNow = inDungeon && (currentEvent === "captain");
+            const isMysteryDoorNow = inDungeon && (currentEvent === "mystery_door");
+            const is1101Now = inDungeon && (stg === 1101 || eg.some(e => e.isEvilKing));
 
             if (!inDungeon) {
                 envClass = "bg-base";
-            } else if (isGodNow) { envName = "星辰の聖域"; envEmoji = "🌌"; envClass = "bg-god"; }
+            } else if (isMysteryDoorNow) { envName = "怪しい扉"; envEmoji = "🚪"; envClass = "bg-mystery"; }
+            else if (is1101Now) { envName = "闇の玉座"; envEmoji = "🦹"; envClass = "bg-1101"; }
+            else if (isGodNow) { envName = "星辰の聖域"; envEmoji = "🌌"; envClass = "bg-god"; }
             else if (isZombieNow) { envName = "廃国の決戦"; envEmoji = "🏚️"; envClass = "bg-zombie"; }
             else if (isCaptainNow) { envName = "海辺の桟橋"; envEmoji = "⚓"; envClass = "bg-captain"; }
             else if (inKingdom) {
@@ -7876,11 +8184,13 @@
                     ? ("🏡 冒険者の拠点（出発先: " + stg + "階 [" + areaEmoji + areaName + "]）")
                     : (inKingdom
                         ? "知らない王国 [🏰]"
-                        : (stg >= 1051
-                            ? ("天空城 " + stg + "階 [" + envEmoji + envName + "]")
-                            : (stg >= 1001
-                                ? ("海底神殿 " + stg + "階 [" + envEmoji + envName + "]")
-                                : (stg + "階 [" + envEmoji + envName + "]"))));
+                        : (stg === 1101
+                            ? ("怪しい扉の奥 " + stg + "階 [" + envEmoji + envName + "]")
+                            : (stg >= 1051
+                                ? ("天空城 " + stg + "階 [" + envEmoji + envName + "]")
+                                : (stg >= 1001
+                                    ? ("海底神殿 " + stg + "階 [" + envEmoji + envName + "]")
+                                    : (stg + "階 [" + envEmoji + envName + "]")))));
                 if (stgEl.textContent !== nextStgText) stgEl.textContent = nextStgText;
             }
             if (clearStgEl && clearStgEl.textContent !== String(maxClearStg)) clearStgEl.textContent = maxClearStg;
@@ -7919,7 +8229,9 @@
                 "bg-guild":     { e: "📜", op: 0.28 },
                 "bg-captain":   { e: "⚓", op: 0.26 },
                 "bg-zombie":    { e: "🏚️", op: 0.26 },
-                "bg-god":       { e: "🌌", op: 0.34 }
+                "bg-god":       { e: "🌌", op: 0.34 },
+                "bg-mystery":   { e: "🚪", op: 0.30 },
+                "bg-1101":      { e: "🦹", op: 0.28 }
             };
             const bgEmojiEl = document.getElementById("battleBgEmoji");
             if (bgEmojiEl) {
@@ -7998,7 +8310,13 @@
                     const evSig = "EV|" + currentEvent;
                     if (lastRenderedEBattleSig !== evSig) {
                         lastRenderedEBattleSig = evSig;
-                        if (currentEvent === "undersea_gate") {
+                        if (currentEvent === "mystery_door") {
+                            eS.innerHTML = "<b style='font-size:12px; color:#7e22ce;'>【🚪特別遭遇】</b><br><div class='monster-container'><span class='battle-monster' style='font-size:48px;'>🚪</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#581c87;'>怪しい扉</b><br><span style='font-size:10.5px; color:#475569;'>奇妙な威圧感を放ち静かに佇んでいる…</span>";
+                        } else if (currentEvent === "desert_cactus") {
+                            eS.innerHTML = "<b style='font-size:12px; color:#b45309;'>【🌵特別遭遇】</b><br><div class='monster-container'><span class='battle-monster' style='font-size:48px;'>🌵</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#d97706;'>砂漠の魔神カクタス</b> <span style='font-size:10px;'>(Lv.100)</span><br><span style='font-size:10.5px; color:#475569;'>砂漠の秘境に潜む強敵が現れた！</span>";
+                        } else if (currentEvent === "ice_snowman") {
+                            eS.innerHTML = "<b style='font-size:12px; color:#0284c7;'>【⛄特別遭遇】</b><br><div class='monster-container'><span class='battle-monster' style='font-size:48px;'>⛄</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#0369a1;'>氷界の魔神スノーマン</b> <span style='font-size:10px;'>(Lv.100)</span><br><span style='font-size:10.5px; color:#475569;'>極寒の地に潜む強敵が現れた！</span>";
+                        } else if (currentEvent === "undersea_gate") {
                             eS.innerHTML = "<b style='font-size:12px; color:#0e7490;'>【🔱海底神殿への入口】</b><br><div class='monster-container'><span class='battle-monster' style='font-size:46px;'>🔱</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#0369a1;'>海底神殿</b><br><span style='font-size:10.5px; color:#475569;'>深海の奥に伝説の神殿が現れた！</span>";
                         } else if (currentEvent === "undersea_spring") {
                             eS.innerHTML = "<b style='font-size:12px; color:#0e7490;'>【🔱海底神殿イベント】</b><br><div class='monster-container'><span class='battle-monster' style='font-size:46px;'>⛲</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#0284c7;'>ポセイドンの聖泉</b><br><span style='font-size:10.5px; color:#475569;'>神秘的な光が湧き出している！</span>";
@@ -8085,16 +8403,28 @@
                         const isGuildMasterBattle = inDungeon && eg.some(m => m.isSpecialGuildMaster);
                         const isZombieBattle = inDungeon && eg.some(m => m.isZombieHero);
                         const isGodBattle = inDungeon && eg.some(m => m.isGodEntity);
+                        const is1101Battle = inDungeon && stg === 1101;
                         const isArenaBattle = inDungeon && inKingdom && kingdomScene === "arena";
-                        let eHtml = ["<b style='font-size:12px;'>" + (isArenaBattle ? "【🏟️闘技場の対戦相手】" : (isBossNow ? "【👑エリア守護ボス】" : (isHeroBattle ? "【⚔️王国の勇者】" : (isSageBattle ? "【🔮王国の配合賢者】" : (isGuildMasterBattle ? "【📜ギルドマスター】" : (isZombieBattle ? "【💀廃国のゾンビ勇者】" : (isGodBattle ? "【🌌星辰の神龍】" : "【敵】"))))))) + "</b>"];
+                        let eHeaderText = "【敵】";
+                        if (isArenaBattle) eHeaderText = "【🏟️闘技場の対戦相手】";
+                        else if (is1101Battle) eHeaderText = "【👑闇の魔王軍・1101階】";
+                        else if (isBossNow) eHeaderText = "【👑エリア守護ボス】";
+                        else if (isHeroBattle) eHeaderText = "【⚔️王国の勇者】";
+                        else if (isSageBattle) eHeaderText = "【🔮王国の配合賢者】";
+                        else if (isGuildMasterBattle) eHeaderText = "【📜ギルドマスター】";
+                        else if (isZombieBattle) eHeaderText = "【💀廃国のゾンビ勇者】";
+                        else if (isGodBattle) eHeaderText = "【🌌星辰の神龍】";
+
+                        let eHtml = ["<b style='font-size:12px;'>" + eHeaderText + "</b>"];
                         eg.forEach((m, i) => {
                             let isDead = m.hp <= 0;
                             let inf = getMonData(m.n);
                             let eId = " id='eM_slot_" + i + "' ";
                             let eStateHtml = buildStateIcons(m);
-                            let sizePx = (m.isBoss || m.isSpecialHero || m.isSpecialSage || m.isSpecialGuildMaster || m.isZombieHero || m.isGodEntity) ? "48px" : "36px";
+                            let sizePx = (m.isBoss || m.isSpecialHero || m.isSpecialSage || m.isSpecialGuildMaster || m.isZombieHero || m.isGodEntity || m.isEvilKing) ? ((stg === 1101) ? "40px" : "48px") : "36px";
                             let dispLv = m.isArenaEnemy ? m.fixedLv : Math.min(100, m.fixedLv ? m.fixedLv : getDungeonEnemyLv(stg));
-                            let nameColor = m.isBoss ? "#b91c1c" : (m.isSpecialHero ? "#4f46e5" : (m.isSpecialSage ? "#059669" : (m.isSpecialGuildMaster ? "#b45309" : (m.isZombieHero ? "#15803d" : (m.isGodEntity ? "#7c3aed" : "#1e293b")))));
+                            let nameColor = m.isEvilKing ? "#9333ea" : (m.isBoss ? "#b91c1c" : (m.isSpecialHero ? "#4f46e5" : (m.isSpecialSage ? "#059669" : (m.isSpecialGuildMaster ? "#b45309" : (m.isZombieHero ? "#15803d" : (m.isGodEntity ? "#7c3aed" : "#1e293b"))))));
+                            let orderTag = is1101Battle ? ("<span style='font-size:9px; color:#9333ea; font-weight:900;'>[" + (i + 1) + "番手]</span> ") : "";
 
                             let deadClass = isDead ? " monster-dead-coffin" : "";
                             let rareClass = (!isDead && m.isRare) ? " rare-shiny" : "";
@@ -8104,14 +8434,15 @@
                                 ? "<span class='battle-monster monster-dead-coffin' style='font-size:" + sizePx + ";'>⚰️</span>"
                                 : renderMonEmojiHtml(m, "battle-monster" + deadClass + rareClass, "font-size:" + sizePx + ";");
 
-                            eHtml.push("<br><div class='monster-container'" + eId + ">" + enemyBody + shadowHtml + "</div><b style='font-size:11px; color:" + nameColor + ";'>No." + inf.no + " " + m.n + rareStar + "</b> <span style='font-size:10px;'>(Lv." + dispLv + ")</span>");
-                            if (m.isSpecialHero || m.isSpecialSage || m.isSpecialGuildMaster || m.isZombieHero || m.isGodEntity) {
+                            eHtml.push("<br><div class='monster-container'" + eId + ">" + enemyBody + shadowHtml + "</div>" + orderTag + "<b style='font-size:11px; color:" + nameColor + ";'>No." + inf.no + " " + m.n + rareStar + "</b> <span style='font-size:10px;'>(Lv." + dispLv + ")</span>");
+                            if (m.isSpecialHero || m.isSpecialSage || m.isSpecialGuildMaster || m.isZombieHero || m.isGodEntity || m.isEvilKing) {
                                 const spSk = getSkillObj(m);
                                 const spStyle = m.isSpecialHero ? "background:#eef2ff; color:#4338ca; border-color:#a5b4fc;"
                                     : (m.isSpecialSage ? "background:#ecfdf5; color:#047857; border-color:#6ee7b7;"
                                     : (m.isSpecialGuildMaster ? "background:#fef3c7; color:#b45309; border-color:#fcd34d;"
                                     : (m.isZombieHero ? "background:#090d16; color:#bef264; border-color:#166534;"
-                                    : "background:#fefce8; color:#b45309; border-color:#f59e0b;")));
+                                    : (m.isEvilKing ? "background:linear-gradient(90deg,#1e1b4b,#7f1d1d); color:#fde047; border-color:#dc2626;"
+                                    : "background:#fefce8; color:#b45309; border-color:#f59e0b;"))));
                                 eHtml.push('<br><span class="skill-badge" role="button" tabindex="0" style="' + spStyle + '" data-skill-name="' + escapeHtml(spSk.name) + '" data-skill-desc="' + escapeHtml(spSk.desc) + '">' + escapeHtml(spSk.name) + '</span>');
                             }
                             if (m.isRare && !isDead) eHtml.push(" <span class='rare-badge'>✨色違い</span>");
@@ -8127,7 +8458,37 @@
             const btnAtk = document.getElementById("btnAtk");
             if (evPanel) {
                 let reserveCount = p.filter(m => !m.inParty).length;
-                if (inDungeon && currentEvent === "undersea_gate") {
+                if (inDungeon && currentEvent === "mystery_door") {
+                    evPanel.style.display = "block";
+                    evPanel.innerHTML =
+                        '<div class="event-title" style="color:#6b21a8;">🚪 怪しい扉</div>' +
+                        '<div class="event-sub" style="color:#1e293b;">怪しい扉が静かに佇んでいる。決して開けてはならないような、奇妙な威圧感がある。</div>' +
+                        '<div class="event-btn-row">' +
+                            '<button class="btn-event" style="background:linear-gradient(180deg,#9333ea,#581c87);border-bottom:3px solid #3b0764;" onclick="chooseMysteryDoor(true)">🗝️ 開ける</button>' +
+                            '<button class="btn-event" style="background:linear-gradient(180deg,#94a3b8,#64748b);border-bottom:3px solid #475569;" onclick="chooseMysteryDoor(false)">🚶 開けない</button>' +
+                        '</div>';
+                    if (btnAtk) btnAtk.disabled = true;
+                } else if (inDungeon && currentEvent === "desert_cactus") {
+                    evPanel.style.display = "block";
+                    evPanel.innerHTML =
+                        '<div class="event-title" style="color:#b45309;">🌵 No.-23 砂漠の魔神カクタス(Lv.100)が現れた！</div>' +
+                        '<div class="event-sub">砂漠に0.1%の確率で現れる強敵！（ポセイドン級・特別スキル「🌵千本針の砂嵐」）<br>倒すと<b>称号「🌵砂漠の征服者」</b>を獲得＆1%で仲間に！（負けてもペナルティなし）</div>' +
+                        '<div class="event-btn-row">' +
+                            '<button class="btn-event" style="background:linear-gradient(180deg,#f59e0b,#b45309);border-bottom:3px solid #78350f;" onclick="chooseDesertCactusAction(true)">⚔️ 戦う！</button>' +
+                            '<button class="btn-event" style="background:linear-gradient(180deg,#94a3b8,#64748b);border-bottom:3px solid #475569;" onclick="chooseDesertCactusAction(false)">💨 逃げる</button>' +
+                        '</div>';
+                    if (btnAtk) btnAtk.disabled = true;
+                } else if (inDungeon && currentEvent === "ice_snowman") {
+                    evPanel.style.display = "block";
+                    evPanel.innerHTML =
+                        '<div class="event-title" style="color:#0284c7;">⛄ No.-24 氷界の魔神スノーマン(Lv.100)が現れた！</div>' +
+                        '<div class="event-sub">氷の世界に0.1%の確率で現れる強敵！（ポセイドン級・特別スキル「⛄絶対零度の吹雪」）<br>倒すと<b>称号「⛄氷界の征服者」</b>を獲得＆1%で仲間に！（負けてもペナルティなし）</div>' +
+                        '<div class="event-btn-row">' +
+                            '<button class="btn-event" style="background:linear-gradient(180deg,#38bdf8,#0284c7);border-bottom:3px solid #0369a1;" onclick="chooseIceSnowmanAction(true)">⚔️ 戦う！</button>' +
+                            '<button class="btn-event" style="background:linear-gradient(180deg,#94a3b8,#64748b);border-bottom:3px solid #475569;" onclick="chooseIceSnowmanAction(false)">💨 逃げる</button>' +
+                        '</div>';
+                    if (btnAtk) btnAtk.disabled = true;
+                } else if (inDungeon && currentEvent === "undersea_gate") {
                     evPanel.style.display = "block";
                     evPanel.innerHTML =
                         '<div class="event-title" style="color:#0e7490;">🔱 伝説の『海底神殿』への入口を発見した！</div>' +
@@ -8267,7 +8628,7 @@
                             '<button class="btn-event" style="background:linear-gradient(180deg,#94a3b8,#64748b);border-bottom:3px solid #475569;" onclick="chooseGodEntityAction(false)">💨 逃げる</button>' +
                         '</div>';
                     if (btnAtk) btnAtk.disabled = true;
-                    } else if (inDungeon && currentEvent === "chest") {
+                } else if (inDungeon && currentEvent === "chest") {
                     evPanel.style.display = "block";
                     evPanel.innerHTML =
                         '<div class="event-title">🪎 謎の宝箱を発見した！</div>' +
@@ -8448,8 +8809,8 @@
                     const infB = getMonData(b.n) || { no: 0 };
                     const noA = infA.no;
                     const noB = infB.no;
-                    const sortA = noA === "B" ? 1060 : (noA === "A" ? 1050 : ((typeof noA === "number" && noA < 0) ? (1000 + Math.abs(noA)) : (Number(noA) || 0)));
-                    const sortB = noB === "B" ? 1060 : (noB === "A" ? 1050 : ((typeof noB === "number" && noB < 0) ? (1000 + Math.abs(noB)) : (Number(noB) || 0)));
+                    const sortA = noA === "C" ? 1070 : (noA === "B" ? 1060 : (noA === "A" ? 1050 : ((typeof noA === "number" && noA < 0) ? (1000 + Math.abs(noA)) : (Number(noA) || 0))));
+                    const sortB = noB === "C" ? 1070 : (noB === "B" ? 1060 : (noB === "A" ? 1050 : ((typeof noB === "number" && noB < 0) ? (1000 + Math.abs(noB)) : (Number(noB) || 0))));
                     if (boxSortMode === "no" && boxNoDesc) return sortB - sortA;
                     return sortA - sortB;
                 });
@@ -8470,7 +8831,8 @@
             }
 
             if (forceAll) {
-                if (currentTab !== "box" && currentTab !== "mix") lastRenderedBoxSig = "";
+                if (currentTab !== "box") lastRenderedBoxSig = "";
+                if (currentTab !== "mix") lastRenderedMixSig = "";
                 if (currentTab !== "zukan") lastRenderedZukanSig = "";
             }
 
@@ -8484,16 +8846,14 @@
                     statSig += m.lv + ":" + m.hp + ":" + m.ex + ":" + (m.skillId || 0) + ":" + (m.locked ? 1 : 0) + ":" + (m.isSynthBorn ? 1 : 0) + ":" + (m.gotSeq || 0) + ":" + (m.inParty ? (m.partyOrder || 1) : 0) + "|";
                 }
                 const boxSig = [p.length, inDungeon ? 1 : 0, boxSortMode, boxNoDesc ? 1 : 0, boxLvDesc ? 1 : 0, boxGotDesc ? 1 : 0, boxFilterMode, bulkReleaseMode ? 1 : 0, bulkSelectedMons.size, showBoxSkills ? 1 : 0, partyCnt, capSum, hpSum, statSig].join("_");
-                if (forceAll || boxSig !== lastRenderedBoxSig) {
-                    lastRenderedBoxSig = boxSig;
 
-                    if (forceAll || currentTab === "box") {
-                        renderBoxPartyPanel();
-                    }
+                if (currentTab === "box" && (forceAll || boxSig !== lastRenderedBoxSig)) {
+                    lastRenderedBoxSig = boxSig;
+                    renderBoxPartyPanel();
 
                     const partyOrderList = getPartyMembersOrdered();
                     const list = document.getElementById("box");
-                    if (list && (forceAll || currentTab === "box")) {
+                    if (list) {
                         let boxParts = [];
                         const canReleaseBase = p.length > 3;
                         for (let i = 0; i < p.length; i++) {
@@ -8503,9 +8863,10 @@
                             if (!inf) continue;
                             let isZmb = isZombieMon(n);
                             let isGod = isGodMon(n);
+                            let isEvil = isEvilKingMon(n);
                             let slotIdx = n.inParty ? (partyOrderList.indexOf(n) + 1) : 0;
                             let partyCardCls = (n.inParty && slotIdx > 0) ? (" party-card party-slot-" + slotIdx) : "";
-                            let liClass = "compact-li" + (inDungeon ? " locked" : "") + (isGod ? " god-card" : (isZmb ? " zombie-card" : (n.isRare ? " rare-card" : ""))) + partyCardCls;
+                            let liClass = "compact-li" + (inDungeon ? " locked" : "") + (isEvil ? " king-evil-card" : (isGod ? " god-card" : (isZmb ? " zombie-card" : (n.isRare ? " rare-card" : "")))) + partyCardCls;
                             let deadText = n.hp <= 0 ? " <span style='color:red;font-weight:bold;'>[戦闘不能]</span>" : "";
                             let maxLv = getMaxLv(n);
                             let capB = n.lvCapBonus || 0;
@@ -8516,8 +8877,9 @@
                             let synthTag = n.isSynthBorn ? "<span class='synth-badge'>🧬配合1.2倍</span>" : "";
                             let zmbTag = isZmb ? "<span class='zombie-badge'>💀廃国</span>" : "";
                             let godTag = isGod ? "<span class='god-badge'>🌌星辰</span>" : "";
+                            let evilTag = isEvil ? "<span class='king-evil-badge'>🦹災厄</span>" : "";
                             let rareStar = n.isRare ? "✨" : "";
-                            let emojiHtml = (isZmb || isGod)
+                            let emojiHtml = (isZmb || isGod || isEvil)
                                 ? renderMonEmojiHtml(n, "", "font-size:15px;")
                                 : (n.isRare ? ("<span class='rare-shiny-inline'>" + inf.a + "</span>") : inf.a);
 
@@ -8567,7 +8929,7 @@
                             }
 
                             boxParts.push('<li class="' + liClass + '">' +
-                                '<div class="box-header-row"><span>' + bulkCheckHtml + partyTag + emojiHtml + ' <b>No.' + inf.no + ' ' + n.n + rareStar + '</b>' + synthTag + godTag + zmbTag + rareTag + lockTag + deadText + '</span><span><span style="font-weight:900; color:#0284c7;">Lv.' + n.lv + '</span> <span style="font-weight:900; font-size:10px; color:' + (capB > 0 ? '#7c3aed' : '#94a3b8') + ';">(+' + capB + ')</span></span></div>' +
+                                '<div class="box-header-row"><span>' + bulkCheckHtml + partyTag + emojiHtml + ' <b>No.' + inf.no + ' ' + n.n + rareStar + '</b>' + synthTag + evilTag + godTag + zmbTag + rareTag + lockTag + deadText + '</span><span><span style="font-weight:900; color:#0284c7;">Lv.' + n.lv + '</span> <span style="font-weight:900; font-size:10px; color:' + (capB > 0 ? '#7c3aed' : '#94a3b8') + ';">(+' + capB + ')</span></span></div>' +
                                 '<span class="status-text">HP:' + n.hp + '/' + n.m + ' 攻:' + n.at + ' 防:' + n.df + ' 素:' + n.sp + ' (EXP:' + expText + ')</span>' +
                                 skillHtml + actionBtns + '</li>');
                         }
@@ -8576,46 +8938,51 @@
                         }
                         list.innerHTML = boxParts.join("");
                     }
+                }
 
+                if (currentTab === "mix" && (forceAll || boxSig !== lastRenderedMixSig)) {
+                    lastRenderedMixSig = boxSig;
                     const mixList = document.getElementById("mixBoxList");
-                    if (mixList && (forceAll || currentTab === "mix")) {
+                    if (mixList) {
                         let mixParts = [];
                         for (let i = 0; i < p.length; i++) {
                             let n = p[i];
                             let inf = getMonData(n.n);
                             if (!inf) continue;
-                            let isBossOrSpecial = (typeof inf.no === "number" && inf.no < 0) || inf.no === "A" || inf.no === "B";
+                            let isBossOrSpecial = (typeof inf.no === "number" && inf.no < 0) || inf.no === "A" || inf.no === "B" || inf.no === "C";
                             let isProtected = inDungeon || n.inParty || n.locked || isBossOrSpecial;
                             let disAttr = isProtected ? "disabled" : "";
                             let isZmb = isZombieMon(n);
                             let isGod = isGodMon(n);
-                            let liClass = "compact-mix-li" + (isProtected ? " locked" : "") + (isGod ? " god-card" : (isZmb ? " zombie-card" : (n.isRare ? " rare-card" : "")));
+                            let isEvil = isEvilKingMon(n);
+                            let liClass = "compact-mix-li" + (isProtected ? " locked" : "") + (isEvil ? " king-evil-card" : (isGod ? " god-card" : (isZmb ? " zombie-card" : (n.isRare ? " rare-card" : ""))));
                             let rareTag = n.isRare ? "<span class='rare-badge'>✨色違い</span>" : "";
                             let synthTag = n.isSynthBorn ? "<span class='synth-badge'>🧬配合1.2倍</span>" : "";
                             let zmbTag = isZmb ? "<span class='zombie-badge'>💀廃国</span>" : "";
                             let godTag = isGod ? "<span class='god-badge'>🌌星辰</span>" : "";
+                            let evilTag = isEvil ? "<span class='king-evil-badge'>🦹災厄</span>" : "";
                             let rareStar = n.isRare ? "✨" : "";
-                            let emojiHtml = (isZmb || isGod)
+                            let emojiHtml = (isZmb || isGod || isEvil)
                                 ? renderMonEmojiHtml(n, "", "font-size:14px;")
                                 : (n.isRare ? ("<span class='rare-shiny-inline'>" + inf.a + "</span>") : inf.a);
                             let tags = "";
                             if (n.inParty) tags += " <span style='color:#059669;font-weight:900;font-size:10px;'>[参加中]</span>";
                             if (n.locked) tags += "<span class='lock-badge'>🔒保護</span>";
                             if (isBossOrSpecial) tags += " <span style='color:#dc2626;font-weight:900;font-size:10px;'>[配合不可]</span>";
-                            mixParts.push('<li class="' + liClass + '"><label><input type="checkbox" class="cb" value="' + i + '" onchange="onMixCbChange(this)" ' + disAttr + '> <span>' + emojiHtml + ' <b>No.' + inf.no + ' ' + n.n + rareStar + '</b> (Lv.' + n.lv + ')' + synthTag + godTag + zmbTag + rareTag + tags + '</span></label></li>');
+                            mixParts.push('<li class="' + liClass + '"><label><input type="checkbox" class="cb" value="' + i + '" onchange="onMixCbChange(this)" ' + disAttr + '> <span>' + emojiHtml + ' <b>No.' + inf.no + ' ' + n.n + rareStar + '</b> (Lv.' + n.lv + ')' + synthTag + evilTag + godTag + zmbTag + rareTag + tags + '</span></label></li>');
                         }
                         mixList.innerHTML = mixParts.join("");
                         updateMixButtonPreview();
                     }
-
-                    if (showMixAssist && currentTab === "mix") renderMixAssist();
+                    if (showMixAssist) renderMixAssist();
                 }
             }
 
             if (currentTab === "zukan") {
                 const underseaUnlocked = (maxClearStg >= 1000);
                 const skyUnlocked = (maxClearStg >= 1050);
-                const zukanSig = (underseaUnlocked ? "1" : "0") + "|" + (skyUnlocked ? "1" : "0") + "|" + zukanSubTab + "|" + zukanRange + "|" + zk.slice().sort().join(",") + "|" + seen.slice().sort().join(",") + "|" + rareZk.slice().sort().join(",") + "|" + rareSeen.slice().sort().join(",");
+                const post1100Unlocked = (maxClearStg >= 1100);
+                const zukanSig = (underseaUnlocked ? "1" : "0") + "|" + (skyUnlocked ? "1" : "0") + "|" + (post1100Unlocked ? "1" : "0") + "|" + zukanSubTab + "|" + zukanRange + "|" + zk.slice().sort().join(",") + "|" + seen.slice().sort().join(",") + "|" + rareZk.slice().sort().join(",") + "|" + rareSeen.slice().sort().join(",");
 
                 if (forceAll || zukanSig !== lastRenderedZukanSig) {
                     lastRenderedZukanSig = zukanSig;
@@ -8632,12 +8999,20 @@
                     const normalKeys = Object.keys(D).filter(k => D[k].no <= 100 || (underseaUnlocked && D[k].no <= 110) || (skyUnlocked && D[k].no <= 120));
                     const normalFoundCount = normalKeys.filter(k => zk.includes(k)).length;
                     const rareFoundCount = normalKeys.filter(k => rareZk.includes(k)).length;
-                    const bossKeys = Object.keys(BOSS_D).filter(k => BOSS_D[k].stage <= 1000 || (underseaUnlocked && BOSS_D[k].stage === 1050) || (skyUnlocked && BOSS_D[k].stage === 1100));
+                    const bossKeys = Object.keys(BOSS_D).filter(k => {
+                        const b = BOSS_D[k];
+                        if (b.no >= -20) return true;
+                        if (b.stage === 1050) return underseaUnlocked;
+                        if (b.stage === 1100) return skyUnlocked;
+                        return post1100Unlocked;
+                    });
                     const bossFoundCount = bossKeys.filter(k => zk.includes(k)).length;
                     const bossRareFoundCount = bossKeys.filter(k => rareZk.includes(k)).length;
                     const spA = "廃国のゾンビ絵文字勇者";
                     const spB = "星辰の神龍";
-                    const spFound = (zk.includes(spA) ? 1 : 0) + (zk.includes(spB) ? 1 : 0);
+                    const spC = "国王";
+                    const spTotal = post1100Unlocked ? 3 : 2;
+                    const spFound = (zk.includes(spA) ? 1 : 0) + (zk.includes(spB) ? 1 : 0) + (post1100Unlocked && zk.includes(spC) ? 1 : 0);
 
                     const totalBadge = document.getElementById("zukanTotalBadge");
                     const zukanBadge = document.getElementById("zukanCountBadge");
@@ -8659,8 +9034,21 @@
 
                     const spBadge1 = document.getElementById("specialZukanCountBadge");
                     const spBadge2 = document.getElementById("specialZukanSubBadge");
-                    if (spBadge1) spBadge1.innerText = " / 💀特別(" + spFound + "/2種)";
-                    if (spBadge2) spBadge2.innerText = "(" + spFound + "/2種)";
+                    if (spBadge1) spBadge1.innerText = " / 💀特別(" + spFound + "/" + spTotal + "種)";
+                    if (spBadge2) spBadge2.innerText = "(" + spFound + "/" + spTotal + "種)";
+
+                    const bDesc = document.getElementById("bossZukanDesc");
+                    if (bDesc) {
+                        bDesc.textContent = post1100Unlocked
+                            ? "※50階ごとのボス戦・特別遭遇(砂漠/氷0.1%)・1101階ボス戦に出現！配合不可・野生加入（1%）限定モンスター（仲間になると敵時ステータスの1/4(切り上げ)になります）"
+                            : "※50階ごとのボス戦にのみ出現！配合不可・野生加入（1%）限定モンスター（仲間になると敵時ステータスの1/4(切り上げ)になります）";
+                    }
+                    const spDesc = document.getElementById("specialZukanDesc");
+                    if (spDesc) {
+                        spDesc.textContent = post1100Unlocked
+                            ? "※特別遭遇キャラクター（No.A: 0.4%・撃破時0.1%加入 / No.B: 0.01%・撃破時100%加入 / No.C: 1101階限定・撃破時0.01%加入）！配合不可"
+                            : "※ボス以外の階で超低確率出現（No.A: 0.4%・撃破時0.1%加入 / No.B: 0.01%・撃破時100%加入）！配合不可";
+                    }
 
                     const synthResults = new Set(Object.values(R));
                     const filteredNormalKeys = normalKeys.filter(k => matchesZukanRange(D[k].no));
@@ -8707,7 +9095,8 @@
                                     bParts.push('<div class="zukan-item" style="cursor:pointer; border-color:#fca5a5; background:linear-gradient(180deg,#ffffff 0%,#fef2f2 100%);" onclick="showBossHint(\'' + k + '\')">' + bInf.a + '<br><span style="color:#dc2626;">No.' + bInf.no + '</span><br>' + k + '</div>');
                                 } else {
                                     const bossIconHtml = seen.includes(k) ? ('<span class="silhouette">' + bInf.a + '</span>') : '❓';
-                                    bParts.push('<div class="zukan-unknown" style="cursor:pointer; border-color:#fecaca;" onclick="showBossHint(\'' + k + '\')">' + bossIconHtml + '<br>No.' + bInf.no + '<br>' + bInf.stage + '階ボス</div>');
+                                    const locLabel = bInf.no === -23 ? '砂漠0.1%' : (bInf.no === -24 ? '氷の世界0.1%' : ((bInf.no === -25 || bInf.no === -26) ? '1101階ボス' : (bInf.stage + '階ボス')));
+                                    bParts.push('<div class="zukan-unknown" style="cursor:pointer; border-color:#fecaca;" onclick="showBossHint(\'' + k + '\')">' + bossIconHtml + '<br>No.' + bInf.no + '<br>' + locLabel + '</div>');
                                 }
                             });
                             bossZkDiv.innerHTML = bParts.join("");
@@ -8722,7 +9111,8 @@
                                     brParts.push('<div class="zukan-item rare-card" style="cursor:pointer;" onclick="showBossRareHint(\'' + k + '\')"><span class="rare-shiny-zukan">' + bInf.a + '</span><br><span style="color:#db2777;">No.' + bInf.no + '</span><br>' + k + '✨</div>');
                                 } else {
                                     const bossRareIconHtml = rareSeen.includes(k) ? ('<span class="silhouette">' + bInf.a + '</span>') : '❓';
-                                    brParts.push('<div class="zukan-unknown" style="cursor:pointer; border-color:#f9a8d4;" onclick="showBossRareHint(\'' + k + '\')">' + bossRareIconHtml + '<br>No.' + bInf.no + '<br>✨' + bInf.stage + '階ボス</div>');
+                                    const locLabel = bInf.no === -23 ? '✨砂漠0.1%' : (bInf.no === -24 ? '✨氷0.1%' : ((bInf.no === -25 || bInf.no === -26) ? '✨1101階ボス' : ('✨' + bInf.stage + '階ボス')));
+                                    brParts.push('<div class="zukan-unknown" style="cursor:pointer; border-color:#f9a8d4;" onclick="showBossRareHint(\'' + k + '\')">' + bossRareIconHtml + '<br>No.' + bInf.no + '<br>' + locLabel + '</div>');
                                 }
                             });
                             bossRareZkDiv.innerHTML = brParts.join("");
@@ -8732,6 +9122,7 @@
                         if (spZkDiv) {
                             const zh = SPECIAL_D[spA];
                             const gd = SPECIAL_D[spB];
+                            const ek = SPECIAL_D[spC];
                             let spHtml = "";
                             if (zk.includes(spA)) {
                                 spHtml += '<div class="zukan-item zombie-card" style="cursor:pointer;" onclick="showZombieHeroHint()">' + renderMonEmojiHtml(spA, "", "font-size:20px;") + '<br><span style="color:#14532d;">No.' + zh.no + '</span><br>' + spA + '</div>';
@@ -8744,6 +9135,14 @@
                             } else {
                                 const gdIconHtml = seen.includes(spB) ? ('<span class="silhouette">' + gd.a + '</span>') : '❓';
                                 spHtml += '<div class="zukan-unknown" style="cursor:pointer; border-color:#fcd34d;" onclick="showGodEntityHint()">' + gdIconHtml + '<br>No.' + gd.no + '<br>🌌遭遇ヒント</div>';
+                            }
+                            if (post1100Unlocked) {
+                                if (zk.includes(spC)) {
+                                    spHtml += '<div class="zukan-item king-evil-card" style="cursor:pointer;" onclick="showEvilKingHint()">' + renderMonEmojiHtml(spC, "", "font-size:20px;") + '<br><span style="color:#9333ea;">No.' + ek.no + '</span><br>' + spC + '</div>';
+                                } else {
+                                    const ekIconHtml = seen.includes(spC) ? ('<span class="silhouette">' + ek.a + '</span>') : '❓';
+                                    spHtml += '<div class="zukan-unknown" style="cursor:pointer; border-color:#c084fc;" onclick="showEvilKingHint()">' + ekIconHtml + '<br>No.' + ek.no + '<br>🦹1101階ヒント</div>';
+                                }
                             }
                             spZkDiv.innerHTML = spHtml;
                         }
@@ -9010,6 +9409,333 @@
             }, Math.floor(delayMs / spdDiv));
         }
 
+        function triggerBossPostAttackSkills(attacker, defender, isPlayerAttack, no, defSk, fxQueue) {
+            let logs = "";
+            let hitDefender = false;
+            let buffSelf = false;
+
+            if (no === -1 && Math.random() < 0.50) {
+                attacker.buffAt = (attacker.buffAt || 0) + Math.max(2, Math.floor(attacker.at * 0.35));
+                logs += "🐃" + attacker.n + "の大地の咆哮！攻撃力大幅UP！ ";
+                fxQueue.push("💥🔥"); buffSelf = true;
+            }
+            if (no === -2 && Math.random() < 0.50) {
+                attacker.buffSp = (attacker.buffSp || 0) + Math.max(2, Math.floor(attacker.sp * 0.45));
+                logs += "🧚" + attacker.n + "の神風の舞！素早さ大幅UP！ ";
+                fxQueue.push("🌪️✨"); buffSelf = true;
+            }
+            if (no === -3 && defender.hp > 0) {
+                let atkVal = attacker.at + (attacker.buffAt || 0);
+                let defVal = Math.max(0, defender.df + (defender.buffDf || 0));
+                let dmg = Math.max(2, Math.floor((atkVal - defVal / 2) * 0.8));
+                defender.hp = Math.max(0, defender.hp - dmg);
+                logs += "🦖" + attacker.n + "の暴君の牙！追撃 " + dmg + " ダメージ！ ";
+                fxQueue.push("👊💥"); showDamagePop(defender, isPlayerAttack, "-" + dmg, "#f97316", false); hitDefender = true;
+            }
+            if (no === -4 && Math.random() < 0.50) {
+                let h = Math.max(1, Math.floor(attacker.m * 0.15));
+                attacker.hp = Math.min(attacker.m, attacker.hp + h);
+                logs += "🧌" + attacker.n + "の世界樹の恵み！HPが " + h + " 回復！ ";
+                fxQueue.push("🔆✨"); showDamagePop(attacker, !isPlayerAttack, "+" + h, "#10b981", false); buffSelf = true;
+            }
+            if (no === -5 && defender.hp > 0 && Math.random() < 0.35 && defSk.id !== 5) {
+                defender.isPoisoned = true;
+                logs += "🦞" + attacker.n + "の深淵の渦！" + defender.n + "は毒状態になった！ ";
+                fxQueue.push("🫧💦"); hitDefender = true;
+            }
+            if (no === -6 && Math.random() < 0.40) {
+                attacker.nullifyOnce = true;
+                logs += "🦈" + attacker.n + "の海神の加護！次の攻撃を1回無効化！ ";
+                fxQueue.push("🫧🧿"); buffSelf = true;
+            }
+            if (no === -7 && Math.random() < 0.60) {
+                attacker.buffDf = (attacker.buffDf || 0) + Math.max(2, Math.floor(attacker.df * 0.40));
+                logs += "🧟" + attacker.n + "の金剛の城壁！防御力大幅UP！ ";
+                fxQueue.push("✴️🛡️"); buffSelf = true;
+            }
+            if (no === -8 && defender.hp > 0 && Math.random() < 0.35 && defSk.id !== 7) {
+                defender.isParalyzed = true;
+                logs += "🦁" + attacker.n + "の王家の呪縛！" + defender.n + "は麻痺状態になった！ ";
+                fxQueue.push("⚡💫"); hitDefender = true;
+            }
+            if (no === -9 && Math.random() < 0.50) {
+                if (defender.hp > 0) {
+                    if (defSk.id !== 5) defender.isPoisoned = true;
+                    if (defSk.id !== 7) defender.isParalyzed = true;
+                    hitDefender = true;
+                }
+                attacker.buffAt = (attacker.buffAt || 0) + Math.max(2, Math.floor(attacker.at * 0.15));
+                attacker.buffDf = (attacker.buffDf || 0) + Math.max(2, Math.floor(attacker.df * 0.15));
+                logs += "🤢" + attacker.n + "の猛毒の瘴気！毒・麻痺付与＆攻防UP！ ";
+                fxQueue.push("🤢☠️");
+                buffSelf = true;
+            }
+            if (no === -10 && Math.random() < 0.60) {
+                attacker.buffAt = (attacker.buffAt || 0) + Math.max(2, Math.floor(attacker.at * 0.20));
+                attacker.buffDf = (attacker.buffDf || 0) + Math.max(2, Math.floor(attacker.df * 0.20));
+                attacker.buffSp = (attacker.buffSp || 0) + Math.max(2, Math.floor(attacker.sp * 0.20));
+                logs += "🤵" + attacker.n + "の魔界の覇気！全能力UP！ ";
+                fxQueue.push("🌟🪄"); buffSelf = true;
+            }
+            if (no === -11 && Math.random() < 0.50) {
+                attacker.halfDmgOnce = true;
+                logs += "🦏" + attacker.n + "の超硬質装甲！次の被ダメージ半減！ ";
+                fxQueue.push("✴️🔰"); buffSelf = true;
+            }
+            if (no === -12 && Math.random() < 0.40) {
+                attacker.nextAtk15 = true;
+                logs += "👹" + attacker.n + "の神鍛の鉄槌！次の攻撃が1回だけ1.5倍になる！ ";
+                fxQueue.push("🔥💥"); buffSelf = true;
+            }
+            if (no === -13 && Math.random() < 0.60) {
+                let h = Math.max(1, Math.floor(attacker.m * 0.15));
+                attacker.hp = Math.min(attacker.m, attacker.hp + h);
+                attacker.buffDf = (attacker.buffDf || 0) + Math.max(2, Math.floor(attacker.df * 0.20));
+                logs += "🦄" + attacker.n + "の聖域の光！HP " + h + " 回復＆防御UP！ ";
+                fxQueue.push("🔆🌟"); showDamagePop(attacker, !isPlayerAttack, "+" + h, "#10b981", false); buffSelf = true;
+            }
+            if (no === -14 && defender.hp > 0) {
+                let atkVal = attacker.at + (attacker.buffAt || 0);
+                let defVal = Math.max(0, defender.df + (defender.buffDf || 0));
+                let dmg = Math.max(2, Math.floor(atkVal - defVal / 2));
+                defender.hp = Math.max(0, defender.hp - dmg);
+                logs += "👼" + attacker.n + "の熾天使の裁き！追加 " + dmg + " ダメージ！ ";
+                fxQueue.push("☄️✨"); showDamagePop(defender, isPlayerAttack, "-" + dmg, "#f59e0b", false); hitDefender = true;
+            }
+            if (no === -15 && Math.random() < 0.50) {
+                attacker.buffAt = (attacker.buffAt || 0) + Math.max(2, Math.floor(attacker.at * 0.45));
+                attacker.nextAtk15 = true;
+                logs += "👺" + attacker.n + "の業火の爆炎！攻撃大幅UP＆次回1.5倍！ ";
+                fxQueue.push("🔥☄️"); buffSelf = true;
+            }
+            if (no === -16 && Math.random() < 0.50) {
+                let h = Math.max(1, Math.floor(attacker.m * 0.20));
+                attacker.hp = Math.min(attacker.m, attacker.hp + h);
+                attacker.nullifyOnce = true;
+                logs += "🐦‍🔥" + attacker.n + "の太陽の恩寵！HP " + h + " 回復＆バリア展開！ ";
+                fxQueue.push("🔆🧿"); showDamagePop(attacker, !isPlayerAttack, "+" + h, "#10b981", false); buffSelf = true;
+            }
+            if (no === -17 && Math.random() < 0.50) {
+                attacker.buffSp = (attacker.buffSp || 0) + Math.max(2, Math.floor(attacker.sp * 0.40));
+                if (defender.hp > 0 && defSk.id !== 7) { defender.isParalyzed = true; hitDefender = true; }
+                logs += "🐺" + attacker.n + "の絶対零度！素早さUP＆麻痺付与！ ";
+                fxQueue.push("❄️💫"); buffSelf = true;
+            }
+            if (no === -18 && defender.hp > 0 && Math.random() < 0.20) {
+                if (isDeathImmuneMon(defender)) {
+                    logs += "💀" + attacker.n + "の神槍グングニル！…しかし🛡️" + defender.n + "は即死耐性で防いだ！ ";
+                    fxQueue.push("🛡️✨"); showDamagePop(defender, isPlayerAttack, "即死無効!", "#0284c7", false); hitDefender = true;
+                } else {
+                    defender.hp = 0;
+                    logs += "💀" + attacker.n + "の神槍グングニル！一撃必殺！ ";
+                    fxQueue.push("☄️💀"); showDamagePop(defender, isPlayerAttack, "即死!", "#7c3aed", true); hitDefender = true;
+                }
+            }
+            if (no === -19 && defender.hp > 0) {
+                let atkVal = attacker.at + (attacker.buffAt || 0);
+                let defVal = Math.max(0, defender.df + (defender.buffDf || 0));
+                let dmg = Math.max(2, Math.floor(atkVal - defVal / 2));
+                defender.hp = Math.max(0, defender.hp - dmg);
+                logs += "👿" + attacker.n + "の混沌の連撃！追加 " + dmg + " ダメージ！ ";
+                fxQueue.push("👊💥"); showDamagePop(defender, isPlayerAttack, "-" + dmg, "#9333ea", false); hitDefender = true;
+                if (defender.hp > 0 && Math.random() < 0.40) {
+                    if (defSk.id !== 5) defender.isPoisoned = true;
+                    if (defSk.id !== 7) defender.isParalyzed = true;
+                    logs += "毒と麻痺を付与！ "; fxQueue.push("☠️⚡");
+                }
+            }
+            if (no === -20) {
+                if (defender.hp > 0) {
+                    let atkVal = attacker.at + (attacker.buffAt || 0);
+                    let defVal = Math.max(0, defender.df + (defender.buffDf || 0));
+                    let dmg = Math.max(2, Math.floor(atkVal - defVal / 2));
+                    defender.hp = Math.max(0, defender.hp - dmg);
+                    logs += "🧛" + attacker.n + "の終焉の真祖血宴！追撃 " + dmg + " ダメージ！ ";
+                    fxQueue.push("🩸💥"); showDamagePop(defender, isPlayerAttack, "-" + dmg, "#be123c", false); hitDefender = true;
+                }
+                let h = Math.max(1, Math.floor(attacker.m * 0.15));
+                attacker.hp = Math.min(attacker.m, attacker.hp + h);
+                logs += "HP " + h + " 回復！ ";
+                fxQueue.push("🔆🌟"); showDamagePop(attacker, !isPlayerAttack, "+" + h, "#10b981", false); buffSelf = true;
+                if (defender.hp > 0 && Math.random() < 0.25) {
+                    if (isDeathImmuneMon(defender)) {
+                        logs += "🛡️" + defender.n + "は即死耐性で一撃必殺を防いだ！ ";
+                        fxQueue.push("🛡️✨"); showDamagePop(defender, isPlayerAttack, "即死無効!", "#0284c7", false); hitDefender = true;
+                    } else {
+                        defender.hp = 0;
+                        logs += "💀真祖の一撃必殺発動！ ";
+                        fxQueue.push("🪄💀"); showDamagePop(defender, isPlayerAttack, "終焉!", "#7c3aed", true); hitDefender = true;
+                    }
+                }
+            }
+            if (no === -21) {
+                if (defender.hp > 0) {
+                    let atkVal = attacker.at + (attacker.buffAt || 0);
+                    let defVal = Math.max(0, defender.df + (defender.buffDf || 0));
+                    let dmg = Math.max(2, Math.floor(atkVal - defVal / 2));
+                    defender.hp = Math.max(0, defender.hp - dmg);
+                    logs += "🥶" + attacker.n + "の海皇の大津波！追撃 " + dmg + " ダメージ！ ";
+                    fxQueue.push("🌊🥶"); showDamagePop(defender, isPlayerAttack, "-" + dmg, "#06b6d4", false); hitDefender = true;
+                }
+                if (Math.random() < 0.50) {
+                    if (defender.hp > 0 && defSk.id !== 7) {
+                        defender.isParalyzed = true;
+                        logs += defender.n + "は麻痺した！ ";
+                        hitDefender = true;
+                    }
+                    let h = Math.max(1, Math.floor(attacker.m * 0.15));
+                    attacker.hp = Math.min(attacker.m, attacker.hp + h);
+                    attacker.buffAt = (attacker.buffAt || 0) + Math.max(2, Math.floor(attacker.at * 0.25));
+                    attacker.buffDf = (attacker.buffDf || 0) + Math.max(2, Math.floor(attacker.df * 0.25));
+                    logs += "HP " + h + " 回復＆攻防UP！ ";
+                    fxQueue.push("🫧✨"); showDamagePop(attacker, !isPlayerAttack, "+" + h, "#10b981", false); buffSelf = true;
+                }
+            }
+            if (no === -22) {
+                if (defender.hp > 0) {
+                    let atkVal = attacker.at + (attacker.buffAt || 0);
+                    let defVal = Math.max(0, defender.df + (defender.buffDf || 0));
+                    let dmg = Math.max(2, Math.floor(atkVal - defVal / 2));
+                    defender.hp = Math.max(0, defender.hp - dmg);
+                    logs += "🌞" + attacker.n + "の天帝の創世裁定！追撃 " + dmg + " ダメージ！ ";
+                    fxQueue.push("⚡🌞"); showDamagePop(defender, isPlayerAttack, "-" + dmg, "#eab308", false); hitDefender = true;
+                }
+                let h = Math.max(1, Math.floor(attacker.m * 0.20));
+                attacker.hp = Math.min(attacker.m, attacker.hp + h);
+                attacker.buffAt = (attacker.buffAt || 0) + Math.max(2, Math.floor(attacker.at * 0.20));
+                attacker.buffDf = (attacker.buffDf || 0) + Math.max(2, Math.floor(attacker.df * 0.20));
+                attacker.buffSp = (attacker.buffSp || 0) + Math.max(2, Math.floor(attacker.sp * 0.20));
+                if (Math.random() < 0.35) {
+                    attacker.nullifyOnce = true;
+                    logs += "バリア展開＆";
+                }
+                logs += "HP " + h + " 回復＆全能力UP！ ";
+                fxQueue.push("🌟✨"); showDamagePop(attacker, !isPlayerAttack, "+" + h, "#10b981", false); buffSelf = true;
+                if (defender.hp > 0 && Math.random() < 0.25) {
+                    if (isDeathImmuneMon(defender)) {
+                        logs += "🛡️" + defender.n + "は即死耐性で一撃必殺を防いだ！ ";
+                        fxQueue.push("🛡️✨"); showDamagePop(defender, isPlayerAttack, "即死無効!", "#0284c7", false); hitDefender = true;
+                    } else {
+                        defender.hp = 0;
+                        logs += "⚡天帝の一撃必殺発動！ ";
+                        fxQueue.push("☄️🌞"); showDamagePop(defender, isPlayerAttack, "神罰!", "#d97706", true); hitDefender = true;
+                    }
+                }
+            }
+            if (no === -23) {
+                if (defender.hp > 0) {
+                    let atkVal = attacker.at + (attacker.buffAt || 0);
+                    let defVal = Math.max(0, defender.df + (defender.buffDf || 0));
+                    let dmg = Math.max(2, Math.floor(atkVal - defVal / 2));
+                    defender.hp = Math.max(0, defender.hp - dmg);
+                    logs += "🌵" + attacker.n + "の千本針の砂嵐！追撃 " + dmg + " ダメージ！ ";
+                    fxQueue.push("🌵💥"); showDamagePop(defender, isPlayerAttack, "-" + dmg, "#d97706", false); hitDefender = true;
+                }
+                if (Math.random() < 0.45) {
+                    if (defender.hp > 0) {
+                        if (defSk.id !== 5) defender.isPoisoned = true;
+                        if (defSk.id !== 7) defender.isParalyzed = true;
+                        logs += defender.n + "に毒・麻痺を付与！ ";
+                        hitDefender = true;
+                    }
+                    let h = Math.max(1, Math.floor(attacker.m * 0.15));
+                    attacker.hp = Math.min(attacker.m, attacker.hp + h);
+                    attacker.buffAt = (attacker.buffAt || 0) + Math.max(2, Math.floor(attacker.at * 0.25));
+                    attacker.buffDf = (attacker.buffDf || 0) + Math.max(2, Math.floor(attacker.df * 0.25));
+                    logs += "HP " + h + " 回復＆攻防UP！ ";
+                    fxQueue.push("🏜️✨"); showDamagePop(attacker, !isPlayerAttack, "+" + h, "#10b981", false); buffSelf = true;
+                }
+            }
+            if (no === -24) {
+                if (defender.hp > 0) {
+                    let atkVal = attacker.at + (attacker.buffAt || 0);
+                    let defVal = Math.max(0, defender.df + (defender.buffDf || 0));
+                    let dmg = Math.max(2, Math.floor(atkVal - defVal / 2));
+                    defender.hp = Math.max(0, defender.hp - dmg);
+                    logs += "⛄" + attacker.n + "の絶対零度の吹雪！追撃 " + dmg + " ダメージ！ ";
+                    fxQueue.push("❄️⛄"); showDamagePop(defender, isPlayerAttack, "-" + dmg, "#0284c7", false); hitDefender = true;
+                }
+                if (Math.random() < 0.50) {
+                    if (defender.hp > 0 && defSk.id !== 7) {
+                        defender.isParalyzed = true;
+                        logs += defender.n + "は凍えて麻痺した！ ";
+                        hitDefender = true;
+                    }
+                    let h = Math.max(1, Math.floor(attacker.m * 0.15));
+                    attacker.hp = Math.min(attacker.m, attacker.hp + h);
+                    attacker.buffDf = (attacker.buffDf || 0) + Math.max(2, Math.floor(attacker.df * 0.25));
+                    attacker.buffSp = (attacker.buffSp || 0) + Math.max(2, Math.floor(attacker.sp * 0.25));
+                    if (Math.random() < 0.25) {
+                        attacker.nullifyOnce = true;
+                        logs += "氷壁バリア＆";
+                    }
+                    logs += "HP " + h + " 回復＆防素UP！ ";
+                    fxQueue.push("❄️✨"); showDamagePop(attacker, !isPlayerAttack, "+" + h, "#10b981", false); buffSelf = true;
+                }
+            }
+            if (no === -25) {
+                if (defender.hp > 0 && Math.random() < 0.75) {
+                    let atkVal = attacker.at + (attacker.buffAt || 0);
+                    let defVal = Math.max(0, defender.df + (defender.buffDf || 0));
+                    let dmg = Math.max(2, Math.floor(atkVal - defVal / 2));
+                    defender.hp = Math.max(0, defender.hp - dmg);
+                    logs += "🎭" + attacker.n + "の魔左の幻惑！追撃 " + dmg + " ダメージ！ ";
+                    fxQueue.push("🎭💥"); showDamagePop(defender, isPlayerAttack, "-" + dmg, "#9333ea", false); hitDefender = true;
+                }
+                let h = Math.max(1, Math.floor(attacker.m * 0.15));
+                attacker.hp = Math.min(attacker.m, attacker.hp + h);
+                attacker.buffAt = (attacker.buffAt || 0) + Math.max(2, Math.floor(attacker.at * 0.15));
+                attacker.buffDf = (attacker.buffDf || 0) + Math.max(2, Math.floor(attacker.df * 0.15));
+                if (Math.random() < 0.25) {
+                    attacker.nullifyOnce = true;
+                    logs += "幻影バリア＆";
+                }
+                logs += "HP " + h + " 回復＆攻防UP！ ";
+                fxQueue.push("✨🎭"); showDamagePop(attacker, !isPlayerAttack, "+" + h, "#10b981", false); buffSelf = true;
+                if (defender.hp > 0 && Math.random() < 0.15) {
+                    if (isDeathImmuneMon(defender)) {
+                        logs += "🛡️" + defender.n + "は即死耐性で一撃必殺を防いだ！ ";
+                        fxQueue.push("🛡️✨"); showDamagePop(defender, isPlayerAttack, "即死無効!", "#0284c7", false); hitDefender = true;
+                    } else {
+                        defender.hp = 0;
+                        logs += "🎭魔左の幻惑必殺発動！ ";
+                        fxQueue.push("☄️🎭"); showDamagePop(defender, isPlayerAttack, "幻滅!", "#9333ea", true); hitDefender = true;
+                    }
+                }
+            }
+            if (no === -26) {
+                if (defender.hp > 0) {
+                    let atkVal = attacker.at + (attacker.buffAt || 0);
+                    let defVal = Math.max(0, defender.df + (defender.buffDf || 0));
+                    let dmg = Math.max(2, Math.floor(atkVal - defVal / 2));
+                    defender.hp = Math.max(0, defender.hp - dmg);
+                    logs += "🥷" + attacker.n + "の魔右の暗殺剣！追撃 " + dmg + " ダメージ！ ";
+                    fxQueue.push("🥷⚔️"); showDamagePop(defender, isPlayerAttack, "-" + dmg, "#dc2626", false); hitDefender = true;
+                }
+                let h = Math.max(1, Math.floor(attacker.m * 0.18));
+                attacker.hp = Math.min(attacker.m, attacker.hp + h);
+                attacker.buffAt = (attacker.buffAt || 0) + Math.max(2, Math.floor(attacker.at * 0.20));
+                attacker.buffSp = (attacker.buffSp || 0) + Math.max(2, Math.floor(attacker.sp * 0.20));
+                if (Math.random() < 0.35) {
+                    attacker.nullifyOnce = true;
+                    logs += "影分身バリア＆";
+                }
+                logs += "HP " + h + " 回復＆攻素UP！ ";
+                fxQueue.push("🌟🥷"); showDamagePop(attacker, !isPlayerAttack, "+" + h, "#10b981", false); buffSelf = true;
+                if (defender.hp > 0 && Math.random() < 0.25) {
+                    if (isDeathImmuneMon(defender)) {
+                        logs += "🛡️" + defender.n + "は即死耐性で一撃必殺を防いだ！ ";
+                        fxQueue.push("🛡️✨"); showDamagePop(defender, isPlayerAttack, "即死無効!", "#0284c7", false); hitDefender = true;
+                    } else {
+                        defender.hp = 0;
+                        logs += "🥷暗殺剣の一撃必殺発動！ ";
+                        fxQueue.push("💀🥷"); showDamagePop(defender, isPlayerAttack, "暗殺!", "#dc2626", true); hitDefender = true;
+                    }
+                }
+            }
+            if (!isPlayerAttack && defender.hp === 0) logs += "🔴" + defender.n + "が戦闘不能！ ";
+            return { logs, hitDefender, buffSelf };
+        }
         function triggerPostAttackSkills(attacker, defender, isPlayerAttack) {
             if (attacker.hp <= 0) return "";
             const inf = getMonData(attacker.n);
@@ -9114,6 +9840,44 @@
                 if (!isPlayerAttack && defender.hp === 0) skillLogs += "🔴" + defender.n + "が戦闘不能！ ";
             }
 
+            if (no === "C") {
+                if (defender.hp > 0) {
+                    let atkVal = attacker.at + (attacker.buffAt || 0);
+                    let defVal = Math.max(0, defender.df + (defender.buffDf || 0));
+                    let dmg = Math.max(5, Math.floor((atkVal - defVal / 2) + atkVal * 0.35));
+                    defender.hp = Math.max(0, defender.hp - dmg);
+                    skillLogs += "🦹" + attacker.n + "の真魔王・王権崩落！闇追撃 " + dmg + " ダメージ！ ";
+                    fxQueue.push("🦹💥"); showDamagePop(defender, isPlayerAttack, "🦹-" + dmg, "#9333ea", true); hitDefender = true;
+                    if (defender.hp > 0 && Math.random() < 0.35) {
+                        if (defSk.id !== 5) defender.isPoisoned = true;
+                        if (defSk.id !== 7) defender.isParalyzed = true;
+                        skillLogs += "毒＆麻痺付与！ ";
+                    }
+                }
+                let h = Math.max(2, Math.floor(attacker.m * 0.22));
+                attacker.hp = Math.min(attacker.m, attacker.hp + h);
+                attacker.buffAt = (attacker.buffAt || 0) + Math.max(3, Math.floor(attacker.at * 0.25));
+                attacker.buffDf = (attacker.buffDf || 0) + Math.max(3, Math.floor(attacker.df * 0.25));
+                attacker.buffSp = (attacker.buffSp || 0) + Math.max(3, Math.floor(attacker.sp * 0.25));
+                if (Math.random() < 0.45) {
+                    attacker.nullifyOnce = true;
+                    skillLogs += "王権バリア＆";
+                }
+                skillLogs += "HP " + h + " 回復＆全能力25%UP！ ";
+                fxQueue.push("👑🔥"); showDamagePop(attacker, !isPlayerAttack, "+" + h, "#10b981", false); buffSelf = true;
+                if (defender.hp > 0 && Math.random() < 0.30) {
+                    if (isDeathImmuneMon(defender)) {
+                        skillLogs += "🛡️" + defender.n + "は即死耐性で一撃必殺を防いだ！ ";
+                        fxQueue.push("🛡️✨"); showDamagePop(defender, isPlayerAttack, "即死無効!", "#0284c7", false); hitDefender = true;
+                    } else {
+                        defender.hp = 0;
+                        skillLogs += "🦹真魔王の一撃必殺発動！ ";
+                        fxQueue.push("☄️🦹"); showDamagePop(defender, isPlayerAttack, "王権崩落!", "#dc2626", true); hitDefender = true;
+                    }
+                }
+                if (!isPlayerAttack && defender.hp === 0) skillLogs += "🔴" + defender.n + "が戦闘不能！ ";
+            }
+
             if (rareSk) {
                 if (rareSk.id === 1 && defender.hp > 0 && Math.random() < 0.35) {
                     let atkVal = attacker.at + (attacker.buffAt || 0);
@@ -9141,217 +9905,12 @@
                     fxQueue.push("💎⚡");
                     buffSelf = true;
                 }
-        }
+            }
             if (typeof no === "number" && no < 0) {
-                if (no === -1 && Math.random() < 0.50) {
-                    attacker.buffAt = (attacker.buffAt || 0) + Math.max(2, Math.floor(attacker.at * 0.35));
-                    skillLogs += "🐃" + attacker.n + "の大地の咆哮！攻撃力大幅UP！ ";
-                    fxQueue.push("💥🔥"); buffSelf = true;
-                }
-                if (no === -2 && Math.random() < 0.50) {
-                    attacker.buffSp = (attacker.buffSp || 0) + Math.max(2, Math.floor(attacker.sp * 0.45));
-                    skillLogs += "🧚" + attacker.n + "の神風の舞！素早さ大幅UP！ ";
-                    fxQueue.push("🌪️✨"); buffSelf = true;
-                }
-                if (no === -3 && defender.hp > 0) {
-                    let atkVal = attacker.at + (attacker.buffAt || 0);
-                    let defVal = Math.max(0, defender.df + (defender.buffDf || 0));
-                    let dmg = Math.max(2, Math.floor((atkVal - defVal / 2) * 0.8));
-                    defender.hp = Math.max(0, defender.hp - dmg);
-                    skillLogs += "🦖" + attacker.n + "の暴君の牙！追撃 " + dmg + " ダメージ！ ";
-                    fxQueue.push("👊💥"); showDamagePop(defender, isPlayerAttack, "-" + dmg, "#f97316", false); hitDefender = true;
-                }
-                if (no === -4 && Math.random() < 0.50) {
-                    let h = Math.max(1, Math.floor(attacker.m * 0.15));
-                    attacker.hp = Math.min(attacker.m, attacker.hp + h);
-                    skillLogs += "🧌" + attacker.n + "の世界樹の恵み！HPが " + h + " 回復！ ";
-                    fxQueue.push("🔆✨"); showDamagePop(attacker, !isPlayerAttack, "+" + h, "#10b981", false); buffSelf = true;
-                }
-                if (no === -5 && defender.hp > 0 && Math.random() < 0.35 && defSk.id !== 5) {
-                    defender.isPoisoned = true;
-                    skillLogs += "🦞" + attacker.n + "の深淵の渦！" + defender.n + "は毒状態になった！ ";
-                    fxQueue.push("🫧💦"); hitDefender = true;
-                }
-                if (no === -6 && Math.random() < 0.40) {
-                    attacker.nullifyOnce = true;
-                    skillLogs += "🦈" + attacker.n + "の海神の加護！次の攻撃を1回無効化！ ";
-                    fxQueue.push("🫧🧿"); buffSelf = true;
-                }
-                if (no === -7 && Math.random() < 0.60) {
-                    attacker.buffDf = (attacker.buffDf || 0) + Math.max(2, Math.floor(attacker.df * 0.40));
-                    skillLogs += "🧟" + attacker.n + "の金剛の城壁！防御力大幅UP！ ";
-                    fxQueue.push("✴️🛡️"); buffSelf = true;
-                }
-                if (no === -8 && defender.hp > 0 && Math.random() < 0.35 && defSk.id !== 7) {
-                    defender.isParalyzed = true;
-                    skillLogs += "🦁" + attacker.n + "の王家の呪縛！" + defender.n + "は麻痺状態になった！ ";
-                    fxQueue.push("⚡💫"); hitDefender = true;
-                }
-                if (no === -9 && Math.random() < 0.50) {
-                    if (defender.hp > 0) {
-                        if (defSk.id !== 5) defender.isPoisoned = true;
-                        if (defSk.id !== 7) defender.isParalyzed = true;
-                        hitDefender = true;
-                    }
-                    attacker.buffAt = (attacker.buffAt || 0) + Math.max(2, Math.floor(attacker.at * 0.15));
-                    attacker.buffDf = (attacker.buffDf || 0) + Math.max(2, Math.floor(attacker.df * 0.15));
-                    skillLogs += "🤢" + attacker.n + "の猛毒の瘴気！毒・麻痺付与＆攻防UP！ ";
-                    fxQueue.push("🤢☠️");
-                    buffSelf = true;
-                }
-                if (no === -10 && Math.random() < 0.60) {
-                    attacker.buffAt = (attacker.buffAt || 0) + Math.max(2, Math.floor(attacker.at * 0.20));
-                    attacker.buffDf = (attacker.buffDf || 0) + Math.max(2, Math.floor(attacker.df * 0.20));
-                    attacker.buffSp = (attacker.buffSp || 0) + Math.max(2, Math.floor(attacker.sp * 0.20));
-                    skillLogs += "🤵" + attacker.n + "の魔界の覇気！全能力UP！ ";
-                    fxQueue.push("🌟🪄"); buffSelf = true;
-                }
-                if (no === -11 && Math.random() < 0.50) {
-                    attacker.halfDmgOnce = true;
-                    skillLogs += "🦏" + attacker.n + "の超硬質装甲！次の被ダメージ半減！ ";
-                    fxQueue.push("✴️🔰"); buffSelf = true;
-                }
-                if (no === -12 && Math.random() < 0.40) {
-                    attacker.nextAtk15 = true;
-                    skillLogs += "👹" + attacker.n + "の神鍛の鉄槌！次の攻撃が1回だけ1.5倍になる！ ";
-                    fxQueue.push("🔥💥"); buffSelf = true;
-                }
-                if (no === -13 && Math.random() < 0.60) {
-                    let h = Math.max(1, Math.floor(attacker.m * 0.15));
-                    attacker.hp = Math.min(attacker.m, attacker.hp + h);
-                    attacker.buffDf = (attacker.buffDf || 0) + Math.max(2, Math.floor(attacker.df * 0.20));
-                    skillLogs += "🦄" + attacker.n + "の聖域の光！HP " + h + " 回復＆防御UP！ ";
-                    fxQueue.push("🔆🌟"); showDamagePop(attacker, !isPlayerAttack, "+" + h, "#10b981", false); buffSelf = true;
-                }
-                if (no === -14 && defender.hp > 0) {
-                    let atkVal = attacker.at + (attacker.buffAt || 0);
-                    let defVal = Math.max(0, defender.df + (defender.buffDf || 0));
-                    let dmg = Math.max(2, Math.floor(atkVal - defVal / 2));
-                    defender.hp = Math.max(0, defender.hp - dmg);
-                    skillLogs += "👼" + attacker.n + "の熾天使の裁き！追加 " + dmg + " ダメージ！ ";
-                    fxQueue.push("☄️✨"); showDamagePop(defender, isPlayerAttack, "-" + dmg, "#f59e0b", false); hitDefender = true;
-                }
-                if (no === -15 && Math.random() < 0.50) {
-                    attacker.buffAt = (attacker.buffAt || 0) + Math.max(2, Math.floor(attacker.at * 0.45));
-                    attacker.nextAtk15 = true;
-                    skillLogs += "👺" + attacker.n + "の業火の爆炎！攻撃大幅UP＆次回1.5倍！ ";
-                    fxQueue.push("🔥☄️"); buffSelf = true;
-                }
-                if (no === -16 && Math.random() < 0.50) {
-                    let h = Math.max(1, Math.floor(attacker.m * 0.20));
-                    attacker.hp = Math.min(attacker.m, attacker.hp + h);
-                    attacker.nullifyOnce = true;
-                    skillLogs += "🐦‍🔥" + attacker.n + "の太陽の恩寵！HP " + h + " 回復＆バリア展開！ ";
-                    fxQueue.push("🔆🧿"); showDamagePop(attacker, !isPlayerAttack, "+" + h, "#10b981", false); buffSelf = true;
-                }
-                if (no === -17 && Math.random() < 0.50) {
-                    attacker.buffSp = (attacker.buffSp || 0) + Math.max(2, Math.floor(attacker.sp * 0.40));
-                    if (defender.hp > 0 && defSk.id !== 7) { defender.isParalyzed = true; hitDefender = true; }
-                    skillLogs += "🐺" + attacker.n + "の絶対零度！素早さUP＆麻痺付与！ ";
-                    fxQueue.push("❄️💫"); buffSelf = true;
-                }
-                if (no === -18 && defender.hp > 0 && Math.random() < 0.20) {
-                    if (isDeathImmuneMon(defender)) {
-                        skillLogs += "💀" + attacker.n + "の神槍グングニル！…しかし🛡️" + defender.n + "は即死耐性で防いだ！ ";
-                        fxQueue.push("🛡️✨"); showDamagePop(defender, isPlayerAttack, "即死無効!", "#0284c7", false); hitDefender = true;
-                    } else {
-                        defender.hp = 0;
-                        skillLogs += "💀" + attacker.n + "の神槍グングニル！一撃必殺！ ";
-                        fxQueue.push("☄️💀"); showDamagePop(defender, isPlayerAttack, "即死!", "#7c3aed", true); hitDefender = true;
-                    }
-                }
-                if (no === -19 && defender.hp > 0) {
-                    let atkVal = attacker.at + (attacker.buffAt || 0);
-                    let defVal = Math.max(0, defender.df + (defender.buffDf || 0));
-                    let dmg = Math.max(2, Math.floor(atkVal - defVal / 2));
-                    defender.hp = Math.max(0, defender.hp - dmg);
-                    skillLogs += "👿" + attacker.n + "の混沌の連撃！追加 " + dmg + " ダメージ！ ";
-                    fxQueue.push("👊💥"); showDamagePop(defender, isPlayerAttack, "-" + dmg, "#9333ea", false); hitDefender = true;
-                    if (defender.hp > 0 && Math.random() < 0.40) {
-                        if (defSk.id !== 5) defender.isPoisoned = true;
-                        if (defSk.id !== 7) defender.isParalyzed = true;
-                        skillLogs += "毒と麻痺を付与！ "; fxQueue.push("☠️⚡");
-                    }
-                }
-                if (no === -20) {
-                    if (defender.hp > 0) {
-                        let atkVal = attacker.at + (attacker.buffAt || 0);
-                        let defVal = Math.max(0, defender.df + (defender.buffDf || 0));
-                        let dmg = Math.max(2, Math.floor(atkVal - defVal / 2));
-                        defender.hp = Math.max(0, defender.hp - dmg);
-                        skillLogs += "🧛" + attacker.n + "の終焉の真祖血宴！追撃 " + dmg + " ダメージ！ ";
-                        fxQueue.push("🩸💥"); showDamagePop(defender, isPlayerAttack, "-" + dmg, "#be123c", false); hitDefender = true;
-                    }
-                    let h = Math.max(1, Math.floor(attacker.m * 0.15));
-                    attacker.hp = Math.min(attacker.m, attacker.hp + h);
-                    skillLogs += "HP " + h + " 回復！ ";
-                    fxQueue.push("🔆🌟"); showDamagePop(attacker, !isPlayerAttack, "+" + h, "#10b981", false); buffSelf = true;
-                    if (defender.hp > 0 && Math.random() < 0.25) {
-                        if (isDeathImmuneMon(defender)) {
-                            skillLogs += "🛡️" + defender.n + "は即死耐性で一撃必殺を防いだ！ ";
-                            fxQueue.push("🛡️✨"); showDamagePop(defender, isPlayerAttack, "即死無効!", "#0284c7", false); hitDefender = true;
-                        } else {
-                            defender.hp = 0;
-                            skillLogs += "💀真祖の一撃必殺発動！ ";
-                            fxQueue.push("🪄💀"); showDamagePop(defender, isPlayerAttack, "終焉!", "#7c3aed", true); hitDefender = true;
-                        }
-                    }
-                }
-                if (no === -21) {
-                    if (defender.hp > 0) {
-                        let atkVal = attacker.at + (attacker.buffAt || 0);
-                        let defVal = Math.max(0, defender.df + (defender.buffDf || 0));
-                        let dmg = Math.max(2, Math.floor(atkVal - defVal / 2));
-                        defender.hp = Math.max(0, defender.hp - dmg);
-                        skillLogs += "🥶" + attacker.n + "の海皇の大津波！追撃 " + dmg + " ダメージ！ ";
-                        fxQueue.push("🌊🥶"); showDamagePop(defender, isPlayerAttack, "-" + dmg, "#06b6d4", false); hitDefender = true;
-                    }
-                    if (Math.random() < 0.50) {
-                        if (defender.hp > 0 && defSk.id !== 7) {
-                            defender.isParalyzed = true;
-                            skillLogs += defender.n + "は麻痺した！ ";
-                            hitDefender = true;
-                        }
-                        let h = Math.max(1, Math.floor(attacker.m * 0.15));
-                        attacker.hp = Math.min(attacker.m, attacker.hp + h);
-                        attacker.buffAt = (attacker.buffAt || 0) + Math.max(2, Math.floor(attacker.at * 0.25));
-                        attacker.buffDf = (attacker.buffDf || 0) + Math.max(2, Math.floor(attacker.df * 0.25));
-                        skillLogs += "HP " + h + " 回復＆攻防UP！ ";
-                        fxQueue.push("🫧✨"); showDamagePop(attacker, !isPlayerAttack, "+" + h, "#10b981", false); buffSelf = true;
-                    }
-                }
-                if (no === -22) {
-                    if (defender.hp > 0) {
-                        let atkVal = attacker.at + (attacker.buffAt || 0);
-                        let defVal = Math.max(0, defender.df + (defender.buffDf || 0));
-                        let dmg = Math.max(2, Math.floor(atkVal - defVal / 2));
-                        defender.hp = Math.max(0, defender.hp - dmg);
-                        skillLogs += "🌞" + attacker.n + "の天帝の創世裁定！追撃 " + dmg + " ダメージ！ ";
-                        fxQueue.push("⚡🌞"); showDamagePop(defender, isPlayerAttack, "-" + dmg, "#eab308", false); hitDefender = true;
-                    }
-                    let h = Math.max(1, Math.floor(attacker.m * 0.20));
-                    attacker.hp = Math.min(attacker.m, attacker.hp + h);
-                    attacker.buffAt = (attacker.buffAt || 0) + Math.max(2, Math.floor(attacker.at * 0.20));
-                    attacker.buffDf = (attacker.buffDf || 0) + Math.max(2, Math.floor(attacker.df * 0.20));
-                    attacker.buffSp = (attacker.buffSp || 0) + Math.max(2, Math.floor(attacker.sp * 0.20));
-                    if (Math.random() < 0.35) {
-                        attacker.nullifyOnce = true;
-                        skillLogs += "バリア展開＆";
-                    }
-                    skillLogs += "HP " + h + " 回復＆全能力UP！ ";
-                    fxQueue.push("🌟✨"); showDamagePop(attacker, !isPlayerAttack, "+" + h, "#10b981", false); buffSelf = true;
-                    if (defender.hp > 0 && Math.random() < 0.25) {
-                        if (isDeathImmuneMon(defender)) {
-                            skillLogs += "🛡️" + defender.n + "は即死耐性で一撃必殺を防いだ！ ";
-                            fxQueue.push("🛡️✨"); showDamagePop(defender, isPlayerAttack, "即死無効!", "#0284c7", false); hitDefender = true;
-                        } else {
-                            defender.hp = 0;
-                            skillLogs += "⚡天帝の一撃必殺発動！ ";
-                            fxQueue.push("☄️🌞"); showDamagePop(defender, isPlayerAttack, "神罰!", "#d97706", true); hitDefender = true;
-                        }
-                    }
-                }
-                if (!isPlayerAttack && defender.hp === 0) skillLogs += "🔴" + defender.n + "が戦闘不能！ ";
+                const bRes = triggerBossPostAttackSkills(attacker, defender, isPlayerAttack, no, defSk, fxQueue);
+                skillLogs += bRes.logs;
+                if (bRes.hitDefender) hitDefender = true;
+                if (bRes.buffSelf) buffSelf = true;
             }
 
             if (typeof no === "number") {
@@ -9566,6 +10125,17 @@
             return logs;
         }
         function handleFloorProgressAfterClear(isMutualKO = false) {
+            if (stg === 1101) {
+                stg = 951;
+                maxStg = Math.max(maxStg, 951);
+                inDungeon = false;
+                clearBattleVisualEffects();
+                try { updateBgmState(true); } catch (e) {}
+                resetStageBuffs();
+                p.forEach(m => { m.hp = m.m; });
+                setDungeonButtonsDisabled(false);
+                return { needsFullUpdate: true, log: "👑 1101階完全制覇！拠点へ凱旋しました！" };
+            }
             if (repeatStageMode) {
                 repeatCount++;
                 updateRepeatButtonUI();
@@ -9789,6 +10359,7 @@
                                 const wasGuildMasterBattle = eg.some(e => e.isSpecialGuildMaster);
                                 const wasZombieBattle = eg.some(e => e.isZombieHero);
                                 const wasGodBattle = eg.some(e => e.isGodEntity);
+                                const wasEncounterBossBattle = eg.some(e => e.isEncounterBoss);
                                 const wasArenaBattle = inKingdom && kingdomScene === "arena";
                                 let needsFullUpdate = false;
                                 let stageJustCleared = false;
@@ -9941,11 +10512,20 @@
                                             needsFullUpdate = true;
                                         }
                                         const enemyInf = getMonData(currentEnemy.n);
-                                        let targetNo = (enemyInf && typeof enemyInf.no === "number") ? enemyInf.no : 1;
+                                        if (currentEnemy.isEncounterBoss && enemyInf && enemyInf.rewardTitle) {
+                                            if (!Array.isArray(stats.unlockedTitles)) stats.unlockedTitles = [];
+                                            if (!stats.unlockedTitles.includes(enemyInf.rewardTitle)) {
+                                                stats.unlockedTitles.push(enemyInf.rewardTitle);
+                                                showNotice("🏷️ 「" + currentEnemy.n + "」を撃破し、称号『" + enemyInf.rewardTitle + "』を獲得しました！！", 6500);
+                                                needsFullUpdate = true;
+                                            }
+                                        }
+                                        let targetNo = (enemyInf && (typeof enemyInf.no === "number" || enemyInf.no === "C")) ? enemyInf.no : 1;
                                         let synthOnly = isSynthOnly(currentEnemy.n);
                                         let joinChance = 0;
 
-                                        if (targetNo < 0) joinChance = 0.01;
+                                        if (targetNo === "C") joinChance = 0.0001;
+                                        else if (typeof targetNo === "number" && targetNo < 0) joinChance = 0.01;
                                         else if (!synthOnly) joinChance = (targetNo <= 10 ? 0.10 : (targetNo <= 20 ? 0.05 : 0.01)) + wildJoinBonus;
 
                                         if (Math.random() < joinChance) {
@@ -9953,7 +10533,7 @@
                                                 turnLog += "📦ボックス上限(" + boxLimit + "体)のため" + currentEnemy.n + "は仲間にならなかった… ";
                                             } else {
                                                 const b = getAllyBaseStats(currentEnemy.n);
-                                                const isBossUnit = (typeof b.no === "number" && b.no < 0);
+                                                const isBossUnit = (typeof b.no === "number" && b.no < 0) || b.no === "C";
                                                 const isRareNew = Boolean(currentEnemy.isRare);
                                                 const joinLv = Math.min(100, currentEnemy.fixedLv ? currentEnemy.fixedLv : getDungeonEnemyLv(stg));
                                                 const stJoin = calcStatsByLevel(b, joinLv, isRareNew);
@@ -9962,16 +10542,26 @@
                                                     ex: 0, nx: stJoin.nx, inParty: false, partyOrder: 0, locked: false,
                                                     bossFourthApplied: isBossUnit,
                                                     bossScaleFixedV2: isBossUnit,
-                                                    isRare: isRareNew, isSynthBorn: false, rareSkillId: isRareNew ? (currentEnemy.rareSkillId || getRandomRareSkillId()) : 0,
+                                                    isRare: isRareNew, isSynthBorn: false,
+                                                    isEvilKing: (targetNo === "C"),
+                                                    rareSkillId: isRareNew ? (currentEnemy.rareSkillId || getRandomRareSkillId()) : 0,
                                                     skillId: getRandomSkillId()
                                                 });
                                                 initBattleState(newAlly);
                                                 p.push(newAlly);
                                                 if (isRareNew) stats.rareGetCount = (stats.rareGetCount || 0) + 1;
-                                                showNotice(isRareNew ? ("🌈✨ 超レア色違いの「" + currentEnemy.n + "✨」(Lv." + joinLv + ")が仲間になりました！！") : (targetNo < 0 ? ("👑 伝説のボス「" + currentEnemy.n + "」(Lv." + joinLv + ")が仲間になりました！！") : ("✨ 野生の「" + currentEnemy.n + "」(Lv." + joinLv + ")が仲間になりました！")));
+                                                showNotice(
+                                                    targetNo === "C"
+                                                        ? ("🦹✨ 超絶奇跡(0.01%)！！「No.C 国王」(Lv." + joinLv + ")が仲間になりました！！")
+                                                        : (isRareNew ? ("🌈✨ 超レア色違いの「" + currentEnemy.n + "✨」(Lv." + joinLv + ")が仲間になりました！！")
+                                                        : ((typeof targetNo === "number" && targetNo < 0) ? ("👑 伝説のボス「" + currentEnemy.n + "」(Lv." + joinLv + ")が仲間になりました！！")
+                                                        : ("✨ 野生の「" + currentEnemy.n + "」(Lv." + joinLv + ")が仲間になりました！"))),
+                                                    targetNo === "C" ? 8000 : 4500
+                                                );
                                                 markZkAndSeen(currentEnemy.n, isRareNew);
                                                 needsFullUpdate = true;
-                                                seJoin();
+                                                if (targetNo === "C") seMixSuccess();
+                                                else seJoin();
                                             }
                                         } else if (synthOnly) {
                                             turnLog += "📢(このモンスターは配合限定！) ";
@@ -9987,6 +10577,8 @@
                                             let clearedStg = stg;
                                             const wasFirst500Clear = (clearedStg === 500 && maxClearStg < 500);
                                             const wasFirst1000Clear = (clearedStg === 1000 && maxClearStg < 1000);
+                                            const activeTitleNow = (typeof getEquippedTitle === "function") ? getEquippedTitle() : ((stats && stats.equippedTitle) || "");
+                                            const triggerMysteryDoor = (clearedStg === 950 && maxClearStg >= 1100 && (activeTitleNow === "🗝️黒い鍵" || activeTitleNow === "黒い鍵") && !repeatStageMode);
                                             if (clearedStg > maxClearStg) maxClearStg = clearedStg;
 
                                             if (clearedStg === 500) {
@@ -10013,11 +10605,23 @@
                                                 } else {
                                                     seStageClear();
                                                 }
+                                            } else if (clearedStg === 1101) {
+                                                needsFullUpdate = true;
+                                                showNotice("👑🦹 怪しい扉の奥 1101階 完全制覇！！おめでとうございます！！ 🦹👑", 12000);
+                                                setTimeout(() => { showCongrats1101Modal(); }, 180);
                                             } else {
                                                 seStageClear();
                                             }
 
-                                            if (clearedStg === 1050 && !repeatStageMode) {
+                                            if (triggerMysteryDoor) {
+                                                maxStg = Math.max(maxStg, Math.min(1000, clearedStg + 1));
+                                                currentEvent = "mystery_door";
+                                                lastFloorWasEvent = true;
+                                                needsFullUpdate = true;
+                                                seSkill();
+                                                showNotice("🚪 称号『🗝️黒い鍵』に呼応するように、950階の奥に『怪しい扉』が現れた……！", 7000);
+                                                turnLog += "🚪 怪しい扉が現れた！上の枠から選択してください！";
+                                            } else if (clearedStg === 1050 && !repeatStageMode) {
                                                 maxStg = Math.max(maxStg, 1051);
                                                 currentEvent = "transfer_gate";
                                                 lastFloorWasEvent = true;
@@ -10049,13 +10653,17 @@
                                 p.forEach(m => { if (m.inParty && m.hp > 0) partyDead = false; });
 
                                 if (partyDead && stageJustCleared) {
-                                    if (currentEvent === "arena_reward" || currentEvent === "transfer_gate") {
+                                    if (currentEvent === "arena_reward" || currentEvent === "transfer_gate" || currentEvent === "mystery_door") {
                                         p.forEach(m => { if (m.inParty) m.hp = m.m; });
                                     } else if (inDungeon) {
                                         currentEvent = null;
                                         inDungeon = false;
                                         inKingdom = false;
                                         kingdomScene = "";
+                                        if (stg === 1101) {
+                                            stg = 951;
+                                            maxStg = Math.max(maxStg, 951);
+                                        }
                                         repeatCount = 0;
                                         updateRepeatButtonUI();
                                         isTurnRunning = false;
@@ -10071,7 +10679,7 @@
                                         needsFullUpdate = true;
                                     }
                                 } else if (partyDead) {
-                                    if (wasHeroBattle || wasSageBattle || wasGuildMasterBattle || wasZombieBattle || wasGodBattle || wasArenaBattle) {
+                                    if (wasHeroBattle || wasSageBattle || wasGuildMasterBattle || wasZombieBattle || wasGodBattle || wasEncounterBossBattle || wasArenaBattle) {
                                         seFail();
                                         p.forEach(m => { if (m.inParty) m.hp = m.m; });
                                         const loseMsg = wasHeroBattle
@@ -10084,7 +10692,9 @@
                                                         ? "😢 廃国のゾンビ絵文字勇者に敗北した…（ペナルティなしで体力を全回復し、拠点へ戻ります）"
                                                         : (wasGodBattle
                                                             ? "😢 星辰の神龍に敗北した…（ペナルティなしで体力を全回復し、拠点へ戻ります）"
-                                                            : "😢 王国の闘技場で敗北した…（ペナルティなしで体力を全回復し、拠点へ戻ります）"))));
+                                                            : (wasEncounterBossBattle
+                                                                ? "😢 強敵に敗北した…（ペナルティなしで体力を全回復し、拠点へ戻ります）"
+                                                                : "😢 王国の闘技場で敗北した…（ペナルティなしで体力を全回復し、拠点へ戻ります）")))));
                                         showNotice(loseMsg, 5000);
                                         currentEvent = null;
                                         inDungeon = false;
@@ -10114,6 +10724,7 @@
                                         inDungeon = false;
                                         inKingdom = false;
                                         kingdomScene = "";
+                                        if (stg === 1101) stg = 950;
                                         repeatCount = 0;
                                         updateRepeatButtonUI();
                                         isTurnRunning = false;
@@ -10189,7 +10800,7 @@
             }
             const no1 = getMonData(m1.n).no;
             const no2 = getMonData(m2.n).no;
-            if ((typeof no1 === "number" && no1 < 0) || (typeof no2 === "number" && no2 < 0) || no1 === "A" || no2 === "A" || no1 === "B" || no2 === "B") {
+            if ((typeof no1 === "number" && no1 < 0) || (typeof no2 === "number" && no2 < 0) || no1 === "A" || no2 === "A" || no1 === "B" || no2 === "B" || no1 === "C" || no2 === "C") {
                 return showGameAlert("⚠️ ボス・特別モンスターは配合の材料にできません！", "🧬 配合できません");
             }
 
@@ -10284,6 +10895,46 @@
         function closeCongratsModal() {
             const modal = document.getElementById("congratsModal");
             const confettiEl = document.getElementById("congratsConfetti");
+            if (confettiEl) confettiEl.innerHTML = "";
+            if (modal) modal.style.display = "none";
+        }
+
+        function showCongrats1101Modal() {
+            const modal = document.getElementById("congrats1101Modal");
+            const statsEl = document.getElementById("congrats1101Stats");
+            const confettiEl = document.getElementById("congrats1101Confetti");
+            if (statsEl) {
+                const normalFound = Object.keys(D).filter(k => zk.includes(k)).length;
+                const rareFound = Object.keys(D).filter(k => rareZk.includes(k)).length;
+                const bossFound = Object.keys(BOSS_D).filter(k => zk.includes(k)).length;
+                const spFound = (zk.includes("廃国のゾンビ絵文字勇者") ? 1 : 0) + (zk.includes("星辰の神龍") ? 1 : 0) + (zk.includes("国王") ? 1 : 0);
+                const rareOwned = p.filter(m => m.isRare).length;
+                statsEl.innerHTML =
+                    "👑 <b style='color:#fde047;'>究極の制覇記録</b><br>" +
+                    "🏰 最高クリア階層：<b>" + maxClearStg + "階</b> ／ 📖 図鑑合計：<b>" + getTotalZukanCount() + "種</b><br>" +
+                    "✨ 通常:<b>" + normalFound + "/120種</b>・色違い:<b>" + rareFound + "/120種</b><br>" +
+                    "👑 ボス:<b>" + bossFound + "/26種</b>・💀特別:<b>" + spFound + "/3種</b><br>" +
+                    "🧬 配合成功：<b>" + (stats.mixSuccessCount || 0) + "回</b> ／ 📦 仲間：<b>" + p.length + "体</b>（✨色違い所持：<b>" + rareOwned + "体</b>）";
+            }
+            if (confettiEl) {
+                const colors = ["#facc15", "#ef4444", "#a855f7", "#f472b6", "#38bdf8", "#fef08a"];
+                let pieces = [];
+                for (let i = 0; i < 48; i++) {
+                    const left = (Math.random() * 100).toFixed(1);
+                    const dur = (2.1 + Math.random() * 2.2).toFixed(2);
+                    const delay = (Math.random() * 1.6).toFixed(2);
+                    const col = colors[i % colors.length];
+                    pieces.push('<div class="confetti-piece" style="left:' + left + '%; background:' + col + '; animation-duration:' + dur + 's; animation-delay:' + delay + 's;"></div>');
+                }
+                confettiEl.innerHTML = pieces.join("");
+            }
+            seGrandClear();
+            if (modal) modal.style.display = "flex";
+        }
+
+        function closeCongrats1101Modal() {
+            const modal = document.getElementById("congrats1101Modal");
+            const confettiEl = document.getElementById("congrats1101Confetti");
             if (confettiEl) confettiEl.innerHTML = "";
             if (modal) modal.style.display = "none";
         }
@@ -10638,6 +11289,9 @@
             if (typeof isGodMon === "function" && isGodMon(name)) {
                 return renderMonEmojiHtml(name, "", "font-size:13px;");
             }
+            if (typeof isEvilKingMon === "function" && isEvilKingMon(name)) {
+                return renderMonEmojiHtml(name, "", "font-size:13px;");
+            }
             const em = getMonEmojiByName(name);
             return isRare ? ('<span class="rare-shiny-zukan">' + em + '</span>') : em;
         }
@@ -10684,13 +11338,15 @@
                             const noStr = inf ? ("No." + inf.no + " ") : "";
                             const isZmb = (typeof isZombieMon === "function") && isZombieMon(m);
                             const isGod = (typeof isGodMon === "function") && isGodMon(m);
-                            const emojiHtml = (isZmb || isGod)
+                            const isEvil = (typeof isEvilKingMon === "function") && isEvilKingMon(m);
+                            const emojiHtml = (isZmb || isGod || isEvil)
                                 ? renderMonEmojiHtml(m, "", "font-size:15px;")
                                 : (m.isRare ? ('<span class="rare-shiny-inline">' + (inf ? inf.a : "❓") + '</span>') : (inf ? inf.a : "❓"));
                             const rareStar = m.isRare ? "✨" : "";
                             const synthTag = m.isSynthBorn ? '<span class="synth-badge">🧬配合1.2倍</span>' : '';
                             const godTag = isGod ? '<span class="god-badge">🌌星辰</span>' : '';
                             const zmbTag = isZmb ? '<span class="zombie-badge">💀廃国</span>' : '';
+                            const evilTag = isEvil ? '<span class="king-evil-badge">🦹災厄</span>' : '';
                             const rareTag = m.isRare ? '<span class="rare-badge">✨色違い</span>' : '';
                             const topTag = idx === 0 ? '<span class="rk-picker-status-tag" style="background:#fef3c7; color:#b45309; border-color:#f59e0b;">👑最高HP</span>' : '';
                             const isSavedReg = Boolean(savedSnap && m.n === savedSnap.n && m.m === savedSnap.m && m.lv === savedSnap.lv && Boolean(m.isRare) === Boolean(savedSnap.isRare));
@@ -10698,14 +11354,14 @@
                             const partyTag = m.inParty ? '<span style="color:#059669; font-weight:900; font-size:9.5px; margin-left:3px;">[参加中]</span>' : '';
                             const capTag = (m.lvCapBonus && m.lvCapBonus > 0) ? (' <span style="color:#7c3aed; font-weight:900;">(+' + m.lvCapBonus + ')</span>') : '';
                             const isSel = (getHpMonKey(m) === selectedHpMonKey);
-                            const cardCls = "rk-picker-card" + (isSel ? " selected" : "") + (isGod ? " god-card" : (isZmb ? " zombie-card" : (m.isRare ? " rare-card" : "")));
+                            const cardCls = "rk-picker-card" + (isSel ? " selected" : "") + (isEvil ? " king-evil-card" : (isGod ? " god-card" : (isZmb ? " zombie-card" : (m.isRare ? " rare-card" : ""))));
                             const btnCls = "rk-picker-btn" + (isSel ? " selected" : "");
                             const btnLabel = isSel ? "✅ 選択中" : "🎯 選択";
 
                             htmlParts.push(
                                 '<div class="' + cardCls + '">' +
                                     '<div class="rk-picker-info">' +
-                                        '<div>' + emojiHtml + ' <b>' + escapeHtml(noStr + m.n + rareStar) + '</b>' + synthTag + godTag + zmbTag + rareTag + topTag + regTag + partyTag + '</div>' +
+                                        '<div>' + emojiHtml + ' <b>' + escapeHtml(noStr + m.n + rareStar) + '</b>' + synthTag + evilTag + godTag + zmbTag + rareTag + topTag + regTag + partyTag + '</div>' +
                                         '<div style="font-size:10px; color:#475569; margin-top:2px; font-weight:800;">' +
                                             '<span style="color:#b91c1c; font-weight:900;">❤️ 最大HP: ' + Number(m.m || 0).toLocaleString() + '</span>' +
                                             ' ／ <span style="color:#0284c7;">Lv.' + m.lv + capTag + '</span>' +
