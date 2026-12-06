@@ -1346,7 +1346,7 @@
             min-width: 0;
             word-break: break-word;
             background: rgba(255, 255, 255, 0.94) !important;
-            padding: 7px 7px;
+            padding: 4px 5px;
             text-align: left;
             border-radius: 16px;
             border: 1.5px solid rgba(255, 255, 255, 0.98);
@@ -1358,20 +1358,28 @@
             display: flex;
             flex-direction: column;
             justify-content: flex-start;
-            overflow-y: auto;
-            overflow-x: hidden;
-            -webkit-overflow-scrolling: touch;
+            overflow: hidden;
         }
         .battle-slot-block {
-            margin-top: 3px;
-            padding-top: 3px;
+            margin-top: 2px;
+            padding-top: 2px;
             border-top: 1px dashed rgba(148, 163, 184, 0.28);
-            line-height: 1.24;
+            line-height: 1.12;
         }
         .battle-slot-block:first-of-type {
-            margin-top: 2px;
+            margin-top: 1px;
             padding-top: 0;
             border-top: none;
+        }
+        .battle-slot-block .monster-container {
+            margin: 0;
+        }
+        .battle-slot-block .battle-monster {
+            line-height: 1.05;
+        }
+        .battle-slot-block .monster-shadow {
+            height: 5px;
+            margin: -2px auto 0;
         }
         .home-camp-pill {
             display: inline-block;
@@ -1533,15 +1541,15 @@
         .skill-badge:active { transform: scale(0.95); }
         .status-badge {
             display: inline-block;
-            font-size: 8px;
+            font-size: 7px;
             background: #fef08a;
             border: 1px solid #facc15;
             border-radius: 4px;
-            padding: 0 3px;
+            padding: 0 2px;
             margin-left: 2px;
             font-weight: 900;
             color: #854d0e;
-            line-height: 1.25;
+            line-height: 1.15;
             vertical-align: middle;
         }
         .monster-container {
@@ -1549,13 +1557,14 @@
             display: inline-block;
             width: 100%;
             text-align: center;
-            margin: 2px 0 4px;
+            margin: 1px 0 2px;
         }
         .battle-monster {
             font-size: 38px;
             display: block;
             position: relative;
             z-index: 3;
+            line-height: 1.05;
             filter: drop-shadow(0 5px 6px rgba(15,23,42,0.16));
             animation: floatBob2D 2.4s ease-in-out infinite alternate;
         }
@@ -1575,7 +1584,7 @@
         @keyframes shadowScale2D {
             0%   { transform: scale(1.02); opacity: 0.36; }
             100% { transform: scale(0.76); opacity: 0.16; }
-        }
+                                               }
         .skill-fx-pop {
             position: absolute;
             transform: translate(-50%, -50%) scale(0.3);
@@ -3020,7 +3029,6 @@
             </div>
         </div>
     </div>
-
     <div id="panelGuide" class="tab-panel tab-hidden">
         <div class="box" style="background: linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%); border: 2px solid #c4b5fd;">
             <span class="section-badge" style="background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%); color: #5b21b6; border-color: #c4b5fd;">❓ HOW TO PLAY</span>
@@ -5434,7 +5442,6 @@
                 modal.style.display = "flex";
             }
         }
-
         function getSelectedMixIndices() {
             const cbs = document.querySelectorAll(".cb:checked");
             const arr = [];
@@ -6243,7 +6250,6 @@
             }
             ctx.restore();
         }
-
         function getMonsterCenterInField(targetMon, isEnemyTarget) {
             const field = document.getElementById("battleField");
             if (!field) return null;
@@ -7643,7 +7649,6 @@
                 upBattleUI();
             }
         }
-
         function startArenaBattle(grade) {
             if (!inDungeon || !inKingdom || currentEvent !== "arena_menu") return;
             if (grade === "back") {
@@ -8301,19 +8306,19 @@
                 } else {
                     lastRenderedMyBattleSig = myBattleSig;
                     let mHtml = [inDungeon
-                        ? "<b style='font-size:11.5px;'>【味方】</b>"
-                        : "<b style='font-size:11.5px; color:#b45309;'>【🏡 拠点で休息中】</b>"
+                        ? "<b style='font-size:10px; line-height:1.15; display:block;'>【味方】</b>"
+                        : "<b style='font-size:10px; line-height:1.15; display:block; color:#b45309;'>【🏡 拠点で休息中】</b>"
                     ];
                     partyMembers.forEach((m, idx) => {
                         let isDead = m.hp <= 0;
                         let inf = getMonData(m.n);
                         let stateHtml = buildStateIcons(m);
-                        let orderTag = "<span style='font-size:9px; color:#0284c7; font-weight:900;'>[" + (idx + 1) + "番手]</span> ";
+                        let orderTag = "<span style='font-size:7.5px; color:#0284c7; font-weight:900;'>[" + (idx + 1) + "番手]</span> ";
                         let deadClass = isDead ? " monster-dead-coffin" : "";
                         let rareClass = (!isDead && m.isRare) ? " rare-shiny" : "";
                         let rareStar = m.isRare ? "✨" : "";
                         let allyId = " id='myM_slot_" + idx + "' ";
-                        let shadowHtml = isDead ? "" : "<div class='monster-shadow' style='width:26px; height:6px;'></div>";
+                        let shadowHtml = isDead ? "" : "<div class='monster-shadow' style='width:26px; height:5px;'></div>";
                         let maxLv = getMaxLv(m);
                         let expPct = m.lv >= maxLv ? 100 : Math.min(100, Math.max(0, (m.ex / m.nx) * 100));
                         let nextText = m.lv >= maxLv ? (m.ex > 0 ? ("MAX (+" + m.ex + ")") : "MAX") : ("NEXT: " + Math.max(0, m.nx - m.ex));
@@ -8325,73 +8330,72 @@
                         mHtml.push(
                             "<div class='battle-slot-block'>" +
                                 "<div class='monster-container'" + allyId + ">" + monBody + shadowHtml + "</div>" +
-                                "<div>" + orderTag + "<b style='font-size:10.5px;'>No." + inf.no + " " + m.n + rareStar + "</b></div>" +
-                                "<div><span style='font-size:9.5px;'>(Lv." + m.lv + capTag + ")</span><span id='myM_st_" + idx + "' data-prev='" + escapeHtml(stateHtml) + "'>" + stateHtml + "</span>" + (isDead ? " <span style='color:red;font-weight:bold;font-size:9.5px;'>[戦闘不能]</span>" : "") + "</div>" +
-                                "<div id='myM_hptxt_" + idx + "' style='font-size:10.5px;'>HP: " + m.hp + "/" + m.m + "</div>" +
-                                '<div class="hp-bg" style="height:6px; margin-top:2px;"><div id="myM_hpbar_' + idx + '" class="hp ' + (isDead ? 'hp-dead' : '') + '" style="width:' + ((m.hp / m.m) * 100) + '%"></div></div>' +
-                                '<div class="exp-bg" style="height:3.5px; margin-top:2px;"><div id="myM_expbar_' + idx + '" class="exp-bar" style="width:' + expPct + '%"></div></div>' +
-                                '<span id="myM_next_' + idx + '" class="sub-label" style="font-size:8px; margin-top:1px;">' + nextText + '</span>' +
+                                "<div style='font-size:9px; line-height:1.15;'>" + orderTag + "<b>No." + inf.no + " " + m.n + rareStar + "</b></div>" +
+                                "<div style='font-size:8.5px; line-height:1.15;'><span>(Lv." + m.lv + capTag + ")</span><span id='myM_st_" + idx + "' data-prev='" + escapeHtml(stateHtml) + "'>" + stateHtml + "</span>" + (isDead ? " <span style='color:red;font-weight:bold;font-size:8px;'>[戦闘不能]</span>" : "") + "</div>" +
+                                "<div id='myM_hptxt_" + idx + "' style='font-size:9px; line-height:1.15;'>HP: " + m.hp + "/" + m.m + "</div>" +
+                                '<div class="hp-bg" style="height:4.5px; margin-top:1px;"><div id="myM_hpbar_' + idx + '" class="hp ' + (isDead ? 'hp-dead' : '') + '" style="width:' + ((m.hp / m.m) * 100) + '%"></div></div>' +
+                                '<div class="exp-bg" style="height:2.5px; margin-top:1px;"><div id="myM_expbar_' + idx + '" class="exp-bar" style="width:' + expPct + '%"></div></div>' +
+                                '<span id="myM_next_' + idx + '" class="sub-label" style="font-size:7px; line-height:1.1; margin-top:1px;">' + nextText + '</span>' +
                             "</div>"
                         );
                     });
-                    if (partyMembers.length === 0) mHtml.push("<div class='battle-slot-block'><span style='color:#94a3b8;font-size:11px;'>メンバー未選択</span></div>");
+                    if (partyMembers.length === 0) mHtml.push("<div class='battle-slot-block'><span style='color:#94a3b8;font-size:10px;'>メンバー未選択</span></div>");
                     mS.innerHTML = mHtml.join("");
                 }
-            }
-
+        }
             if (eS) {
                 if (inDungeon && currentEvent) {
                     const evSig = "EV|" + currentEvent;
                     if (lastRenderedEBattleSig !== evSig) {
                         lastRenderedEBattleSig = evSig;
                         if (currentEvent === "mystery_door") {
-                            eS.innerHTML = "<b style='font-size:11.5px; color:#7e22ce;'>【🚪特別遭遇】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>🚪</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#581c87;'>怪しい扉</b><br><span style='font-size:10.5px; color:#475569;'>奇妙な威圧感を放ち静かに佇んでいる…</span></div>";
+                            eS.innerHTML = "<b style='font-size:10px; line-height:1.15; display:block; color:#7e22ce;'>【🚪特別遭遇】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>🚪</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#581c87;'>怪しい扉</b><br><span style='font-size:10.5px; color:#475569;'>奇妙な威圧感を放ち静かに佇んでいる…</span></div>";
                         } else if (currentEvent === "desert_cactus") {
-                            eS.innerHTML = "<b style='font-size:11.5px; color:#b45309;'>【🌵特別遭遇】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>🌵</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#d97706;'>砂漠の魔神カクタス</b> <span style='font-size:10px;'>(Lv.100)</span><br><span style='font-size:10.5px; color:#475569;'>砂漠の秘境に潜む強敵が現れた！</span></div>";
+                            eS.innerHTML = "<b style='font-size:10px; line-height:1.15; display:block; color:#b45309;'>【🌵特別遭遇】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>🌵</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#d97706;'>砂漠の魔神カクタス</b> <span style='font-size:10px;'>(Lv.100)</span><br><span style='font-size:10.5px; color:#475569;'>砂漠の秘境に潜む強敵が現れた！</span></div>";
                         } else if (currentEvent === "ice_snowman") {
-                            eS.innerHTML = "<b style='font-size:11.5px; color:#0284c7;'>【⛄特別遭遇】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>⛄</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#0369a1;'>氷界の魔神スノーマン</b> <span style='font-size:10px;'>(Lv.100)</span><br><span style='font-size:10.5px; color:#475569;'>極寒の地に潜む強敵が現れた！</span></div>";
+                            eS.innerHTML = "<b style='font-size:10px; line-height:1.15; display:block; color:#0284c7;'>【⛄特別遭遇】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>⛄</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#0369a1;'>氷界の魔神スノーマン</b> <span style='font-size:10px;'>(Lv.100)</span><br><span style='font-size:10.5px; color:#475569;'>極寒の地に潜む強敵が現れた！</span></div>";
                         } else if (currentEvent === "undersea_gate") {
-                            eS.innerHTML = "<b style='font-size:11.5px; color:#0e7490;'>【🔱海底神殿への入口】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>🔱</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#0369a1;'>海底神殿</b><br><span style='font-size:10.5px; color:#475569;'>深海の奥に伝説の神殿が現れた！</span></div>";
+                            eS.innerHTML = "<b style='font-size:10px; line-height:1.15; display:block; color:#0e7490;'>【🔱海底神殿への入口】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>🔱</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#0369a1;'>海底神殿</b><br><span style='font-size:10.5px; color:#475569;'>深海の奥に伝説の神殿が現れた！</span></div>";
                         } else if (currentEvent === "undersea_spring") {
-                            eS.innerHTML = "<b style='font-size:11.5px; color:#0e7490;'>【🔱海底神殿イベント】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>⛲</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#0284c7;'>ポセイドンの聖泉</b><br><span style='font-size:10.5px; color:#475569;'>神秘的な光が湧き出している！</span></div>";
+                            eS.innerHTML = "<b style='font-size:10px; line-height:1.15; display:block; color:#0e7490;'>【🔱海底神殿イベント】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>⛲</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#0284c7;'>ポセイドンの聖泉</b><br><span style='font-size:10.5px; color:#475569;'>神秘的な光が湧き出している！</span></div>";
                         } else if (currentEvent === "undersea_pearl") {
-                            eS.innerHTML = "<b style='font-size:11.5px; color:#0e7490;'>【🔱海底神殿イベント】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>🦪</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#0d9488;'>深海の真珠貝</b><br><span style='font-size:10.5px; color:#475569;'>巨大な真珠貝が輝いている！</span></div>";
+                            eS.innerHTML = "<b style='font-size:10px; line-height:1.15; display:block; color:#0e7490;'>【🔱海底神殿イベント】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>🦪</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#0d9488;'>深海の真珠貝</b><br><span style='font-size:10.5px; color:#475569;'>巨大な真珠貝が輝いている！</span></div>";
                         } else if (currentEvent === "transfer_gate") {
-                            eS.innerHTML = "<b style='font-size:11.5px; color:#7c3aed;'>【✨転移魔法陣】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>🌀</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#b45309;'>天空への転移魔法陣</b><br><span style='font-size:10.5px; color:#475569;'>天空城へと続く魔法陣が現れた！</span></div>";
+                            eS.innerHTML = "<b style='font-size:10px; line-height:1.15; display:block; color:#7c3aed;'>【✨転移魔法陣】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>🌀</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#b45309;'>天空への転移魔法陣</b><br><span style='font-size:10.5px; color:#475569;'>天空城へと続く魔法陣が現れた！</span></div>";
                         } else if (currentEvent === "sky_altar") {
-                            eS.innerHTML = "<b style='font-size:11.5px; color:#0284c7;'>【☁️天空城イベント】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>🪽</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#0369a1;'>天使の祝福祭壇</b><br><span style='font-size:10.5px; color:#475569;'>神々しい光の祭壇が現れた！</span></div>";
+                            eS.innerHTML = "<b style='font-size:10px; line-height:1.15; display:block; color:#0284c7;'>【☁️天空城イベント】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>🪽</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#0369a1;'>天使の祝福祭壇</b><br><span style='font-size:10.5px; color:#475569;'>神々しい光の祭壇が現れた！</span></div>";
                         } else if (currentEvent === "sky_summon") {
-                            eS.innerHTML = "<b style='font-size:11.5px; color:#b45309;'>【☁️天空城イベント】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>🌟</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#d97706;'>星屑の召喚陣</b><br><span style='font-size:10.5px; color:#475569;'>星々の魔力が渦巻いている！</span></div>";
+                            eS.innerHTML = "<b style='font-size:10px; line-height:1.15; display:block; color:#b45309;'>【☁️天空城イベント】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>🌟</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#d97706;'>星屑の召喚陣</b><br><span style='font-size:10.5px; color:#475569;'>星々の魔力が渦巻いている！</span></div>";
                         } else if (currentEvent === "captain") {
-                            eS.innerHTML = "<b style='font-size:11.5px; color:#0284c7;'>【⚓海辺の出会い】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>🧑‍✈️</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#0369a1;'>元船長</b><br><span style='font-size:10.5px; color:#475569;'>海の秘宝の噂を知っているようだ！</span></div>";
+                            eS.innerHTML = "<b style='font-size:10px; line-height:1.15; display:block; color:#0284c7;'>【⚓海辺の出会い】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>🧑‍✈️</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#0369a1;'>元船長</b><br><span style='font-size:10.5px; color:#475569;'>海の秘宝の噂を知っているようだ！</span></div>";
                         } else if (currentEvent === "traveler") {
-                            eS.innerHTML = "<b style='font-size:11.5px;'>【✨遭遇イベント】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>🧙</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#b45309;'>謎の旅人</b><br><span style='font-size:10.5px; color:#475569;'>ジャンケン勝負を挑まれた！</span></div>";
+                            eS.innerHTML = "<b style='font-size:10px; line-height:1.15; display:block;'>【✨遭遇イベント】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>🧙</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#b45309;'>謎の旅人</b><br><span style='font-size:10.5px; color:#475569;'>ジャンケン勝負を挑まれた！</span></div>";
                         } else if (currentEvent === "merchant") {
-                            eS.innerHTML = "<b style='font-size:11.5px;'>【✨遭遇イベント】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>👳</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#059669;'>旅商人</b><br><span style='font-size:10.5px; color:#475569;'>特別な品をプレゼント！</span></div>";
+                            eS.innerHTML = "<b style='font-size:10px; line-height:1.15; display:block;'>【✨遭遇イベント】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>👳</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#059669;'>旅商人</b><br><span style='font-size:10.5px; color:#475569;'>特別な品をプレゼント！</span></div>";
                         } else if (currentEvent === "hero") {
-                            eS.innerHTML = "<b style='font-size:11.5px;'>【⚔️特別遭遇】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>🤺</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#4f46e5;'>王国の絵文字勇者</b> <span style='font-size:10px;'>(Lv.50)</span><br><span style='font-size:10.5px; color:#475569;'>決闘を申し込んできた！</span></div>";
+                            eS.innerHTML = "<b style='font-size:10px; line-height:1.15; display:block;'>【⚔️特別遭遇】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>🤺</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#4f46e5;'>王国の絵文字勇者</b> <span style='font-size:10px;'>(Lv.50)</span><br><span style='font-size:10.5px; color:#475569;'>決闘を申し込んできた！</span></div>";
                         } else if (currentEvent === "guild_master") {
-                            eS.innerHTML = "<b style='font-size:11.5px;'>【📜特別遭遇】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>🧔</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#b45309;'>ギルドマスター</b> <span style='font-size:10px;'>(Lv.30)</span><br><span style='font-size:10.5px; color:#475569;'>手合わせを申し込んできた！</span></div>";
+                            eS.innerHTML = "<b style='font-size:10px; line-height:1.15; display:block;'>【📜特別遭遇】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>🧔</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#b45309;'>ギルドマスター</b> <span style='font-size:10px;'>(Lv.30)</span><br><span style='font-size:10.5px; color:#475569;'>手合わせを申し込んできた！</span></div>";
                         } else if (currentEvent === "zombie_hero") {
-                            eS.innerHTML = "<b style='font-size:11.5px; color:#14532d;'>【💀特別遭遇】</b><div class='battle-slot-block'><div class='monster-container'>" + renderMonEmojiHtml("廃国のゾンビ絵文字勇者", "battle-monster", "font-size:44px;") + "<div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#15803d;'>廃国のゾンビ絵文字勇者</b> <span style='font-size:10px;'>(Lv.50)</span><br><span style='font-size:10.5px; color:#334155;'>黒きオーラを纏い立ち塞がった！</span></div>";
+                            eS.innerHTML = "<b style='font-size:10px; line-height:1.15; display:block; color:#14532d;'>【💀特別遭遇】</b><div class='battle-slot-block'><div class='monster-container'>" + renderMonEmojiHtml("廃国のゾンビ絵文字勇者", "battle-monster", "font-size:44px;") + "<div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#15803d;'>廃国のゾンビ絵文字勇者</b> <span style='font-size:10px;'>(Lv.50)</span><br><span style='font-size:10.5px; color:#334155;'>黒きオーラを纏い立ち塞がった！</span></div>";
                         } else if (currentEvent === "god_entity") {
-                            eS.innerHTML = "<b style='font-size:11.5px; color:#b45309;'>【🌌超特別遭遇】</b><div class='battle-slot-block'><div class='monster-container'>" + renderMonEmojiHtml("星辰の神龍", "battle-monster", "font-size:44px;") + "<div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#7c3aed;'>星辰の神龍</b> <span style='font-size:10px;'>(Lv.100)</span><br><span style='font-size:10.5px; color:#334155;'>宇宙の理を司る伝説の神龍が降臨した！</span></div>";
+                            eS.innerHTML = "<b style='font-size:10px; line-height:1.15; display:block; color:#b45309;'>【🌌超特別遭遇】</b><div class='battle-slot-block'><div class='monster-container'>" + renderMonEmojiHtml("星辰の神龍", "battle-monster", "font-size:44px;") + "<div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#7c3aed;'>星辰の神龍</b> <span style='font-size:10px;'>(Lv.100)</span><br><span style='font-size:10.5px; color:#334155;'>宇宙の理を司る伝説の神龍が降臨した！</span></div>";
                         } else if (currentEvent === "chest") {
-                            eS.innerHTML = "<b style='font-size:11.5px;'>【🪎宝箱発見】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>🪎</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#d97706;'>謎の宝箱</b><br><span style='font-size:10.5px; color:#475569;'>お宝か、それとも罠か…？</span></div>";
+                            eS.innerHTML = "<b style='font-size:10px; line-height:1.15; display:block;'>【🪎宝箱発見】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>🪎</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#d97706;'>謎の宝箱</b><br><span style='font-size:10.5px; color:#475569;'>お宝か、それとも罠か…？</span></div>";
                         } else if (currentEvent === "sage") {
-                            eS.innerHTML = "<b style='font-size:11.5px;'>【🔮特別遭遇】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>🧝‍♂️</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#059669;'>王国の配合賢者</b> <span style='font-size:10px;'>(Lv.75)</span><br><span style='font-size:10.5px; color:#475569;'>深遠なる秘術の使い手！</span></div>";
+                            eS.innerHTML = "<b style='font-size:10px; line-height:1.15; display:block;'>【🔮特別遭遇】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>🧝‍♂️</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#059669;'>王国の配合賢者</b> <span style='font-size:10px;'>(Lv.75)</span><br><span style='font-size:10.5px; color:#475569;'>深遠なる秘術の使い手！</span></div>";
                         } else if (currentEvent === "king" || currentEvent === "king_skill") {
-                            eS.innerHTML = "<b style='font-size:11.5px;'>【👑遭遇イベント】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>🤴</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#d97706;'>迷子の国王</b><br><span style='font-size:10.5px; color:#475569;'>道に迷っているようだ…</span></div>";
+                            eS.innerHTML = "<b style='font-size:10px; line-height:1.15; display:block;'>【👑遭遇イベント】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>🤴</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#d97706;'>迷子の国王</b><br><span style='font-size:10.5px; color:#475569;'>道に迷っているようだ…</span></div>";
                         } else if (currentEvent === "kingdom_gate" || currentEvent === "kingdom_menu") {
-                            eS.innerHTML = "<b style='font-size:11.5px;'>【🏰知らない王国】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>🏰</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#b45309;'>知らない王国</b><br><span style='font-size:10.5px; color:#475569;'>未知の都が目の前に広がる！</span></div>";
+                            eS.innerHTML = "<b style='font-size:10px; line-height:1.15; display:block;'>【🏰知らない王国】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>🏰</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#b45309;'>知らない王国</b><br><span style='font-size:10.5px; color:#475569;'>未知の都が目の前に広がる！</span></div>";
                         } else if (currentEvent === "arena_menu") {
-                            eS.innerHTML = "<b style='font-size:11.5px;'>【🏟️王国の闘技場】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>🏟️</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#ea580c;'>王国の闘技場</b><br><span style='font-size:10.5px; color:#475569;'>小文字級・大文字級を選ぼう！</span></div>";
+                            eS.innerHTML = "<b style='font-size:10px; line-height:1.15; display:block;'>【🏟️王国の闘技場】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>🏟️</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#ea580c;'>王国の闘技場</b><br><span style='font-size:10.5px; color:#475569;'>小文字級・大文字級を選ぼう！</span></div>";
                         } else if (currentEvent === "kingdom_shop") {
-                            eS.innerHTML = "<b style='font-size:11.5px;'>【🏪王国の商店】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>🏪</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#059669;'>王国の商店</b><br><span style='font-size:10.5px; color:#475569;'>特別な品を1つ進呈！</span></div>";
+                            eS.innerHTML = "<b style='font-size:10px; line-height:1.15; display:block;'>【🏪王国の商店】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>🏪</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#059669;'>王国の商店</b><br><span style='font-size:10.5px; color:#475569;'>特別な品を1つ進呈！</span></div>";
                         } else if (currentEvent === "kingdom_guild") {
-                            eS.innerHTML = "<b style='font-size:11.5px;'>【📜王国のギルド】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>📜</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#6d28d9;'>王国のギルド</b><br><span style='font-size:10.5px; color:#475569;'>2つの中から1つ選ぼう！</span></div>";
+                            eS.innerHTML = "<b style='font-size:10px; line-height:1.15; display:block;'>【📜王国のギルド】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>📜</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#6d28d9;'>王国のギルド</b><br><span style='font-size:10.5px; color:#475569;'>2つの中から1つ選ぼう！</span></div>";
                         } else if (currentEvent === "arena_reward") {
-                            eS.innerHTML = "<b style='font-size:11.5px;'>【🏟️闘技場 制覇】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>🏆</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#ea580c;'>闘技場チャンピオン！</b><br><span style='font-size:10.5px; color:#475569;'>好きな1体を選んで仲間にしよう！</span></div>";
+                            eS.innerHTML = "<b style='font-size:10px; line-height:1.15; display:block;'>【🏟️闘技場 制覇】</b><div class='battle-slot-block'><div class='monster-container'><span class='battle-monster' style='font-size:44px;'>🏆</span><div class='monster-shadow' style='width:34px;'></div></div><b style='font-size:12px; color:#ea580c;'>闘技場チャンピオン！</b><br><span style='font-size:10.5px; color:#475569;'>好きな1体を選んで仲間にしよう！</span></div>";
                         }
                     }
                 } else if (!inDungeon || eg.length === 0) {
@@ -8399,7 +8403,7 @@
                     if (lastRenderedEBattleSig !== homeSig) {
                         lastRenderedEBattleSig = homeSig;
                         eS.innerHTML =
-                            "<b style='font-size:11.5px; color:#059669;'>【🏡 冒険者の拠点】</b>" +
+                            "<b style='font-size:10px; line-height:1.15; display:block; color:#059669;'>【🏡 冒険者の拠点】</b>" +
                             "<div class='battle-slot-block'>" +
                                 "<div class='monster-container'><span class='battle-monster' style='font-size:42px;'>🏕️</span><div class='monster-shadow' style='width:34px;'></div></div>" +
                                 "<b style='font-size:11.5px; color:#b45309;'>☀️ 平和なキャンプ地</b>" +
@@ -8451,7 +8455,7 @@
                         else if (isZombieBattle) eHeaderText = "【💀廃国のゾンビ勇者】";
                         else if (isGodBattle) eHeaderText = "【🌌星辰の神龍】";
 
-                        let eHtml = ["<b style='font-size:11.5px;'>" + eHeaderText + "</b>"];
+                        let eHtml = ["<b style='font-size:10px; line-height:1.15; display:block;'>" + eHeaderText + "</b>"];
                         eg.forEach((m, i) => {
                             let isDead = m.hp <= 0;
                             let inf = getMonData(m.n);
@@ -8460,12 +8464,12 @@
                             let sizePx = (m.isBoss || m.isSpecialHero || m.isSpecialSage || m.isSpecialGuildMaster || m.isZombieHero || m.isGodEntity || m.isEvilKing) ? ((stg === 1101 || eg.length > 1) ? "32px" : "44px") : "32px";
                             let dispLv = m.isArenaEnemy ? m.fixedLv : Math.min(100, m.fixedLv ? m.fixedLv : getDungeonEnemyLv(stg));
                             let nameColor = m.isEvilKing ? "#9333ea" : (m.isBoss ? "#b91c1c" : (m.isSpecialHero ? "#4f46e5" : (m.isSpecialSage ? "#059669" : (m.isSpecialGuildMaster ? "#b45309" : (m.isZombieHero ? "#15803d" : (m.isGodEntity ? "#7c3aed" : "#1e293b"))))));
-                            let orderTag = is1101Battle ? ("<span style='font-size:9px; color:#9333ea; font-weight:900;'>[" + (i + 1) + "番手]</span> ") : "";
+                            let orderTag = is1101Battle ? ("<span style='font-size:7.5px; color:#9333ea; font-weight:900;'>[" + (i + 1) + "番手]</span> ") : "";
 
                             let deadClass = isDead ? " monster-dead-coffin" : "";
                             let rareClass = (!isDead && m.isRare) ? " rare-shiny" : "";
                             let rareStar = m.isRare ? "✨" : "";
-                            let shadowHtml = isDead ? "" : "<div class='monster-shadow' style='width:26px; height:6px;'></div>";
+                            let shadowHtml = isDead ? "" : "<div class='monster-shadow' style='width:26px; height:5px;'></div>";
                             let enemyBody = isDead
                                 ? "<span class='battle-monster monster-dead-coffin' style='font-size:" + sizePx + ";'>⚰️</span>"
                                 : renderMonEmojiHtml(m, "battle-monster" + deadClass + rareClass, "font-size:" + sizePx + ";");
@@ -8479,17 +8483,17 @@
                                     : (m.isZombieHero ? "background:#090d16; color:#bef264; border-color:#166534;"
                                     : (m.isEvilKing ? "background:linear-gradient(90deg,#1e1b4b,#7f1d1d); color:#fde047; border-color:#dc2626;"
                                     : "background:#fefce8; color:#b45309; border-color:#f59e0b;"))));
-                                spSkillHtml = '<div><span class="skill-badge" role="button" tabindex="0" style="font-size:8.5px; padding:1.5px 4px; ' + spStyle + '" data-skill-name="' + escapeHtml(spSk.name) + '" data-skill-desc="' + escapeHtml(spSk.desc) + '">' + escapeHtml(spSk.name) + '</span></div>';
+                                spSkillHtml = '<div><span class="skill-badge" role="button" tabindex="0" style="font-size:7.5px; line-height:1.15; padding:1px 4px; ' + spStyle + '" data-skill-name="' + escapeHtml(spSk.name) + '" data-skill-desc="' + escapeHtml(spSk.desc) + '">' + escapeHtml(spSk.name) + '</span></div>';
                             }
 
                             eHtml.push(
                                 "<div class='battle-slot-block'>" +
                                     "<div class='monster-container'" + eId + ">" + enemyBody + shadowHtml + "</div>" +
-                                    "<div>" + orderTag + "<b style='font-size:10.5px; color:" + nameColor + ";'>No." + inf.no + " " + m.n + rareStar + "</b></div>" +
-                                    "<div><span style='font-size:9.5px;'>(Lv." + dispLv + ")</span><span id='eM_st_" + i + "' data-prev='" + escapeHtml(eStateHtml) + "'>" + eStateHtml + "</span>" + (m.isRare && !isDead ? " <span class='rare-badge'>✨色違い</span>" : "") + "</div>" +
+                                    "<div style='font-size:9px; line-height:1.15;'>" + orderTag + "<b style='color:" + nameColor + ";'>No." + inf.no + " " + m.n + rareStar + "</b></div>" +
+                                    "<div style='font-size:8.5px; line-height:1.15;'><span>(Lv." + dispLv + ")</span><span id='eM_st_" + i + "' data-prev='" + escapeHtml(eStateHtml) + "'>" + eStateHtml + "</span>" + (m.isRare && !isDead ? " <span class='rare-badge' style='font-size:7.5px; padding:0 3px;'>✨色違い</span>" : "") + "</div>" +
                                     spSkillHtml +
-                                    "<div id='eM_hptxt_" + i + "' style='font-size:10.5px;'>HP: " + m.hp + "/" + m.m + "</div>" +
-                                    '<div class="hp-bg" style="height:6px; margin-top:2px;"><div id="eM_hpbar_' + i + '" class="hp ' + (isDead ? 'hp-dead' : '') + '" style="width:' + ((m.hp / m.m) * 100) + '%"></div></div>' +
+                                    "<div id='eM_hptxt_" + i + "' style='font-size:9px; line-height:1.15;'>HP: " + m.hp + "/" + m.m + "</div>" +
+                                    '<div class="hp-bg" style="height:4.5px; margin-top:1px;"><div id="eM_hpbar_' + i + '" class="hp ' + (isDead ? 'hp-dead' : '') + '" style="width:' + ((m.hp / m.m) * 100) + '%"></div></div>' +
                                 "</div>"
                             );
                         });
@@ -9267,7 +9271,6 @@
                 } catch(e) { showGameAlert("⚠️ 復元失敗。コードが壊れています。", "⚠️ エラー"); }
             }, "📥 データ復元確認");
         }
-
         function claimPresentCode() {
             const field = document.getElementById("presentCodeField");
             const msgEl = document.getElementById("presentCodeMsg");
@@ -11791,7 +11794,6 @@
             }
             updateTop1ChampionBarUI();
         }
-
         function updateRankTabSubViews() {
             const isHpTab = (currentRankTab === "hp");
             const hpBox = document.getElementById("rk-hp-box");
